@@ -336,3 +336,127 @@ function toggleAccordion(event) {
         accordion.classList.remove('ring-2', 'ring-passion-yellow');
     }
 }
+
+// Enrollment Form Modal Functions
+function openEnrollmentModal(courseType = '') {
+    const modal = document.getElementById('enrollment-modal');
+    if (!modal) return;
+    
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    
+    // Pre-select course type if provided
+    if (courseType) {
+        const select = document.querySelector('select[name="course_type"]');
+        if (select) select.value = courseType;
+    }
+    
+    document.body.style.overflow = 'hidden';
+    
+    // Track modal open
+    trackEvent('Enrollment_Modal_Opened', { course_type: courseType });
+}
+
+function closeEnrollmentModal() {
+    const modal = document.getElementById('enrollment-modal');
+    if (!modal) return;
+    
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = 'auto';
+    
+    // Reset form and message
+    const form = document.getElementById('enrollment-form');
+    const messageDiv = document.getElementById('form-message');
+    if (form) form.reset();
+    if (messageDiv) messageDiv.classList.add('hidden');
+}
+
+// Handle enrollment form submission
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('enrollment-form');
+    if (!form) return;
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Show loading state
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
+        submitBtn.disabled = true;
+        
+        try {
+            const response = await fetch('/api/enroll', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await response.json();
+            const messageDiv = document.getElementById('form-message');
+            
+            if (result.success) {
+                // Show success message
+                messageDiv.className = 'block mt-4 p-4 rounded-lg bg-green-100 text-green-800 font-semibold';
+                messageDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>' + result.message;
+                
+                // Track successful enrollment
+                trackEvent('Enrollment_Submitted', {
+                    course_type: data.course_type,
+                    enrollment_id: result.enrollment_id
+                });
+                
+                // Reset form
+                form.reset();
+                
+                // Redirect to WhatsApp after 2 seconds
+                setTimeout(() => {
+                    const courseName = data.course_type === 'premium' ? 'Premium Kit (₹14,999)' : 'Learning-Only (₹7,999)';
+                    const whatsappMsg = encodeURIComponent(
+                        `Hi! I just enrolled in the PassionBots IoT & Robotics Internship - ${courseName} program. ` +
+                        `My enrollment ID is ${result.enrollment_id}. ` +
+                        `Name: ${data.name}. ` +
+                        `Looking forward to starting on 10th November!`
+                    );
+                    window.open(`https://wa.me/919137361474?text=${whatsappMsg}`, '_blank');
+                    closeEnrollmentModal();
+                }, 2000);
+                
+            } else {
+                // Show error message
+                messageDiv.className = 'block mt-4 p-4 rounded-lg bg-red-100 text-red-800 font-semibold';
+                messageDiv.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>' + result.message;
+            }
+            
+        } catch (error) {
+            console.error('Enrollment error:', error);
+            const messageDiv = document.getElementById('form-message');
+            messageDiv.className = 'block mt-4 p-4 rounded-lg bg-red-100 text-red-800 font-semibold';
+            messageDiv.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i>Network error. Please try again.';
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+});
+
+// Close modal on ESC key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeEnrollmentModal();
+    }
+});
+
+// Close modal on overlay click
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('enrollment-modal');
+    if (e.target === modal) {
+        closeEnrollmentModal();
+    }
+});

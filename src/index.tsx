@@ -109,12 +109,12 @@ app.get('/', (c) => {
                             
                             <!-- CTA Buttons -->
                             <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                                <a href="#enroll" class="group relative bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-passion-yellow/50 text-center overflow-hidden">
+                                <button onclick="openEnrollmentModal()" class="group relative bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-passion-yellow/50 text-center overflow-hidden cursor-pointer">
                                     <span class="relative z-10 flex items-center justify-center">
                                         <i class="fas fa-rocket mr-3"></i>ENROLL NOW
                                     </span>
                                     <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                                </a>
+                                </button>
                                 <a href="#about" class="bg-transparent border-3 border-passion-yellow text-passion-yellow hover:bg-passion-yellow hover:text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 text-center">
                                     <i class="fas fa-info-circle mr-3"></i>LEARN MORE
                                 </a>
@@ -164,30 +164,36 @@ app.get('/', (c) => {
                         <div class="university-carousel flex items-center justify-center gap-12 flex-wrap">
                             <!-- University 1: VIT -->
                             <div class="university-logo-item scroll-animate">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-4xl font-black text-gray-700 mb-2">VIT</div>
-                                        <div class="text-sm text-gray-500 font-semibold">VIT University</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
+                                             alt="VIT University" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">VIT University</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 2: BITS Pilani -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.1s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-4xl font-black text-gray-700 mb-2">BITS</div>
-                                        <div class="text-sm text-gray-500 font-semibold">BITS Pilani</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
+                                             alt="BITS Pilani" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">BITS Pilani</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 3: SRM -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-4xl font-black text-gray-700 mb-2">SRM</div>
-                                        <div class="text-sm text-gray-500 font-semibold">SRM University</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png" 
+                                             alt="SRM University" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">SRM University</div>
                                     </div>
                                 </div>
                             </div>
@@ -970,8 +976,8 @@ app.get('/', (c) => {
                         <p class="text-2xl text-passion-yellow font-bold mb-6">
                             Want to be our next success story?
                         </p>
-                        <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20the%20IoT%20%26%20Robotics%20Internship" 
-                           class="inline-flex items-center gap-3 bg-passion-yellow hover:bg-yellow-500 text-black font-black px-10 py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl shadow-passion-yellow/50">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20getting%20added%20to%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20course%20starting%2010th%20November.%20Please%20share%20more%20details." 
+                           target="_blank" class="inline-flex items-center gap-3 bg-passion-yellow hover:bg-yellow-500 text-black font-black px-10 py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl shadow-passion-yellow/50">
                             <i class="fab fa-whatsapp text-2xl"></i>
                             Join Our WhatsApp Group
                         </a>
@@ -1058,9 +1064,9 @@ app.get('/', (c) => {
                     </div>
                     
                     <div class="text-center">
-                        <a href="https://wa.me/919137361474?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl">
-                            <i class="fab fa-whatsapp mr-3 text-2xl"></i>Reserve My Seat on WhatsApp
-                        </a>
+                        <button onclick="openEnrollmentModal()" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl cursor-pointer">
+                            <i class="fas fa-rocket mr-3 text-2xl"></i>Reserve My Seat Now
+                        </button>
                     </div>
                 </div>
             </div>
@@ -1161,9 +1167,9 @@ app.get('/', (c) => {
                                     </div>
                                 </div>
                                 
-                                <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20Premium%20Kit%20Program%20(₹14,999)" target="_blank" class="block w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center">
+                                <button onclick="openEnrollmentModal('premium')" class="block w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
                                     <i class="fas fa-rocket mr-2"></i>ENROLL IN PREMIUM
-                                </a>
+                                </button>
                             </div>
                         </div>
                         
@@ -1249,9 +1255,9 @@ app.get('/', (c) => {
                                     </div>
                                 </div>
                                 
-                                <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20Learning-Only%20Program%20(₹7,999)" target="_blank" class="block w-full bg-white hover:bg-gray-200 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center">
+                                <button onclick="openEnrollmentModal('learning-only')" class="block w-full bg-white hover:bg-gray-200 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
                                     <i class="fas fa-graduation-cap mr-2"></i>ENROLL IN LEARNING-ONLY
-                                </a>
+                                </button>
                                 
                                 <p class="text-center text-gray-400 text-sm mt-6">
                                     <i class="fas fa-lightbulb text-passion-yellow mr-2"></i>Can upgrade to Premium Kit later
@@ -1270,7 +1276,7 @@ app.get('/', (c) => {
                                 Contact our team for personalized guidance. We'll help you select the perfect program based on your learning goals, budget, and career aspirations.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                                <a href="https://wa.me/919137361474?text=I%20need%20help%20choosing%20the%20right%20program" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                                <a href="https://wa.me/919137361474?text=Hi!%20I%20need%20help%20choosing%20the%20right%20program%20for%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20November." target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
                                     <i class="fab fa-whatsapp mr-2"></i>Chat With Us
                                 </a>
                                 <a href="tel:+919137361474" class="inline-flex items-center bg-passion-yellow hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
@@ -1405,12 +1411,12 @@ app.get('/', (c) => {
                     </p>
                     
                     <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-                        <a href="https://www.passionbots.in" target="_blank" class="group relative bg-black hover:bg-passion-dark text-passion-yellow font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl overflow-hidden">
+                        <button onclick="openEnrollmentModal()" class="group relative bg-black hover:bg-passion-dark text-passion-yellow font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl overflow-hidden cursor-pointer">
                             <span class="relative z-10 flex items-center justify-center">
                                 <i class="fas fa-rocket mr-3"></i>ENROLL NOW
                             </span>
-                        </a>
-                        <a href="https://wa.me/919137361474?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
+                        </button>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20getting%20added%20to%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20course%20starting%2010th%20November.%20Please%20share%20more%20details." target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-3"></i>WHATSAPP US
                         </a>
                     </div>
@@ -1488,6 +1494,99 @@ app.get('/', (c) => {
                 </div>
             </div>
         </footer>
+
+        <!-- Enrollment Form Modal -->
+        <div id="enrollment-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+            <div class="bg-white rounded-3xl max-w-2xl w-full p-8 relative max-h-[90vh] overflow-y-auto">
+                <!-- Close button -->
+                <button onclick="closeEnrollmentModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black transition-colors">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                
+                <!-- Form header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black mb-2">Enroll Now 🚀</h2>
+                    <p class="text-gray-600">Fill in your details to join the internship batch starting 10th November</p>
+                </div>
+                
+                <!-- Form -->
+                <form id="enrollment-form" class="space-y-6">
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Full Name *</label>
+                        <input type="text" name="name" required 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors"
+                               placeholder="Enter your full name">
+                    </div>
+                    
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Email Address *</label>
+                        <input type="email" name="email" required 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors"
+                               placeholder="your.email@example.com">
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Phone Number * (10 digits)</label>
+                        <input type="tel" name="phone" required pattern="[0-9]{10}" 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors"
+                               placeholder="9876543210">
+                    </div>
+                    
+                    <!-- Course Type -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Select Course Package *</label>
+                        <select name="course_type" required 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors bg-white">
+                            <option value="">Choose your package...</option>
+                            <option value="premium">Premium Kit - ₹14,999 (Hardware Kit + Live Sessions + Certificates)</option>
+                            <option value="learning-only">Learning-Only - ₹7,999 (Virtual Labs + Live Sessions + Certificates)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- University -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">University/College</label>
+                        <input type="text" name="university" 
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors"
+                               placeholder="e.g., VIT, BITS Pilani, SRM...">
+                    </div>
+                    
+                    <!-- Year of Study -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Year of Study</label>
+                        <select name="year_of_study" 
+                                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors bg-white">
+                            <option value="">Choose...</option>
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year / Final Year</option>
+                            <option value="graduated">Graduated / Working Professional</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Message -->
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-800">Additional Message (Optional)</label>
+                        <textarea name="message" rows="3" 
+                                  class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none transition-colors"
+                                  placeholder="Any questions or special requests?"></textarea>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" 
+                            class="w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-4 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-xl">
+                        <i class="fas fa-paper-plane mr-2"></i>Submit Enrollment
+                    </button>
+                </form>
+                
+                <!-- Success/Error Message -->
+                <div id="form-message" class="hidden mt-4 p-4 rounded-lg text-center"></div>
+            </div>
+        </div>
 
         <script src="/static/app.js"></script>
     </body>
