@@ -5,5 +5,12 @@
   "pages_build_output_dir": "./dist",
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "passionbots-enrollments",
+      "database_id": "0568b55e-7fe8-4074-b409-842fdfff2e15"
+    }
   ]
 }
