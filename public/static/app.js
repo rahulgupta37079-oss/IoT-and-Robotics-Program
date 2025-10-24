@@ -1,4 +1,4 @@
-// Smooth scroll for anchor links
+// Optimized Smooth Scroll for Anchor Links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -35,143 +35,147 @@ function toggleFAQ(button) {
     }
 }
 
-// Scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
+// Optimized Intersection Observer for Scroll Animations
+const createScrollObserver = () => {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                // Optional: Stop observing after animation
+                // observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all elements with scroll-animate class
+    document.querySelectorAll('.scroll-animate').forEach(element => {
+        observer.observe(element);
+    });
 };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-        }
-    });
-}, observerOptions);
+// Initialize scroll animations when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', createScrollObserver);
+} else {
+    createScrollObserver();
+}
 
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-    observer.observe(section);
-});
-
-// Navbar scroll effect (if you add a navbar later)
+// Navbar scroll effect (smooth header transitions)
 let lastScroll = 0;
-window.addEventListener('scroll', () => {
+let ticking = false;
+
+const handleScroll = () => {
     const currentScroll = window.pageYOffset;
     
     if (currentScroll <= 0) {
         document.body.classList.remove('scroll-up');
-        return;
-    }
-    
-    if (currentScroll > lastScroll && !document.body.classList.contains('scroll-down')) {
+        document.body.classList.remove('scroll-down');
+    } else if (currentScroll > lastScroll && !document.body.classList.contains('scroll-down')) {
         document.body.classList.remove('scroll-up');
         document.body.classList.add('scroll-down');
     } else if (currentScroll < lastScroll && document.body.classList.contains('scroll-down')) {
         document.body.classList.remove('scroll-down');
         document.body.classList.add('scroll-up');
     }
-    lastScroll = currentScroll;
-});
-
-// Animate counters on scroll
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
     
-    const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-            element.textContent = target + '+';
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(start) + '+';
-        }
-    }, 16);
-}
+    lastScroll = currentScroll;
+    ticking = false;
+};
 
-// Track form interactions (if you add forms later)
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        window.requestAnimationFrame(handleScroll);
+        ticking = true;
+    }
+}, { passive: true });
+
+// Track CTA clicks for analytics
 function trackEvent(eventName, properties = {}) {
     console.log('Event:', eventName, properties);
-    // You can integrate with analytics services here
+    // Integrate with analytics services here (Google Analytics, Mixpanel, etc.)
 }
 
-// Track CTA clicks
+// Track all CTA button clicks
 document.querySelectorAll('a[href*="enroll"], a[href*="wa.me"]').forEach(button => {
     button.addEventListener('click', () => {
         trackEvent('CTA_Click', {
-            button_text: button.textContent,
-            button_location: button.closest('section')?.id || 'unknown'
+            button_text: button.textContent.trim(),
+            button_location: button.closest('section')?.id || 'unknown',
+            button_url: button.href
         });
     });
 });
 
-// Add loading animation for images
-document.querySelectorAll('img').forEach(img => {
-    img.addEventListener('load', function() {
-        this.classList.add('loaded');
+// Optimized Image Lazy Loading
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            
+            // Load image if it has data-src
+            if (img.dataset.src) {
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+            }
+            
+            // Add loaded class when image loads
+            if (img.complete) {
+                img.classList.add('loaded');
+            } else {
+                img.addEventListener('load', () => {
+                    img.classList.add('loaded');
+                });
+            }
+            
+            imageObserver.unobserve(img);
+        }
     });
+}, {
+    rootMargin: '50px'
 });
 
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallax = document.querySelector('#hero');
-    if (parallax) {
-        parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+// Observe all images
+document.querySelectorAll('img').forEach(img => {
+    imageObserver.observe(img);
+    // Also trigger for already loaded images
+    if (img.complete) {
+        img.classList.add('loaded');
     }
 });
+
+// Optimized Ripple Effect for Buttons
+const createRipple = (event) => {
+    const button = event.currentTarget;
+    const ripple = document.createElement('span');
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.classList.add('ripple');
+    
+    button.appendChild(ripple);
+    
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+};
 
 // Add ripple effect to buttons
-document.querySelectorAll('button, .bg-passion-orange, .bg-green-500').forEach(button => {
-    button.addEventListener('click', function(e) {
-        const ripple = document.createElement('span');
-        const rect = this.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const x = e.clientX - rect.left - size / 2;
-        const y = e.clientY - rect.top - size / 2;
-        
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = x + 'px';
-        ripple.style.top = y + 'px';
-        ripple.classList.add('ripple');
-        
-        this.appendChild(ripple);
-        
-        setTimeout(() => {
-            ripple.remove();
-        }, 600);
-    });
+document.querySelectorAll('button, .bg-passion-yellow, .bg-green-600, .bg-black').forEach(button => {
+    button.addEventListener('click', createRipple);
 });
 
-// Add ripple effect styles dynamically
-const style = document.createElement('style');
-style.textContent = `
-    .ripple {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.5);
-        transform: scale(0);
-        animation: ripple-animation 0.6s ease-out;
-        pointer-events: none;
-    }
-    
-    @keyframes ripple-animation {
-        to {
-            transform: scale(4);
-            opacity: 0;
-        }
-    }
-    
-    button, a {
-        position: relative;
-        overflow: hidden;
-    }
-`;
-document.head.appendChild(style);
-
 // Countdown timer for batch start (10th November)
-function updateCountdown() {
+const updateCountdown = () => {
     const batchStartDate = new Date('2024-11-10T00:00:00').getTime();
     const now = new Date().getTime();
     const distance = batchStartDate - now;
@@ -186,91 +190,116 @@ function updateCountdown() {
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
     
     // You can add a countdown display element and update it here
-    console.log(`Batch starts in: ${days}d ${hours}h ${minutes}m ${seconds}s`);
-}
+    // console.log(`Batch starts in: ${days}d ${hours}h ${minutes}m ${seconds}s`);
+};
 
-// Update countdown every second
-setInterval(updateCountdown, 1000);
+// Update countdown every 60 seconds (less frequent for better performance)
+setInterval(updateCountdown, 60000);
+updateCountdown(); // Initial call
 
 // Console welcome message
-console.log('%c🚀 Welcome to PassionBots! 🤖', 'color: #ff6b35; font-size: 20px; font-weight: bold;');
-console.log('%cBuilding Future Engineers', 'color: #00d4ff; font-size: 14px;');
-console.log('%cInterested in joining? Visit: https://www.passionbots.in', 'color: #0a2540; font-size: 12px;');
+console.log('%c🚀 Welcome to PassionBots! 🤖', 'color: #FFD700; font-size: 20px; font-weight: bold;');
+console.log('%cBuilding Future Engineers', 'color: #FFD700; font-size: 14px;');
+console.log('%cInterested in joining? Visit: https://www.passionbots.in', 'color: #000000; font-size: 12px;');
 
 // Performance monitoring
 window.addEventListener('load', () => {
     const loadTime = performance.now();
     console.log(`Page loaded in ${Math.round(loadTime)}ms`);
     trackEvent('Page_Load', { load_time: Math.round(loadTime) });
+    
+    // Report Web Vitals if available
+    if ('web-vital' in window) {
+        // You can integrate with web-vitals library here
+    }
 });
 
-// Lazy loading for images (if needed)
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                    observer.unobserve(img);
-                }
-            }
-        });
-    });
-    
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
-}
-
-// Mobile menu toggle (if you add a mobile menu later)
-function toggleMobileMenu() {
-    const menu = document.getElementById('mobile-menu');
-    if (menu) {
-        menu.classList.toggle('hidden');
-    }
-}
-
-// Prevent default form submission (if you add forms later)
+// Prevent default form submission (if forms are added later)
 document.querySelectorAll('form').forEach(form => {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        // Handle form submission with AJAX
         trackEvent('Form_Submit', { form_id: form.id });
     });
 });
 
-// Add animation to elements when they come into view
-const animateOnScroll = () => {
-    const elements = document.querySelectorAll('.animate-on-scroll');
-    
-    elements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const elementBottom = element.getBoundingClientRect().bottom;
-        
-        if (elementTop < window.innerHeight && elementBottom > 0) {
-            element.classList.add('animated');
-        }
-    });
-};
-
-window.addEventListener('scroll', animateOnScroll);
-window.addEventListener('load', animateOnScroll);
-
-// Copy to clipboard function (if needed)
-function copyToClipboard(text) {
+// Copy to clipboard function (utility)
+const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text).then(() => {
         console.log('Copied to clipboard:', text);
-        // You can add a toast notification here
     }).catch(err => {
         console.error('Failed to copy:', err);
     });
-}
+};
+
+// Debounce function for performance
+const debounce = (func, wait) => {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+};
+
+// Throttle function for performance
+const throttle = (func, limit) => {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+};
+
+// Optimize scroll performance with throttle
+const optimizedScroll = throttle(() => {
+    // Additional scroll handlers can go here
+}, 100);
+
+window.addEventListener('scroll', optimizedScroll, { passive: true });
+
+// Add GPU acceleration hint to animated elements
+document.querySelectorAll('.animate-float, .animate-pulse, .tech-grid, .gradient-overlay').forEach(element => {
+    element.classList.add('gpu-accelerated');
+});
+
+// Preload critical resources
+const preloadResource = (url, type) => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = type;
+    link.href = url;
+    document.head.appendChild(link);
+};
 
 // Initialize everything when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
+const init = () => {
     console.log('PassionBots Landing Page initialized');
-    animateOnScroll();
     updateCountdown();
-});
+    
+    // Add smooth reveal to sections as they come into view
+    const sections = document.querySelectorAll('section');
+    sections.forEach((section, index) => {
+        section.style.setProperty('--section-index', index);
+    });
+};
+
+// Run initialization
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+
+// Export functions for potential external use
+window.PassionBots = {
+    trackEvent,
+    copyToClipboard,
+    debounce,
+    throttle
+};

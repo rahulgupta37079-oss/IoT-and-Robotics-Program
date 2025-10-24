@@ -148,7 +148,7 @@ app.get('/', (c) => {
             
             <div class="container mx-auto px-4 relative z-10">
                 <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-20">
+                    <div class="text-center mb-20 scroll-animate">
                         <div class="inline-block bg-passion-yellow px-6 py-2 rounded-full text-black font-black text-sm uppercase tracking-wide mb-6">
                             About The Program
                         </div>
@@ -159,7 +159,7 @@ app.get('/', (c) => {
                         <div class="w-32 h-2 bg-passion-yellow mx-auto"></div>
                     </div>
                     
-                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center scroll-animate">
                         <div class="space-y-8">
                             <p class="text-xl text-gray-700 leading-relaxed font-light">
                                 PassionBots brings you a <strong class="font-bold text-black">2-month, fully interactive IoT & Robotics internship</strong> designed for aspiring innovators. Learn from industry professionals, work on live projects, and receive hands-on hardware kits that make learning practical and exciting.
