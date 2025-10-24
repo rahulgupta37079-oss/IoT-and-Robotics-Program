@@ -14,11 +14,14 @@
   - WhatsApp and website CTAs
 
 ## URLs
-- **Public URL**: https://3000-ipgib2s5cyi4ydez1gu9u-b32ec7bb.sandbox.novita.ai
+- **Production (Cloudflare Pages)**: https://passionbots-internship.pages.dev
+- **Deployment URL**: https://c47b6186.passionbots-internship.pages.dev
 - **Local Development**: http://localhost:3000
-- **Production**: Will be deployed to Cloudflare Pages
+- **Sandbox Preview**: https://3000-ipgib2s5cyi4ydez1gu9u-b32ec7bb.sandbox.novita.ai
 - **GitHub**: (To be added after repository creation)
-- **WhatsApp Contact**: Configured for enrollment inquiries
+- **Contact Email**: sales@passionbots.in
+- **Phone**: +91 91373 61474
+- **WhatsApp**: https://wa.me/919137361474
 - **Official Website**: https://www.passionbots.in
 
 ## Currently Completed Features
@@ -79,22 +82,49 @@
 - Clear action descriptions
 - WhatsApp CTA button
 
-### ✅ FAQ Section
+### ✅ Pricing Section (Black Background)
+- 2 pricing tiers side-by-side
+- **Premium Kit Program (₹14,999)**:
+  - Most Popular badge
+  - Complete hardware kit delivery
+  - All IoT & robotics components
+  - Live sessions + mentorship
+  - 2 certificates
+  - 8 detailed benefits listed
+  - Yellow "ENROLL IN PREMIUM" button
+- **Learning-Only Program (₹7,999)**:
+  - Save ₹7,000 tag
+  - Virtual labs & simulations
+  - Software tools & resources
+  - Same learning curriculum
+  - No physical hardware kit
+  - Detailed explanation of program
+  - Can upgrade later
+  - White "ENROLL IN LEARNING-ONLY" button
+- Help section with contact options
+- WhatsApp and phone links
+
+### ✅ FAQ Section (Black Background)
 - 6 frequently asked questions
 - Accordion-style interactive toggles
 - Smooth expand/collapse animations
 - Comprehensive answers
+- Yellow chevron indicators
 
-### ✅ Final CTA Section
-- Dual enrollment buttons (Website + WhatsApp)
+### ✅ Final CTA Section (Yellow Background)
+- Dual enrollment buttons (Website + WhatsApp with phone number)
 - Key information cards (Start Date, Limited Seats, Certificates)
-- Gradient background with circuit pattern
+- Black cards on yellow background
 - Prominent call-to-action
 
-### ✅ Footer
-- Company branding
+### ✅ Footer (Black Background)
+- Company branding with yellow accent
 - Quick links navigation
-- Contact information
+- **Updated contact information**:
+  - Email: sales@passionbots.in (clickable)
+  - Phone: +91 91373 61474 (clickable)
+  - Website: www.passionbots.in (clickable)
+  - WhatsApp: https://wa.me/919137361474 (clickable)
 - Social media links (Facebook, Instagram, LinkedIn, YouTube)
 - Copyright information
 
@@ -226,16 +256,34 @@ npx wrangler pages secret put API_KEY --project-name webapp
 - **Node Version**: 18+
 - **Production Branch**: main
 
+## Deployment Status
+
+### ✅ Cloudflare Pages
+- **Status**: LIVE AND DEPLOYED ✅
+- **Production URL**: https://passionbots-internship.pages.dev
+- **Project Name**: passionbots-internship
+- **Branch**: main
+- **Last Deploy**: October 24, 2025
+- **Build Output**: 120.92 kB
+- **Deployment ID**: c47b6186
+
+### ✅ Netlify Configuration
+- **Status**: Ready for deployment
+- **Config File**: netlify.toml created
+- **Build Command**: npm run build
+- **Publish Directory**: dist
+- **Node Version**: 18.0.0
+
 ## Features Not Yet Implemented
 - ❌ Backend enrollment form processing
 - ❌ Database for storing inquiries
 - ❌ Email notifications
-- ❌ Payment integration
+- ❌ Payment integration (Razorpay/Stripe)
 - ❌ Student dashboard/portal
 - ❌ Admin panel for managing content
 - ❌ Blog/News section
 - ❌ Course curriculum details page
-- ❌ Live chat support
+- ❌ Live chat support widget
 - ❌ Analytics dashboard
 
 ## Recommended Next Steps
