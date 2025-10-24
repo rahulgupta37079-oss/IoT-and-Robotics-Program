@@ -2,18 +2,20 @@
 
 ## Project Overview
 - **Name**: PassionBots IoT & Robotics Internship Landing Page
-- **Goal**: Modern, interactive landing page promoting PassionBots' IoT & Robotics Internship Program
+- **Goal**: Professional, high-converting landing page promoting PassionBots' IoT & Robotics Internship Program
+- **Design**: Premium black, yellow, and white color scheme with bold typography
 - **Features**: 
-  - Responsive hero section with animated background
-  - Interactive FAQ section
-  - 15+ student testimonials
-  - Program benefits showcase
-  - Mentor profiles
+  - Responsive hero section with animated tech grid background
+  - Interactive FAQ section with smooth animations
+  - 15+ student testimonials in professional card layout
+  - Program benefits showcase with hover effects
+  - Mentor profiles with icon-based design (no images)
   - Step-by-step enrollment process
   - WhatsApp and website CTAs
 
 ## URLs
-- **Local Development**: http://localhost:3000 (when running locally)
+- **Public URL**: https://3000-ipgib2s5cyi4ydez1gu9u-b32ec7bb.sandbox.novita.ai
+- **Local Development**: http://localhost:3000
 - **Production**: Will be deployed to Cloudflare Pages
 - **GitHub**: (To be added after repository creation)
 - **WhatsApp Contact**: Configured for enrollment inquiries
@@ -21,33 +23,46 @@
 
 ## Currently Completed Features
 
-### ✅ Hero Section
-- Full-screen hero banner with gradient background
-- Animated circuit pattern and stars effect
-- Program highlights (2 Certificates, Hardware Kit, Live Sessions, Industrial Mentorship)
-- Dual CTA buttons (Enroll Now, Learn More)
-- Floating badges (Limited Seats, 2 Months Duration)
-- Smooth scroll indicator
+### ✅ Hero Section (Black Background)
+- Full-screen hero banner with black background
+- Animated tech grid pattern in yellow
+- Program highlights in bordered cards (2 Certificates, Hardware Kit, Live Sessions, Industrial Mentorship)
+- Bold yellow CTA button "ENROLL NOW" with black text
+- White border transparent button "LEARN MORE"
+- Floating yellow badge "LIMITED SEATS AVAILABLE"
+- Robot image with yellow border and glow effect
+- Smooth scroll indicator in yellow
 
-### ✅ About Section
-- Detailed program description
-- 5 key learning outcomes with checkmarks
-- Statistics cards (500+ Students, 100+ Projects, 95% Satisfaction, 2 Months)
+### ✅ About Section (White Background)
+- Detailed program description with professional typography
+- 5 key learning outcomes with yellow checkmark circles
+- Black card with yellow border containing learning points
+- Statistics cards in alternating black/yellow color scheme:
+  - Black cards with yellow borders (500+ Students, 2 Months)
+  - Yellow cards with black borders (100+ Projects, 95% Satisfaction)
 - Two-column responsive layout
 
-### ✅ Benefits Section
-- 6 benefit cards with icons:
+### ✅ Benefits Section (Black Background)
+- 6 professional benefit cards with dark backgrounds:
+  - Yellow icon circles with black icons
+  - White bold headings
+  - Gray descriptive text
+  - Yellow border on hover
   - 2 Certificates
   - Hardware Kit Delivery
   - Live Expert Sessions
   - Industrial Projects
   - Career Mentorship
   - Lifetime Community Access
-- Hover animations and color-coded borders
+- Shadow glow effects on hover
 
-### ✅ Mentors Section
-- 4 mentor profiles with gradient avatars
-- Skill tags for each mentor
+### ✅ Mentors Section (White Background, No Images)
+- 4 mentor profiles with icon-based design (NO PHOTOS)
+- Yellow gradient circular icons with black profession icons
+- Black cards with yellow borders
+- White headings and yellow subheadings
+- Skill tags with yellow borders
+- Professional titles clearly displayed
 - Professional titles and experience levels
 - Hover scale effects
 
@@ -83,6 +98,18 @@
 - Social media links (Facebook, Instagram, LinkedIn, YouTube)
 - Copyright information
 
+## Design System
+- **Primary Colors**: 
+  - Black (#000000) - Main backgrounds and text
+  - Yellow (#FFD700) - Primary accent and CTAs
+  - White (#FFFFFF) - Secondary backgrounds and text
+- **Typography**: Inter font family, bold/black weights
+- **Layout**: Alternating black/white sections for visual rhythm
+- **Borders**: 3-4px bold borders in yellow for emphasis
+- **Icons**: FontAwesome 6.4.0 for consistent iconography
+- **Animations**: Smooth hover effects, tech grid pattern, floating elements
+- **Spacing**: Generous padding for premium feel
+
 ## Data Architecture
 - **Storage**: Static HTML/CSS/JS served from Cloudflare Pages
 - **Backend**: Hono framework for lightweight edge routing
@@ -95,7 +122,9 @@
 ## Tech Stack
 - **Framework**: Hono (lightweight edge framework)
 - **Runtime**: Cloudflare Workers/Pages
-- **Frontend**: HTML, Tailwind CSS, JavaScript
+- **Frontend**: HTML, Tailwind CSS (customized), JavaScript
+- **Fonts**: Google Fonts (Inter)
+- **Icons**: Font Awesome 6.4.0
 - **Build Tool**: Vite
 - **Deployment**: Wrangler CLI
 - **Process Manager**: PM2 (for local development)
