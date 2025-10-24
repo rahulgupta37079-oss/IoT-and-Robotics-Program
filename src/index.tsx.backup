@@ -148,7 +148,7 @@ app.get('/', (c) => {
             
             <div class="container mx-auto px-4 relative z-10">
                 <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-20">
+                    <div class="text-center mb-20 scroll-animate">
                         <div class="inline-block bg-passion-yellow px-6 py-2 rounded-full text-black font-black text-sm uppercase tracking-wide mb-6">
                             About The Program
                         </div>
@@ -159,7 +159,7 @@ app.get('/', (c) => {
                         <div class="w-32 h-2 bg-passion-yellow mx-auto"></div>
                     </div>
                     
-                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center scroll-animate">
                         <div class="space-y-8">
                             <p class="text-xl text-gray-700 leading-relaxed font-light">
                                 PassionBots brings you a <strong class="font-bold text-black">2-month, fully interactive IoT & Robotics internship</strong> designed for aspiring innovators. Learn from industry professionals, work on live projects, and receive hands-on hardware kits that make learning practical and exciting.
@@ -747,8 +747,10 @@ app.get('/', (c) => {
                                 <div class="w-32 h-32 bg-black border-4 border-passion-yellow rounded-full flex flex-col items-center justify-center mx-auto shadow-2xl group hover:scale-110 transition-transform">
                                     <span class="text-passion-yellow text-5xl font-black">1</span>
                                 </div>
-                                <!-- Connector Line -->
-                                <div class="hidden md:block absolute top-16 left-1/2 w-full h-1 bg-passion-yellow"></div>
+                                <!-- Connector Arrow -->
+                                <div class="hidden md:block absolute top-16 left-1/2 w-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-right text-passion-yellow text-4xl"></i>
+                                </div>
                             </div>
                             <h3 class="text-2xl font-black text-black mb-3">Click Enroll</h3>
                             <p class="text-gray-600 font-light">Fill the registration form with your details</p>
@@ -760,8 +762,10 @@ app.get('/', (c) => {
                                 <div class="w-32 h-32 bg-passion-yellow border-4 border-black rounded-full flex flex-col items-center justify-center mx-auto shadow-2xl group hover:scale-110 transition-transform">
                                     <span class="text-black text-5xl font-black">2</span>
                                 </div>
-                                <!-- Connector Line -->
-                                <div class="hidden md:block absolute top-16 left-1/2 w-full h-1 bg-passion-yellow"></div>
+                                <!-- Connector Arrow -->
+                                <div class="hidden md:block absolute top-16 left-1/2 w-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-right text-passion-yellow text-4xl"></i>
+                                </div>
                             </div>
                             <h3 class="text-2xl font-black text-black mb-3">Get Hardware Kit</h3>
                             <p class="text-gray-600 font-light">Delivered directly to your doorstep</p>
@@ -773,8 +777,10 @@ app.get('/', (c) => {
                                 <div class="w-32 h-32 bg-black border-4 border-passion-yellow rounded-full flex flex-col items-center justify-center mx-auto shadow-2xl group hover:scale-110 transition-transform">
                                     <span class="text-passion-yellow text-5xl font-black">3</span>
                                 </div>
-                                <!-- Connector Line -->
-                                <div class="hidden md:block absolute top-16 left-1/2 w-full h-1 bg-passion-yellow"></div>
+                                <!-- Connector Arrow -->
+                                <div class="hidden md:block absolute top-16 left-1/2 w-full flex items-center justify-center">
+                                    <i class="fas fa-arrow-right text-passion-yellow text-4xl"></i>
+                                </div>
                             </div>
                             <h3 class="text-2xl font-black text-black mb-3">Attend Sessions</h3>
                             <p class="text-gray-600 font-light">Learn from industry experts in real-time</p>
@@ -793,9 +799,226 @@ app.get('/', (c) => {
                     </div>
                     
                     <div class="text-center">
-                        <a href="https://wa.me/?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                        <a href="https://wa.me/919137361474?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl">
                             <i class="fab fa-whatsapp mr-3 text-2xl"></i>Reserve My Seat on WhatsApp
                         </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 bg-black relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="tech-grid"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-20">
+                        <div class="inline-block bg-passion-yellow px-6 py-2 rounded-full text-black font-black text-sm uppercase tracking-wide mb-6">
+                            Investment Plans
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black text-white mb-6 leading-tight">
+                            Choose Your Path
+                        </h2>
+                        <div class="w-32 h-2 bg-passion-yellow mx-auto mb-6"></div>
+                        <p class="text-xl text-gray-400 font-light max-w-3xl mx-auto">Select the program that best fits your learning style and budget</p>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                        <!-- Premium Kit Program -->
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-passion-yellow rounded-3xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
+                            <div class="relative bg-passion-dark border-4 border-passion-yellow p-10 rounded-3xl hover:shadow-2xl hover:shadow-passion-yellow/30 transition-all duration-300">
+                                <!-- Popular Badge -->
+                                <div class="absolute -top-5 left-1/2 transform -translate-x-1/2">
+                                    <div class="bg-passion-yellow text-black px-6 py-2 rounded-full font-black text-sm uppercase tracking-wide shadow-xl">
+                                        ⭐ Most Popular
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-8 mb-8">
+                                    <div class="w-24 h-24 bg-passion-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fas fa-box-open text-black text-4xl"></i>
+                                    </div>
+                                    <h3 class="text-3xl font-black text-white mb-3">Premium Kit Program</h3>
+                                    <p class="text-gray-400 text-lg mb-8">Complete Hands-On Learning Experience</p>
+                                    
+                                    <div class="mb-8">
+                                        <div class="text-passion-yellow text-6xl font-black mb-2">₹14,999</div>
+                                        <div class="text-gray-400 text-sm uppercase tracking-wide">One-Time Investment</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-5 mb-8">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Premium Hardware Kit Delivered Home</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Complete IoT & Robotics Components</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Live Expert-Led Sessions (2 Months)</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Hands-On Project Implementation</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Industrial Mentorship</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">2 Professional Certificates</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Lifetime Community Access</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Keep All Hardware Components Forever</span>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20Premium%20Kit%20Program%20(₹14,999)" target="_blank" class="block w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center">
+                                    <i class="fas fa-rocket mr-2"></i>ENROLL IN PREMIUM
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Learning-Only Program -->
+                        <div class="relative group">
+                            <div class="relative bg-passion-dark border-4 border-passion-yellow/50 hover:border-passion-yellow p-10 rounded-3xl hover:shadow-2xl hover:shadow-passion-yellow/20 transition-all duration-300">
+                                <div class="text-center mb-8">
+                                    <div class="w-24 h-24 bg-white/10 border-3 border-passion-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fas fa-graduation-cap text-passion-yellow text-4xl"></i>
+                                    </div>
+                                    <h3 class="text-3xl font-black text-white mb-3">Learning-Only Program</h3>
+                                    <p class="text-gray-400 text-lg mb-8">Digital Learning Experience</p>
+                                    
+                                    <div class="mb-8">
+                                        <div class="text-passion-yellow text-6xl font-black mb-2">₹7,999</div>
+                                        <div class="text-gray-400 text-sm uppercase tracking-wide">One-Time Investment</div>
+                                        <div class="mt-3 inline-block bg-green-600/20 border border-green-500 text-green-400 px-4 py-2 rounded-full text-sm font-bold">
+                                            <i class="fas fa-tag mr-2"></i>Save ₹7,000
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-passion-yellow/10 border-2 border-passion-yellow/30 rounded-2xl p-6 mb-8">
+                                    <h4 class="text-passion-yellow font-black text-lg mb-3 flex items-center">
+                                        <i class="fas fa-info-circle mr-2"></i>About This Program
+                                    </h4>
+                                    <p class="text-gray-300 text-sm leading-relaxed mb-3">
+                                        Perfect for students who <strong class="text-white">already have hardware components</strong> or want to focus on <strong class="text-white">theoretical & simulation-based learning</strong> first. 
+                                    </p>
+                                    <p class="text-gray-300 text-sm leading-relaxed">
+                                        You'll learn all the same concepts through <strong class="text-white">virtual labs, simulations, and software tools</strong>. You can purchase hardware separately later if needed.
+                                    </p>
+                                </div>
+                                
+                                <div class="space-y-5 mb-8">
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Live Expert-Led Sessions (2 Months)</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Virtual Lab & Simulation Access</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Software Tools & Resources</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Digital Project Demonstrations</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Industrial Mentorship</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">2 Professional Certificates</span>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-passion-yellow rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-check text-black font-bold"></i>
+                                        </div>
+                                        <span class="text-white text-lg font-medium">Lifetime Community Access</span>
+                                    </div>
+                                    <div class="flex items-start opacity-50">
+                                        <div class="flex-shrink-0 w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-times text-white font-bold"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-lg font-medium line-through">Physical Hardware Kit</span>
+                                    </div>
+                                </div>
+                                
+                                <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20Learning-Only%20Program%20(₹7,999)" target="_blank" class="block w-full bg-white hover:bg-gray-200 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center">
+                                    <i class="fas fa-graduation-cap mr-2"></i>ENROLL IN LEARNING-ONLY
+                                </a>
+                                
+                                <p class="text-center text-gray-400 text-sm mt-6">
+                                    <i class="fas fa-lightbulb text-passion-yellow mr-2"></i>Can upgrade to Premium Kit later
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Info -->
+                    <div class="mt-16 text-center">
+                        <div class="bg-passion-dark border-3 border-passion-yellow/30 rounded-2xl p-8 max-w-4xl mx-auto">
+                            <h3 class="text-2xl font-black text-white mb-4">
+                                <i class="fas fa-question-circle text-passion-yellow mr-2"></i>Not Sure Which Program to Choose?
+                            </h3>
+                            <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                                Contact our team for personalized guidance. We'll help you select the perfect program based on your learning goals, budget, and career aspirations.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <a href="https://wa.me/919137361474?text=I%20need%20help%20choosing%20the%20right%20program" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                                    <i class="fab fa-whatsapp mr-2"></i>Chat With Us
+                                </a>
+                                <a href="tel:+919137361474" class="inline-flex items-center bg-passion-yellow hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                                    <i class="fas fa-phone mr-2"></i>Call +91 91373 61474
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -928,7 +1151,7 @@ app.get('/', (c) => {
                                 <i class="fas fa-rocket mr-3"></i>ENROLL NOW
                             </span>
                         </a>
-                        <a href="https://wa.me/?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
+                        <a href="https://wa.me/919137361474?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-3"></i>WHATSAPP US
                         </a>
                     </div>
@@ -976,9 +1199,10 @@ app.get('/', (c) => {
                         <div>
                             <h4 class="font-black mb-6 text-passion-yellow text-lg uppercase tracking-wide">Contact</h4>
                             <ul class="space-y-3 text-gray-400">
-                                <li class="flex items-center"><i class="fas fa-envelope text-passion-yellow mr-3"></i>info@passionbots.in</li>
-                                <li class="flex items-center"><i class="fas fa-globe text-passion-yellow mr-3"></i>www.passionbots.in</li>
-                                <li class="flex items-center"><i class="fab fa-whatsapp text-passion-yellow mr-3"></i>WhatsApp Support</li>
+                                <li class="flex items-start"><i class="fas fa-envelope text-passion-yellow mr-3 mt-1"></i><a href="mailto:sales@passionbots.in" class="hover:text-passion-yellow transition-colors">sales@passionbots.in</a></li>
+                                <li class="flex items-start"><i class="fas fa-phone text-passion-yellow mr-3 mt-1"></i><a href="tel:+919137361474" class="hover:text-passion-yellow transition-colors">+91 91373 61474</a></li>
+                                <li class="flex items-start"><i class="fas fa-globe text-passion-yellow mr-3 mt-1"></i><a href="https://www.passionbots.in" target="_blank" class="hover:text-passion-yellow transition-colors">www.passionbots.in</a></li>
+                                <li class="flex items-start"><i class="fab fa-whatsapp text-passion-yellow mr-3 mt-1"></i><a href="https://wa.me/919137361474" target="_blank" class="hover:text-passion-yellow transition-colors">WhatsApp Support</a></li>
                             </ul>
                         </div>
                         <div>

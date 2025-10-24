@@ -14,8 +14,8 @@ app.get('/', (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PassionBots - IoT & Robotics Internship Program</title>
-        <meta name="description" content="Join PassionBots IoT & Robotics Internship Program starting 10th November. 2 Months Duration with Live Sessions, Industrial Mentorship, and Certificates.">
+        <title>IoT & Robotics Internship | PassionBots – Batch 10 Nov</title>
+        <meta name="description" content="Join a 2-month hands-on IoT & Robotics internship by PassionBots. Hardware kit included, live expert sessions, industrial mentors, dual certificates. Enroll now!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,12 +64,12 @@ app.get('/', (c) => {
                             </div>
                             
                             <h2 class="text-5xl md:text-7xl font-black leading-tight">
-                                IoT & Robotics<br/>
-                                <span class="text-passion-yellow">Internship Program</span>
+                                🚀 IoT & Robotics Internship<br/>
+                                <span class="text-passion-yellow">– Batch Starts 10th November!</span>
                             </h2>
                             
                             <p class="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
-                                Build, Code & Innovate with PassionBots in a 2-Month Hands-On Internship.
+                                2-Month Internship | Live Sessions | Industrial Mentorship | Hardware Kit Included
                             </p>
                             
                             <!-- Key Highlights Grid -->
@@ -137,6 +137,111 @@ app.get('/', (c) => {
                 <a href="#about" class="text-passion-yellow hover:text-white transition-colors">
                     <i class="fas fa-chevron-down text-4xl"></i>
                 </a>
+            </div>
+        </section>
+
+        <!-- Trusted Universities Section -->
+        <section id="universities" class="py-20 bg-gradient-to-b from-white to-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-4 text-black">
+                        🎓 Trusted by Students from
+                    </h2>
+                    <h3 class="text-3xl md:text-4xl font-black text-center mb-12 text-passion-yellow">
+                        Top Universities
+                    </h3>
+                    
+                    <!-- University Logo Carousel -->
+                    <div class="relative overflow-hidden py-8">
+                        <div class="university-carousel flex items-center justify-center gap-12 flex-wrap">
+                            <!-- University 1: VIT -->
+                            <div class="university-logo-item scroll-animate">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-4xl font-black text-gray-700 mb-2">VIT</div>
+                                        <div class="text-sm text-gray-500 font-semibold">VIT University</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 2: BITS Pilani -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.1s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-4xl font-black text-gray-700 mb-2">BITS</div>
+                                        <div class="text-sm text-gray-500 font-semibold">BITS Pilani</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 3: SRM -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-4xl font-black text-gray-700 mb-2">SRM</div>
+                                        <div class="text-sm text-gray-500 font-semibold">SRM University</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 4: DY Patil -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-black text-gray-700 mb-2">DY Patil</div>
+                                        <div class="text-sm text-gray-500 font-semibold">DY Patil University</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 5: Jadavpur -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-black text-gray-700 mb-2">Jadavpur</div>
+                                        <div class="text-sm text-gray-500 font-semibold">Jadavpur University</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 6: Hansraj -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-3xl font-black text-gray-700 mb-2">Hansraj</div>
+                                        <div class="text-sm text-gray-500 font-semibold">Hansraj College</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 7: NIT -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-4xl font-black text-gray-700 mb-2">NIT</div>
+                                        <div class="text-sm text-gray-500 font-semibold">NIT Network</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- University 8: IIT -->
+                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
+                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                    <div class="text-center">
+                                        <div class="text-4xl font-black text-gray-700 mb-2">IIT</div>
+                                        <div class="text-sm text-gray-500 font-semibold">IIT Network</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-12">
+                        <p class="text-lg text-gray-600 font-medium">
+                            Join <span class="text-passion-yellow font-black">1000+</span> students from premier institutions
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
 
