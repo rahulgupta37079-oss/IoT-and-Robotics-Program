@@ -1,21 +1,357 @@
-```txt
+# PassionBots - IoT & Robotics Internship Landing Page
+
+## Project Overview
+- **Name**: PassionBots IoT & Robotics Internship Landing Page
+- **Goal**: Modern, interactive landing page promoting PassionBots' IoT & Robotics Internship Program
+- **Features**: 
+  - Responsive hero section with animated background
+  - Interactive FAQ section
+  - 15+ student testimonials
+  - Program benefits showcase
+  - Mentor profiles
+  - Step-by-step enrollment process
+  - WhatsApp and website CTAs
+
+## URLs
+- **Local Development**: http://localhost:3000 (when running locally)
+- **Production**: Will be deployed to Cloudflare Pages
+- **GitHub**: (To be added after repository creation)
+- **WhatsApp Contact**: Configured for enrollment inquiries
+- **Official Website**: https://www.passionbots.in
+
+## Currently Completed Features
+
+### ✅ Hero Section
+- Full-screen hero banner with gradient background
+- Animated circuit pattern and stars effect
+- Program highlights (2 Certificates, Hardware Kit, Live Sessions, Industrial Mentorship)
+- Dual CTA buttons (Enroll Now, Learn More)
+- Floating badges (Limited Seats, 2 Months Duration)
+- Smooth scroll indicator
+
+### ✅ About Section
+- Detailed program description
+- 5 key learning outcomes with checkmarks
+- Statistics cards (500+ Students, 100+ Projects, 95% Satisfaction, 2 Months)
+- Two-column responsive layout
+
+### ✅ Benefits Section
+- 6 benefit cards with icons:
+  - 2 Certificates
+  - Hardware Kit Delivery
+  - Live Expert Sessions
+  - Industrial Projects
+  - Career Mentorship
+  - Lifetime Community Access
+- Hover animations and color-coded borders
+
+### ✅ Mentors Section
+- 4 mentor profiles with gradient avatars
+- Skill tags for each mentor
+- Professional titles and experience levels
+- Hover scale effects
+
+### ✅ Testimonials Section
+- 15 student testimonials in WhatsApp-style cards
+- Color-coded borders
+- 5-star ratings
+- Student names and photos (placeholder icons)
+- Grid layout responsive design
+
+### ✅ How to Join Section
+- 4-step enrollment process with numbered circles
+- Connected progress indicators
+- Clear action descriptions
+- WhatsApp CTA button
+
+### ✅ FAQ Section
+- 6 frequently asked questions
+- Accordion-style interactive toggles
+- Smooth expand/collapse animations
+- Comprehensive answers
+
+### ✅ Final CTA Section
+- Dual enrollment buttons (Website + WhatsApp)
+- Key information cards (Start Date, Limited Seats, Certificates)
+- Gradient background with circuit pattern
+- Prominent call-to-action
+
+### ✅ Footer
+- Company branding
+- Quick links navigation
+- Contact information
+- Social media links (Facebook, Instagram, LinkedIn, YouTube)
+- Copyright information
+
+## Data Architecture
+- **Storage**: Static HTML/CSS/JS served from Cloudflare Pages
+- **Backend**: Hono framework for lightweight edge routing
+- **Data Models**: None (static landing page with external CTAs)
+- **External Integrations**: 
+  - WhatsApp for inquiries
+  - PassionBots.in website for enrollment
+  - Image hosting via GenSpark CDN
+
+## Tech Stack
+- **Framework**: Hono (lightweight edge framework)
+- **Runtime**: Cloudflare Workers/Pages
+- **Frontend**: HTML, Tailwind CSS, JavaScript
+- **Build Tool**: Vite
+- **Deployment**: Wrangler CLI
+- **Process Manager**: PM2 (for local development)
+
+## User Guide
+
+### For Students/Visitors:
+1. **Explore the Program**: Scroll through sections to learn about the internship
+2. **Read Testimonials**: See what past students say about their experience
+3. **Check FAQs**: Get answers to common questions
+4. **Enroll**: Click "Enroll Now" to visit the official website or WhatsApp button to inquire
+
+### Navigation:
+- Use smooth scrolling navigation
+- Click section links to jump to content
+- All CTAs lead to enrollment options
+
+## Development Setup
+
+### Prerequisites:
+- Node.js 18+ installed
+- npm package manager
+- PM2 (pre-installed in sandbox)
+
+### Installation:
+```bash
+cd /home/user/webapp
 npm install
-npm run dev
 ```
 
-```txt
-npm run deploy
+### Local Development:
+```bash
+# Build the project first
+npm run build
+
+# Start with PM2
+pm2 start ecosystem.config.cjs
+
+# Check status
+pm2 list
+
+# View logs
+pm2 logs passionbots-landing --nostream
+
+# Test
+curl http://localhost:3000
 ```
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
-
-```txt
-npm run cf-typegen
+### Build:
+```bash
+npm run build
+# Creates dist/ directory with compiled assets
 ```
 
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
-
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
+### Clean Port (if needed):
+```bash
+npm run clean-port
+# or
+fuser -k 3000/tcp 2>/dev/null || true
 ```
+
+## Deployment
+
+### Status: ✅ Ready to Deploy
+
+### Platform: Cloudflare Pages
+
+### Deployment Steps:
+
+1. **Setup Cloudflare API Key** (REQUIRED):
+```bash
+# Call setup_cloudflare_api_key first to configure authentication
+# This must be done before any deployment
+```
+
+2. **Build the Project**:
+```bash
+npm run build
+```
+
+3. **Deploy to Production**:
+```bash
+# Deploy to Cloudflare Pages
+npm run deploy:prod
+
+# Or manual deploy
+npx wrangler pages deploy dist --project-name webapp
+```
+
+4. **Set Environment Variables** (if needed):
+```bash
+npx wrangler pages secret put API_KEY --project-name webapp
+```
+
+### Deployment Configuration:
+- **Build Command**: `npm run build`
+- **Build Output Directory**: `dist/`
+- **Framework**: Hono
+- **Node Version**: 18+
+- **Production Branch**: main
+
+## Features Not Yet Implemented
+- ❌ Backend enrollment form processing
+- ❌ Database for storing inquiries
+- ❌ Email notifications
+- ❌ Payment integration
+- ❌ Student dashboard/portal
+- ❌ Admin panel for managing content
+- ❌ Blog/News section
+- ❌ Course curriculum details page
+- ❌ Live chat support
+- ❌ Analytics dashboard
+
+## Recommended Next Steps
+
+### Immediate Next Steps:
+1. **Deploy to Production**: Deploy to Cloudflare Pages for public access
+2. **Connect GitHub**: Push code to GitHub repository for version control
+3. **Test All Links**: Verify all CTA buttons and navigation work correctly
+4. **Mobile Testing**: Test on various mobile devices for responsiveness
+5. **Performance Optimization**: Run Lighthouse audit and optimize scores
+
+### Short-term Enhancements:
+1. **Add Countdown Timer**: Display countdown to November 10th batch start
+2. **Implement Analytics**: Add Google Analytics or Cloudflare Analytics
+3. **Form Integration**: Add enrollment form with backend processing
+4. **Email Capture**: Build newsletter subscription feature
+5. **Social Proof**: Add live enrollment counter
+
+### Medium-term Features:
+1. **Backend API**: Build API endpoints for form submissions
+2. **Database Integration**: Store inquiries in Cloudflare D1
+3. **Admin Dashboard**: Create admin panel to manage inquiries
+4. **Email Automation**: Set up automated welcome emails
+5. **Payment Gateway**: Integrate Razorpay/Stripe for payments
+
+### Long-term Vision:
+1. **Student Portal**: Build full student dashboard
+2. **Course Management**: Add curriculum and lesson management
+3. **Live Session Integration**: Embed Zoom/Google Meet links
+4. **Certificate Generation**: Automated certificate creation
+5. **Progress Tracking**: Student project submission and tracking system
+
+## Project Structure
+```
+webapp/
+├── src/
+│   ├── index.tsx           # Main Hono application
+│   └── renderer.tsx        # SSR renderer (if needed)
+├── public/
+│   └── static/
+│       ├── app.js          # Frontend JavaScript
+│       └── style.css       # Custom CSS with animations
+├── dist/                   # Build output (generated)
+├── .git/                   # Git repository
+├── .gitignore             # Git ignore rules
+├── ecosystem.config.cjs   # PM2 configuration
+├── package.json           # Dependencies and scripts
+├── tsconfig.json          # TypeScript configuration
+├── vite.config.ts         # Vite build configuration
+├── wrangler.jsonc         # Cloudflare configuration
+└── README.md              # This file
+```
+
+## Functional Entry URIs
+
+### Main Page:
+- **GET /**: Landing page with all sections
+  - Hero section with CTAs
+  - About program
+  - Benefits showcase
+  - Mentor profiles
+  - Student testimonials
+  - How to join
+  - FAQ section
+  - Final CTA
+  - Footer
+
+### Static Assets:
+- **GET /static/app.js**: Frontend JavaScript
+- **GET /static/style.css**: Custom CSS
+
+### External Links:
+- **Enrollment**: https://www.passionbots.in
+- **WhatsApp**: https://wa.me/?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship
+
+## Design System
+
+### Colors:
+- **Primary Blue**: `#0a2540` (passion-blue)
+- **Primary Orange**: `#ff6b35` (passion-orange)
+- **Accent Cyan**: `#00d4ff` (passion-cyan)
+- **Backgrounds**: Gray-50, White
+- **Text**: Gray-700, Gray-600
+
+### Typography:
+- **Font Family**: System fonts (-apple-system, Segoe UI, Roboto)
+- **Headings**: Bold, 4xl to 6xl sizes
+- **Body**: Regular, lg to xl sizes
+
+### Components:
+- **Buttons**: Rounded-full, Bold text, Shadow effects
+- **Cards**: Rounded-2xl, Shadow-lg, Hover effects
+- **Sections**: py-20, Alternating backgrounds
+
+### Animations:
+- Fade-in on scroll
+- Slide-in (left/right)
+- Float effects
+- Hover transforms
+- Stars background animation
+- Circuit pattern overlay
+
+## Performance Optimization
+- ✅ CDN-based assets (Tailwind, Font Awesome)
+- ✅ Optimized images (external CDN)
+- ✅ Minimal JavaScript
+- ✅ CSS animations (GPU-accelerated)
+- ✅ Lazy loading ready
+- ✅ Smooth scrolling
+
+## Browser Support
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- Mobile browsers (iOS Safari, Chrome Android)
+
+## Accessibility
+- Semantic HTML structure
+- ARIA labels where needed
+- Keyboard navigation support
+- Focus indicators
+- Color contrast compliance
+- Screen reader friendly
+
+## SEO Optimization
+- Meta description
+- Semantic HTML5 tags
+- Descriptive alt texts (to be added to images)
+- Fast loading time
+- Mobile responsive
+- Clean URL structure
+
+## Contact & Support
+- **Website**: https://www.passionbots.in
+- **Email**: info@passionbots.in
+- **WhatsApp**: Available via CTA buttons
+- **Social Media**: Facebook, Instagram, LinkedIn, YouTube
+
+## License
+© 2024 PassionBots. All rights reserved.
+
+## Last Updated
+October 24, 2025
+
+---
+
+**Building Future Engineers** 🚀🤖
