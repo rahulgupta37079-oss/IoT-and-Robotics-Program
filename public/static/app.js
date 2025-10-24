@@ -303,3 +303,36 @@ window.PassionBots = {
     debounce,
     throttle
 };
+
+// Accordion Toggle Function for Syllabus Modules
+function toggleAccordion(event) {
+    const button = event.currentTarget;
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('i.fa-chevron-down');
+    const accordion = button.closest('.module-accordion');
+    
+    // Close all other accordions
+    document.querySelectorAll('.module-accordion .accordion-content').forEach(item => {
+        if (item !== content && !item.classList.contains('hidden')) {
+            item.classList.add('hidden');
+            const otherIcon = item.previousElementSibling.querySelector('i.fa-chevron-down');
+            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+            item.closest('.module-accordion').classList.remove('ring-2', 'ring-passion-yellow');
+        }
+    });
+    
+    // Toggle current accordion
+    if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+        accordion.classList.add('ring-2', 'ring-passion-yellow');
+        // Scroll into view smoothly
+        setTimeout(() => {
+            accordion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    } else {
+        content.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+        accordion.classList.remove('ring-2', 'ring-passion-yellow');
+    }
+}

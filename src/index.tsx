@@ -412,6 +412,315 @@ app.get('/', (c) => {
             </div>
         </section>
 
+        <!-- Detailed 8-Module Syllabus Section -->
+        <section id="syllabus" class="py-24 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div class="inline-block bg-passion-yellow px-6 py-2 rounded-full text-black font-black text-sm uppercase tracking-wide mb-6">
+                            Complete Curriculum
+                        </div>
+                        <h2 class="text-5xl md:text-6xl font-black text-black mb-6 leading-tight">
+                            8-Module <span class="text-passion-yellow">Detailed Syllabus</span>
+                        </h2>
+                        <div class="w-32 h-2 bg-passion-yellow mx-auto mb-6"></div>
+                        <p class="text-xl text-gray-600 font-light">Master IoT & Robotics from fundamentals to advanced projects</p>
+                    </div>
+                    
+                    <!-- Accordion Modules -->
+                    <div class="space-y-4">
+                        <!-- Module 1 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">1</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Fundamentals of IoT & Robotics</h3>
+                                        <p class="text-gray-600 text-sm">Building the foundation for smart systems</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">What is IoT? What is a Robot? Understanding the ecosystem</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Real-world applications and industry use cases</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Introduction to sensors and embedded systems</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Overview of hardware-software integration</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 2 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">2</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Microcontrollers & Arduino Platform</h3>
+                                        <p class="text-gray-600 text-sm">Hands-on with the brain of robotics</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Introduction to microcontrollers and their applications</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Arduino IDE setup and environment configuration</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">ATmega328 architecture and pin configuration</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Building your first hardware project: LED Blink & beyond</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 3 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">3</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Programming & Communication Protocols</h3>
+                                        <p class="text-gray-600 text-sm">Master the language of embedded systems</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">C/C++ programming fundamentals for Arduino</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Digital and analog input/output operations</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">UART, SPI, and I2C communication protocols</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Bluetooth and WiFi connectivity basics</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 4 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">4</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">IoT Connectivity & Cloud Integration</h3>
+                                        <p class="text-gray-600 text-sm">Connect devices to the Internet of Things</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">WiFi, Bluetooth, and Zigbee wireless technologies</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">MQTT and HTTP protocols for IoT communication</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Sending sensor data to cloud platforms</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Home automation case study and practical implementation</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 5 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">5</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Sensors, Actuators & Embedded Integration</h3>
+                                        <p class="text-gray-600 text-sm">Build interactive robotic systems</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Sensor types: temperature, proximity, IR, ultrasonic, and more</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Actuators: DC motors, servo motors, and stepper motors</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Microcontroller interfacing techniques</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">IoT-controlled robotics project development</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 6 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">6</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Cloud Platforms & IoT System Design</h3>
+                                        <p class="text-gray-600 text-sm">Scale your IoT solutions globally</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">AWS IoT, Adafruit IO, and Google Cloud IoT basics</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Data acquisition, storage, and visualization techniques</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Edge computing vs cloud computing architecture</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Building real-time dashboards for IoT systems</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 7 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">7</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Capstone Projects & Industrial Mentorship</h3>
+                                        <p class="text-gray-600 text-sm">Build portfolio-worthy real-world projects</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Design and plan a major IoT-Robotics project from scratch</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">One-on-one mentor guidance throughout development</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Testing, debugging, and deployment strategies</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Professional documentation and presentation skills</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Module 8 -->
+                        <div class="module-accordion bg-white rounded-2xl shadow-lg border-2 border-gray-200 hover:border-passion-yellow transition-all duration-300">
+                            <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between" onclick="toggleAccordion(event)">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 bg-passion-yellow rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <span class="text-black font-black text-2xl">8</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-black text-black mb-2">Certification & Career Pathway</h3>
+                                        <p class="text-gray-600 text-sm">Launch your IoT & Robotics career</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-chevron-down text-2xl text-passion-yellow transition-transform duration-300"></i>
+                            </button>
+                            <div class="accordion-content hidden p-8 pt-0">
+                                <div class="pl-22 space-y-3">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Resume building and portfolio optimization workshop</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Dual certificates: Internship completion + Skill certification</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Career opportunities in IoT, robotics, and embedded systems</p>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-check-circle text-passion-yellow mt-1"></i>
+                                        <p class="text-gray-700">Lifetime access to PassionBots alumni network</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Mentors Section -->
         <section id="mentors" class="py-24 bg-white relative overflow-hidden">
             <div class="absolute inset-0 opacity-5">
