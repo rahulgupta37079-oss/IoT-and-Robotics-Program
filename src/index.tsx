@@ -166,9 +166,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
+                                        <img src="https://www.vit.ac.in/sites/default/files/vit-logo.png" 
                                              alt="VIT University" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">VIT University</div>
                                     </div>
                                 </div>
@@ -178,9 +179,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.1s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
+                                        <img src="https://www.bits-pilani.ac.in/wp-content/themes/bitstheme/images/BITS_logo.png" 
                                              alt="BITS Pilani" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">BITS Pilani</div>
                                     </div>
                                 </div>
@@ -190,9 +192,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png" 
+                                        <img src="https://www.srmist.edu.in/assets/images/logo.png" 
                                              alt="SRM University" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">SRM University</div>
                                     </div>
                                 </div>
@@ -202,9 +205,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.dypvp.edu.in/images/dpu-logo.png" 
+                                        <img src="https://dpu.edu.in/img/logo.png" 
                                              alt="DY Patil University" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://www.dypvp.edu.in/images/dpu-logo.png'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
                                 </div>
@@ -214,9 +218,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
+                                        <img src="https://jadavpuruniversity.in/assets/front/images/logo.png" 
                                              alt="Jadavpur University" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
                                 </div>
@@ -226,9 +231,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://hansrajcollege.ac.in/assets/images/logo/logo.png" 
+                                        <img src="https://www.hansrajcollege.ac.in/images/logo.png" 
                                              alt="Hansraj College" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://hansrajcollege.ac.in/assets/images/logo/logo.png'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
                                 </div>
@@ -238,9 +244,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
+                                        <img src="https://www.nitt.edu/home/academics/departments/logo.png" 
                                              alt="NIT Network" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">NIT Network</div>
                                     </div>
                                 </div>
@@ -250,9 +257,10 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg" 
+                                        <img src="https://www.iitb.ac.in/sites/www.iitb.ac.in/themes/touchm/logo.png" 
                                              alt="IIT Network" 
-                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg'" 
+                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">IIT Network</div>
                                     </div>
                                 </div>
@@ -1743,6 +1751,194 @@ app.get('/api/stats', async (c) => {
       success: false, 
       message: 'Failed to fetch statistics' 
     }, 500)
+  }
+})
+
+// Admin Dashboard Route
+app.get('/admin', async (c) => {
+  const { DB } = c.env
+  
+  try {
+    const enrollments = await DB.prepare('SELECT * FROM enrollments ORDER BY created_at DESC LIMIT 100').all()
+    const stats = await DB.prepare(`
+      SELECT 
+        COUNT(*) as total,
+        SUM(CASE WHEN course_type = 'premium' THEN 1 ELSE 0 END) as premium_count,
+        SUM(CASE WHEN course_type = 'learning-only' THEN 1 ELSE 0 END) as learning_only_count,
+        SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_count,
+        SUM(CASE WHEN status = 'contacted' THEN 1 ELSE 0 END) as contacted_count,
+        SUM(CASE WHEN status = 'enrolled' THEN 1 ELSE 0 END) as enrolled_count
+      FROM enrollments
+    `).first()
+    
+    return c.html(`
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Admin Dashboard - PassionBots Enrollments</title>
+          <script src="https://cdn.tailwindcss.com"></script>
+          <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+          <script>
+            tailwind.config = {
+              theme: {
+                extend: {
+                  colors: {
+                    'passion-yellow': '#FFD700',
+                    'passion-black': '#000000',
+                    'passion-dark': '#1a1a1a',
+                  }
+                }
+              }
+            }
+          </script>
+      </head>
+      <body class="bg-gray-50">
+          <div class="min-h-screen">
+              <!-- Header -->
+              <header class="bg-black text-white p-6 shadow-lg">
+                  <div class="container mx-auto flex justify-between items-center">
+                      <h1 class="text-3xl font-black">
+                          <span class="text-passion-yellow">PassionBots</span> Admin Dashboard
+                      </h1>
+                      <a href="/" class="bg-passion-yellow text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition">
+                          <i class="fas fa-home mr-2"></i>Back to Site
+                      </a>
+                  </div>
+              </header>
+
+              <div class="container mx-auto p-6">
+                  <!-- Stats Cards -->
+                  <div class="grid md:grid-cols-4 gap-6 mb-8">
+                      <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                          <div class="flex items-center justify-between">
+                              <div>
+                                  <p class="text-gray-600 text-sm font-semibold">Total Enrollments</p>
+                                  <p class="text-3xl font-black text-gray-800">${stats?.total || 0}</p>
+                              </div>
+                              <i class="fas fa-users text-4xl text-blue-500"></i>
+                          </div>
+                      </div>
+                      
+                      <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-yellow-500">
+                          <div class="flex items-center justify-between">
+                              <div>
+                                  <p class="text-gray-600 text-sm font-semibold">Premium Kit</p>
+                                  <p class="text-3xl font-black text-gray-800">${stats?.premium_count || 0}</p>
+                              </div>
+                              <i class="fas fa-box text-4xl text-yellow-500"></i>
+                          </div>
+                      </div>
+                      
+                      <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                          <div class="flex items-center justify-between">
+                              <div>
+                                  <p class="text-gray-600 text-sm font-semibold">Learning-Only</p>
+                                  <p class="text-3xl font-black text-gray-800">${stats?.learning_only_count || 0}</p>
+                              </div>
+                              <i class="fas fa-graduation-cap text-4xl text-green-500"></i>
+                          </div>
+                      </div>
+                      
+                      <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-orange-500">
+                          <div class="flex items-center justify-between">
+                              <div>
+                                  <p class="text-gray-600 text-sm font-semibold">Pending</p>
+                                  <p class="text-3xl font-black text-gray-800">${stats?.pending_count || 0}</p>
+                              </div>
+                              <i class="fas fa-clock text-4xl text-orange-500"></i>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Enrollments Table -->
+                  <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                      <div class="p-6 bg-gray-100 border-b flex justify-between items-center">
+                          <h2 class="text-2xl font-black text-gray-800">Recent Enrollments</h2>
+                          <button onclick="location.reload()" class="bg-passion-yellow text-black px-4 py-2 rounded-lg font-bold hover:bg-yellow-400 transition">
+                              <i class="fas fa-sync-alt mr-2"></i>Refresh
+                          </button>
+                      </div>
+                      
+                      <div class="overflow-x-auto">
+                          <table class="w-full">
+                              <thead class="bg-gray-200">
+                                  <tr>
+                                      <th class="p-4 text-left font-bold text-gray-700">ID</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Name</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Email</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Phone</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Course</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">University</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Status</th>
+                                      <th class="p-4 text-left font-bold text-gray-700">Date</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  ${enrollments.results.length === 0 ? `
+                                      <tr>
+                                          <td colspan="8" class="p-8 text-center text-gray-500">
+                                              <i class="fas fa-inbox text-4xl mb-4"></i>
+                                              <p class="font-semibold">No enrollments yet</p>
+                                              <p class="text-sm">Enrollments will appear here once students submit the form</p>
+                                          </td>
+                                      </tr>
+                                  ` : enrollments.results.map((enrollment: any) => `
+                                      <tr class="border-b hover:bg-gray-50">
+                                          <td class="p-4 font-mono text-sm">#${enrollment.id}</td>
+                                          <td class="p-4 font-semibold">${enrollment.name}</td>
+                                          <td class="p-4 text-sm">${enrollment.email}</td>
+                                          <td class="p-4 text-sm">${enrollment.phone}</td>
+                                          <td class="p-4">
+                                              <span class="px-3 py-1 rounded-full text-xs font-bold ${enrollment.course_type === 'premium' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                                                  ${enrollment.course_type === 'premium' ? '₹14,999 Premium' : '₹7,999 Learning'}
+                                              </span>
+                                          </td>
+                                          <td class="p-4 text-sm">${enrollment.university || '-'}</td>
+                                          <td class="p-4">
+                                              <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                                                enrollment.status === 'pending' ? 'bg-orange-100 text-orange-800' : 
+                                                enrollment.status === 'contacted' ? 'bg-blue-100 text-blue-800' : 
+                                                enrollment.status === 'enrolled' ? 'bg-green-100 text-green-800' : 
+                                                'bg-red-100 text-red-800'
+                                              }">
+                                                  ${enrollment.status}
+                                              </span>
+                                          </td>
+                                          <td class="p-4 text-sm text-gray-600">${new Date(enrollment.created_at).toLocaleString()}</td>
+                                      </tr>
+                                  `).join('')}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+
+                  <!-- API Endpoints Info -->
+                  <div class="mt-8 bg-black text-white p-6 rounded-lg">
+                      <h3 class="text-xl font-black mb-4 text-passion-yellow">API Endpoints</h3>
+                      <div class="space-y-2 font-mono text-sm">
+                          <p><span class="text-green-400">GET</span> /admin - This admin dashboard</p>
+                          <p><span class="text-green-400">GET</span> /api/enrollments - Get all enrollments (JSON)</p>
+                          <p><span class="text-green-400">GET</span> /api/stats - Get statistics (JSON)</p>
+                          <p><span class="text-yellow-400">POST</span> /api/enroll - Submit new enrollment</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </body>
+      </html>
+    `)
+  } catch (error) {
+    console.error('Admin dashboard error:', error)
+    return c.html(`
+      <html>
+        <body>
+          <h1>Error loading admin dashboard</h1>
+          <p>${error}</p>
+        </body>
+      </html>
+    `, 500)
   }
 })
 
