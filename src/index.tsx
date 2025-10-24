@@ -1,7 +1,15 @@
 import { Hono } from 'hono'
 import { serveStatic } from 'hono/cloudflare-workers'
+import { cors } from 'hono/cors'
 
-const app = new Hono()
+type Bindings = {
+  DB: D1Database;
+}
+
+const app = new Hono<{ Bindings: Bindings }>()
+
+// Enable CORS for API routes
+app.use('/api/*', cors())
 
 // Serve static files from public directory
 app.use('/static/*', serveStatic({ root: './public' }))
@@ -186,50 +194,60 @@ app.get('/', (c) => {
                             
                             <!-- University 4: DY Patil -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-3xl font-black text-gray-700 mb-2">DY Patil</div>
-                                        <div class="text-sm text-gray-500 font-semibold">DY Patil University</div>
+                                        <img src="https://www.dypvp.edu.in/images/dpu-logo.png" 
+                                             alt="DY Patil University" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 5: Jadavpur -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-3xl font-black text-gray-700 mb-2">Jadavpur</div>
-                                        <div class="text-sm text-gray-500 font-semibold">Jadavpur University</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
+                                             alt="Jadavpur University" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 6: Hansraj -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-3xl font-black text-gray-700 mb-2">Hansraj</div>
-                                        <div class="text-sm text-gray-500 font-semibold">Hansraj College</div>
+                                        <img src="https://hansrajcollege.ac.in/assets/images/logo/logo.png" 
+                                             alt="Hansraj College" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 7: NIT -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-4xl font-black text-gray-700 mb-2">NIT</div>
-                                        <div class="text-sm text-gray-500 font-semibold">NIT Network</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
+                                             alt="NIT Network" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">NIT Network</div>
                                     </div>
                                 </div>
                             </div>
                             
                             <!-- University 8: IIT -->
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
-                                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
+                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <div class="text-4xl font-black text-gray-700 mb-2">IIT</div>
-                                        <div class="text-sm text-gray-500 font-semibold">IIT Network</div>
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg" 
+                                             alt="IIT Network" 
+                                             class="h-20 mx-auto mb-3 filter grayscale hover:grayscale-0 transition-all duration-300">
+                                        <div class="text-sm text-gray-700 font-semibold">IIT Network</div>
                                     </div>
                                 </div>
                             </div>
@@ -1475,6 +1493,158 @@ app.get('/', (c) => {
     </body>
     </html>
   `)
+})
+
+// API: Submit enrollment form
+app.post('/api/enroll', async (c) => {
+  try {
+    const { DB } = c.env
+    const body = await c.req.json()
+    
+    // Validate required fields
+    const { name, email, phone, course_type, university, year_of_study, message } = body
+    
+    if (!name || !email || !phone || !course_type) {
+      return c.json({ 
+        success: false, 
+        message: 'Name, email, phone, and course type are required' 
+      }, 400)
+    }
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+      return c.json({ 
+        success: false, 
+        message: 'Invalid email format' 
+      }, 400)
+    }
+    
+    // Validate phone format (10 digits)
+    const phoneRegex = /^\d{10}$/
+    if (!phoneRegex.test(phone.replace(/[^0-9]/g, ''))) {
+      return c.json({ 
+        success: false, 
+        message: 'Phone number must be 10 digits' 
+      }, 400)
+    }
+    
+    // Validate course type
+    if (!['premium', 'learning-only'].includes(course_type)) {
+      return c.json({ 
+        success: false, 
+        message: 'Invalid course type' 
+      }, 400)
+    }
+    
+    // Insert into database
+    const result = await DB.prepare(`
+      INSERT INTO enrollments (name, email, phone, course_type, university, year_of_study, message)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).bind(name, email, phone, course_type, university || null, year_of_study || null, message || null).run()
+    
+    return c.json({ 
+      success: true, 
+      message: 'Enrollment submitted successfully! We will contact you soon.',
+      enrollment_id: result.meta.last_row_id
+    })
+    
+  } catch (error) {
+    console.error('Enrollment error:', error)
+    return c.json({ 
+      success: false, 
+      message: 'Failed to submit enrollment. Please try again.' 
+    }, 500)
+  }
+})
+
+// API: Get all enrollments (admin view)
+app.get('/api/enrollments', async (c) => {
+  try {
+    const { DB } = c.env
+    
+    // Get query parameters for filtering
+    const status = c.req.query('status') || null
+    const limit = parseInt(c.req.query('limit') || '100')
+    const offset = parseInt(c.req.query('offset') || '0')
+    
+    let query = 'SELECT * FROM enrollments'
+    const params: any[] = []
+    
+    if (status && ['pending', 'contacted', 'enrolled', 'rejected'].includes(status)) {
+      query += ' WHERE status = ?'
+      params.push(status)
+    }
+    
+    query += ' ORDER BY created_at DESC LIMIT ? OFFSET ?'
+    params.push(limit, offset)
+    
+    const result = await DB.prepare(query).bind(...params).all()
+    
+    // Get total count
+    const countQuery = status 
+      ? 'SELECT COUNT(*) as total FROM enrollments WHERE status = ?'
+      : 'SELECT COUNT(*) as total FROM enrollments'
+    const countParams = status ? [status] : []
+    const countResult = await DB.prepare(countQuery).bind(...countParams).first()
+    
+    return c.json({
+      success: true,
+      enrollments: result.results,
+      total: countResult?.total || 0,
+      limit,
+      offset
+    })
+    
+  } catch (error) {
+    console.error('Fetch enrollments error:', error)
+    return c.json({ 
+      success: false, 
+      message: 'Failed to fetch enrollments' 
+    }, 500)
+  }
+})
+
+// API: Get enrollment statistics
+app.get('/api/stats', async (c) => {
+  try {
+    const { DB } = c.env
+    
+    // Get counts by status
+    const stats = await DB.prepare(`
+      SELECT 
+        status,
+        COUNT(*) as count,
+        course_type,
+        COUNT(*) as type_count
+      FROM enrollments
+      GROUP BY status, course_type
+    `).all()
+    
+    // Get total count
+    const total = await DB.prepare('SELECT COUNT(*) as count FROM enrollments').first()
+    
+    // Get today's count
+    const today = await DB.prepare(`
+      SELECT COUNT(*) as count 
+      FROM enrollments 
+      WHERE DATE(created_at) = DATE('now')
+    `).first()
+    
+    return c.json({
+      success: true,
+      total: total?.count || 0,
+      today: today?.count || 0,
+      by_status: stats.results
+    })
+    
+  } catch (error) {
+    console.error('Stats error:', error)
+    return c.json({ 
+      success: false, 
+      message: 'Failed to fetch statistics' 
+    }, 500)
+  }
 })
 
 export default app
