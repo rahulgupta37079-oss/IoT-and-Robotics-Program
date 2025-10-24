@@ -449,3 +449,132 @@ button, a {
   backface-visibility: hidden;
   perspective: 1000px;
 }
+
+/* WhatsApp-Style Testimonial Bubbles */
+.whatsapp-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.whatsapp-bubble-green {
+  background: #dcf8c6;
+  border-radius: 18px 18px 4px 18px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  margin-left: auto;
+  max-width: 85%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  color: #303030;
+  font-size: 15px;
+  line-height: 1.5;
+  animation: slideInRight 0.5s ease-out both;
+}
+
+.whatsapp-bubble-grey {
+  background: #f1f1f1;
+  border-radius: 18px 18px 18px 4px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  max-width: 85%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  color: #303030;
+  font-size: 15px;
+  line-height: 1.5;
+  animation: slideInLeft 0.5s ease-out both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.whatsapp-bubble-green strong,
+.whatsapp-bubble-grey strong {
+  color: #000000;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.whatsapp-bubble-green .time,
+.whatsapp-bubble-grey .time {
+  font-size: 11px;
+  color: #666666;
+  margin-top: 6px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* Stagger animation delays for testimonials */
+.whatsapp-bubble-green:nth-child(1),
+.whatsapp-bubble-grey:nth-child(1) { animation-delay: 0s; }
+.whatsapp-bubble-green:nth-child(2),
+.whatsapp-bubble-grey:nth-child(2) { animation-delay: 0.1s; }
+.whatsapp-bubble-green:nth-child(3),
+.whatsapp-bubble-grey:nth-child(3) { animation-delay: 0.2s; }
+.whatsapp-bubble-green:nth-child(4),
+.whatsapp-bubble-grey:nth-child(4) { animation-delay: 0.3s; }
+.whatsapp-bubble-green:nth-child(5),
+.whatsapp-bubble-grey:nth-child(5) { animation-delay: 0.4s; }
+.whatsapp-bubble-green:nth-child(6),
+.whatsapp-bubble-grey:nth-child(6) { animation-delay: 0.5s; }
+
+/* WhatsApp container scrolling */
+.whatsapp-scrollable {
+  max-height: 600px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding-right: 10px;
+}
+
+.whatsapp-scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.whatsapp-scrollable::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.whatsapp-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.5);
+  border-radius: 10px;
+}
+
+.whatsapp-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.7);
+}
+
+/* Mobile responsiveness for WhatsApp bubbles */
+@media (max-width: 768px) {
+  .whatsapp-bubble-green,
+  .whatsapp-bubble-grey {
+    max-width: 90%;
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+  
+  .whatsapp-scrollable {
+    max-height: 500px;
+  }
+}

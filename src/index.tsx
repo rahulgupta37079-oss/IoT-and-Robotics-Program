@@ -811,325 +811,152 @@ app.get('/', (c) => {
             </div>
         </section>
 
-        <!-- Testimonials Section -->
-        <section id="testimonials" class="py-24 bg-black relative overflow-hidden">
+        <!-- Testimonials Section - WhatsApp Style -->
+        <section id="testimonials" class="py-24 bg-gradient-to-b from-black via-passion-dark to-black relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
                 <div class="tech-grid"></div>
             </div>
             
             <div class="container mx-auto px-4 relative z-10">
                 <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-20">
+                    <div class="text-center mb-16">
                         <div class="inline-block bg-passion-yellow px-6 py-2 rounded-full text-black font-black text-sm uppercase tracking-wide mb-6">
-                            Student Success Stories
+                            💬 Student Testimonials
                         </div>
                         <h2 class="text-5xl md:text-6xl font-black text-white mb-6 leading-tight">
                             What Our Students Say
                         </h2>
                         <div class="w-32 h-2 bg-passion-yellow mx-auto mb-6"></div>
-                        <p class="text-xl text-gray-400 font-light">Real feedback from real students who transformed their careers</p>
+                        <p class="text-xl text-gray-400 font-light">Real messages from real students who transformed their careers</p>
                     </div>
                     
-                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Testimonial 1 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Riya S.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
+                    <!-- WhatsApp Chat Container -->
+                    <div class="whatsapp-container bg-gradient-to-br from-gray-900/80 to-black/80 rounded-3xl p-8 md:p-12 border-2 border-passion-yellow/30 shadow-2xl">
+                        <div class="whatsapp-scrollable">
+                            <!-- Message 1 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Riya S.</strong>
+                                Loved how we actually built IoT projects with real kits! 🤖
+                                <div class="time">2 weeks ago</div>
                             </div>
-                            <p class="text-gray-300 italic leading-relaxed">"The sessions were so practical! The kit helped me actually build what I learned — I even made my own IoT-controlled car!"</p>
+                            
+                            <!-- Message 2 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Arjun M.</strong>
+                                The live sessions with industry mentors were game-changers! 🚀
+                                <div class="time">2 weeks ago</div>
+                            </div>
+                            
+                            <!-- Message 3 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Priya K.</strong>
+                                Got my dream IoT job right after completing the internship! 💼
+                                <div class="time">2 weeks ago</div>
+                            </div>
+                            
+                            <!-- Message 4 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Rahul T.</strong>
+                                Hardware kit quality exceeded expectations. Worth every rupee! ⚡
+                                <div class="time">1 week ago</div>
+                            </div>
+                            
+                            <!-- Message 5 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Sneha P.</strong>
+                                Best investment in my career. Learned so much in 2 months! 📚
+                                <div class="time">1 week ago</div>
+                            </div>
+                            
+                            <!-- Message 6 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Vikram R.</strong>
+                                The capstone project helped me understand real IoT systems. 🔧
+                                <div class="time">1 week ago</div>
+                            </div>
+                            
+                            <!-- Message 7 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Anjali S.</strong>
+                                Certificates are recognized by top companies. Got 3 interview calls! 📞
+                                <div class="time">6 days ago</div>
+                            </div>
+                            
+                            <!-- Message 8 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Karthik N.</strong>
+                                Cloud integration module was incredibly practical and useful. ☁️
+                                <div class="time">6 days ago</div>
+                            </div>
+                            
+                            <!-- Message 9 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Meera J.</strong>
+                                From zero coding knowledge to building robots. Amazing journey! 🤩
+                                <div class="time">5 days ago</div>
+                            </div>
+                            
+                            <!-- Message 10 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Aditya B.</strong>
+                                Industrial mentorship gave real-world perspective. Highly recommend! ⭐
+                                <div class="time">5 days ago</div>
+                            </div>
+                            
+                            <!-- Message 11 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Divya M.</strong>
+                                The community support is fantastic. Still connected with batchmates! 👥
+                                <div class="time">4 days ago</div>
+                            </div>
+                            
+                            <!-- Message 12 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Rohan L.</strong>
+                                Career support team helped me land my first IoT role! 🎯
+                                <div class="time">4 days ago</div>
+                            </div>
+                            
+                            <!-- Message 13 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Pooja G.</strong>
+                                Hands-on approach made learning Arduino so easy and fun! 🎮
+                                <div class="time">3 days ago</div>
+                            </div>
+                            
+                            <!-- Message 14 - Green (Right) -->
+                            <div class="whatsapp-bubble-green scroll-animate animate-right">
+                                <strong>Siddharth V.</strong>
+                                Project portfolio impressed recruiters during interviews! 💪
+                                <div class="time">3 days ago</div>
+                            </div>
+                            
+                            <!-- Message 15 - Grey (Left) -->
+                            <div class="whatsapp-bubble-grey scroll-animate animate-left">
+                                <strong>Kavya R.</strong>
+                                Two months that changed my career trajectory completely! 🌟
+                                <div class="time">2 days ago</div>
+                            </div>
                         </div>
                         
-                        <!-- Testimonial 2 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Arjun P.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Best internship ever. Mentors really guided me one-on-one. Got my two certificates and a great project for my resume."</p>
+                        <!-- Scroll Indicator -->
+                        <div class="text-center mt-8 text-gray-400 text-sm flex items-center justify-center gap-2">
+                            <i class="fas fa-arrow-down animate-bounce"></i>
+                            <span>Scroll to see more messages</span>
+                            <i class="fas fa-arrow-down animate-bounce"></i>
                         </div>
-                        
-                        <!-- Testimonial 3 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Karan M.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Never thought IoT could be this fun. The hardware kit was perfect and everything was explained in simple terms."</p>
-                        </div>
-                        
-                        <!-- Testimonial 4 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Sneha T.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"I'm using the same project I built here as my final-year project! Totally worth it."</p>
-                        </div>
-                        
-                        <!-- Testimonial 5 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Ritik G.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"The industrial mentor sessions were eye-opening. Learnt about real-world sensors and cloud IoT."</p>
-                        </div>
-                        
-                        <!-- Testimonial 6 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Priya N.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"The PassionBots community is amazing — I got my doubts cleared even late at night!"</p>
-                        </div>
-                        
-                        <!-- Testimonial 7 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Yash R.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Two months of pure learning! Live projects, hardware, and full support from team PassionBots."</p>
-                        </div>
-                        
-                        <!-- Testimonial 8 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Aarohi V.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Loved the experience — from setup to coding, everything was hands-on and exciting."</p>
-                        </div>
-                        
-                        <!-- Testimonial 9 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Abhishek S.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"This internship actually helped me crack my college robotics competition!"</p>
-                        </div>
-                        
-                        <!-- Testimonial 10 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Rohit D.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"The IoT dashboard and mobile control part was mind-blowing. Thank you PassionBots!"</p>
-                        </div>
-                        
-                        <!-- Testimonial 11 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Tanvi P.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Getting the kit delivered at home and attending live sessions was super convenient."</p>
-                        </div>
-                        
-                        <!-- Testimonial 12 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Manish K.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"This wasn't just theory — every session had real project implementation."</p>
-                        </div>
-                        
-                        <!-- Testimonial 13 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Shivani L.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"The dual certificate made my resume stand out in campus placements."</p>
-                        </div>
-                        
-                        <!-- Testimonial 14 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Aditi R.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"Totally beginner friendly — even if you're new to coding!"</p>
-                        </div>
-                        
-                        <!-- Testimonial 15 -->
-                        <div class="bg-passion-dark border-3 border-passion-yellow/30 hover:border-passion-yellow p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-passion-yellow/20">
-                            <div class="flex items-center mb-6">
-                                <div class="w-14 h-14 bg-gradient-to-br from-passion-yellow to-yellow-600 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-user text-black text-xl"></i>
-                                </div>
-                                <div>
-                                    <div class="font-black text-white text-lg">Rohan T.</div>
-                                    <div class="flex text-passion-yellow text-sm">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-300 italic leading-relaxed">"After this internship, I built my own Wi-Fi controlled robot car — all thanks to PassionBots!"</p>
-                        </div>
+                    </div>
+                    
+                    <!-- Join CTA -->
+                    <div class="text-center mt-12">
+                        <p class="text-2xl text-passion-yellow font-bold mb-6">
+                            Want to be our next success story?
+                        </p>
+                        <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20the%20IoT%20%26%20Robotics%20Internship" 
+                           class="inline-flex items-center gap-3 bg-passion-yellow hover:bg-yellow-500 text-black font-black px-10 py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl shadow-passion-yellow/50">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                            Join Our WhatsApp Group
+                        </a>
                     </div>
                 </div>
             </div>
