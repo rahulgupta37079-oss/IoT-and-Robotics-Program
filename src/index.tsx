@@ -192,9 +192,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png" 
+                                        <img src="https://cdn.worldvectorlogo.com/logos/srm-university.svg" 
                                              alt="SRM University" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/S/srm-university-logo-8CA40D3C6F-seeklogo.com.png'" 
+                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/srm-university2821.logowik.com.webp'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">SRM University</div>
                                     </div>
@@ -205,9 +205,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/df/Dr._D._Y._Patil_Vidyapeeth_logo.png" 
+                                        <img src="https://logowik.com/content/uploads/images/dy-patil-university4889.logowik.com.webp" 
                                              alt="DY Patil University" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/D/dy-patil-university-logo-486FF6E5EF-seeklogo.com.png'" 
+                                             onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/dy-patil-university-pune.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
@@ -218,9 +218,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
+                                        <img src="https://logowik.com/content/uploads/images/jadavpur-university1877.logowik.com.webp" 
                                              alt="Jadavpur University" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/J/jadavpur-university-logo-CA1043301D-seeklogo.com.png'" 
+                                             onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/jadavpur-university.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
@@ -231,9 +231,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
+                                        <img src="https://logowik.com/content/uploads/images/hansraj-college7329.logowik.com.webp" 
                                              alt="Hansraj College" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/H/hansraj-college-logo-BC2C7CB3E8-seeklogo.com.png'" 
+                                             onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/hansraj-college.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
@@ -244,11 +244,11 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
-                                             alt="NIT Network" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/N/nit-logo-29FD106555-seeklogo.com.png'" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/9/91/SVNIT_logo.png" 
+                                             alt="NIT Ahmedabad" 
+                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/national-institute-of-technology-ahmedabad5446.logowik.com.webp'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-                                        <div class="text-sm text-gray-700 font-semibold">NIT Network</div>
+                                        <div class="text-sm text-gray-700 font-semibold">NIT Ahmedabad</div>
                                     </div>
                                 </div>
                             </div>
@@ -257,11 +257,11 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg" 
-                                             alt="IIT Network" 
-                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/I/iit-bombay-logo-90EFB1B2CA-seeklogo.com.png'" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/0/00/IIT_Hyderabad_Insignia.png" 
+                                             alt="IIT Hyderabad" 
+                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/iit-hyderabad5527.logowik.com.webp'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
-                                        <div class="text-sm text-gray-700 font-semibold">IIT Network</div>
+                                        <div class="text-sm text-gray-700 font-semibold">IIT Hyderabad</div>
                                     </div>
                                 </div>
                             </div>
