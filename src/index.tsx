@@ -166,9 +166,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.vit.ac.in/sites/default/files/vit-logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
                                              alt="VIT University" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg'" 
+                                             onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Vellore_Institute_of_Technology/Vellore_Institute_of_Technology-Logo.wine.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">VIT University</div>
                                     </div>
@@ -179,9 +179,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.1s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.bits-pilani.ac.in/wp-content/themes/bitstheme/images/BITS_logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
                                              alt="BITS Pilani" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg'" 
+                                             onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Birla_Institute_of_Technology_and_Science%2C_Pilani/Birla_Institute_of_Technology_and_Science%2C_Pilani-Logo.wine.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">BITS Pilani</div>
                                     </div>
@@ -192,9 +192,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.srmist.edu.in/assets/images/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png" 
                                              alt="SRM University" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/1/11/SRM_Institute_of_Science_and_Technology_logo.png'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/S/srm-university-logo-8CA40D3C6F-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">SRM University</div>
                                     </div>
@@ -205,9 +205,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://dpu.edu.in/img/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/df/Dr._D._Y._Patil_Vidyapeeth_logo.png" 
                                              alt="DY Patil University" 
-                                             onerror="this.onerror=null; this.src='https://www.dypvp.edu.in/images/dpu-logo.png'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/D/dy-patil-university-logo-486FF6E5EF-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
@@ -218,9 +218,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://jadavpuruniversity.in/assets/front/images/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
                                              alt="Jadavpur University" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/J/jadavpur-university-logo-CA1043301D-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
@@ -231,9 +231,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.hansrajcollege.ac.in/images/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
                                              alt="Hansraj College" 
-                                             onerror="this.onerror=null; this.src='https://hansrajcollege.ac.in/assets/images/logo/logo.png'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/H/hansraj-college-logo-BC2C7CB3E8-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
@@ -244,9 +244,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.nitt.edu/home/academics/departments/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
                                              alt="NIT Network" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/N/nit-logo-29FD106555-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">NIT Network</div>
                                     </div>
@@ -257,9 +257,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://www.iitb.ac.in/sites/www.iitb.ac.in/themes/touchm/logo.png" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg" 
                                              alt="IIT Network" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/5/54/Indian_Institute_of_Technology%2C_Bombay_Logo.svg'" 
+                                             onerror="this.onerror=null; this.src='https://seeklogo.com/images/I/iit-bombay-logo-90EFB1B2CA-seeklogo.com.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">IIT Network</div>
                                     </div>
