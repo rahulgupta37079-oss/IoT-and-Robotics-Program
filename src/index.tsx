@@ -169,7 +169,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
                                              alt="VIT University" 
                                              onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Vellore_Institute_of_Technology/Vellore_Institute_of_Technology-Logo.wine.svg'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">VIT University</div>
                                     </div>
                                 </div>
@@ -182,7 +183,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
                                              alt="BITS Pilani" 
                                              onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Birla_Institute_of_Technology_and_Science%2C_Pilani/Birla_Institute_of_Technology_and_Science%2C_Pilani-Logo.wine.svg'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">BITS Pilani</div>
                                     </div>
                                 </div>
@@ -195,7 +197,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/SRM_LOGO.png" 
                                              alt="SRM University" 
                                              onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/srm-university.svg'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">SRM University</div>
                                     </div>
                                 </div>
@@ -208,7 +211,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/D._Y._Patil_University_logo.png" 
                                              alt="DY Patil University" 
                                              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/d/df/Dr._D._Y._Patil_Vidyapeeth_logo.png'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
                                 </div>
@@ -221,7 +225,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
                                              alt="Jadavpur University" 
                                              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/6/6c/Jadavpur_University_Logo.svg'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
                                 </div>
@@ -234,7 +239,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
                                              alt="Hansraj College" 
                                              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/1/1f/Hansraj_College_Logo.png'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
                                 </div>
@@ -247,7 +253,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
                                              alt="NIT" 
                                              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">NIT</div>
                                     </div>
                                 </div>
@@ -260,7 +267,8 @@ app.get('/', (c) => {
                                         <img src="https://upload.wikimedia.org/wikipedia/en/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg" 
                                              alt="IIT" 
                                              onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg'" 
-                                             class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
+                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
+                                             loading="eager">
                                         <div class="text-sm text-gray-700 font-semibold">IIT</div>
                                     </div>
                                 </div>
