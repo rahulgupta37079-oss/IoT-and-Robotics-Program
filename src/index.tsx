@@ -160,70 +160,70 @@ app.get('/', (c) => {
                     </h3>
                     
                     <!-- University Logo Carousel -->
-                    <div class="relative py-8">
-                        <div class="flex items-center justify-center gap-8 flex-wrap max-w-6xl mx-auto">
+                    <div style="background: #f0f0f0; padding: 40px; border-radius: 20px;">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1000px; margin: 0 auto;">
                             <!-- University 1: VIT -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
-                                     alt="VIT" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
-                                <p class="text-xs text-center mt-2 font-semibold">VIT University</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: #666;">
+                                    VIT
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">VIT University</p>
                             </div>
                             
                             <!-- University 2: BITS Pilani -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
-                                     alt="BITS" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
-                                <p class="text-xs text-center mt-2 font-semibold">BITS Pilani</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: white; text-align: center; line-height: 1.2;">
+                                    BITS<br/>Pilani
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">BITS Pilani</p>
                             </div>
                             
                             <!-- University 3: SRM -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/SRM_LOGO.png" 
-                                     alt="SRM" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
-                                <p class="text-xs text-center mt-2 font-semibold">SRM University</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; color: white;">
+                                    SRM
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">SRM University</p>
                             </div>
                             
                             <!-- University 4: DY Patil -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/D._Y._Patil_University_logo.png" 
-                                     alt="DY Patil" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
-                                <p class="text-xs text-center mt-2 font-semibold">DY Patil</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: white; text-align: center; line-height: 1.2;">
+                                    DY<br/>Patil
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">DY Patil</p>
                             </div>
                             
                             <!-- University 5: Jadavpur -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
-                                     alt="Jadavpur" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
-                                <p class="text-xs text-center mt-2 font-semibold">Jadavpur</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #065f46 0%, #10b981 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; color: white; text-align: center; line-height: 1.2;">
+                                    Jadavpur
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">Jadavpur</p>
                             </div>
                             
                             <!-- University 6: Hansraj -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
-                                     alt="Hansraj" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
-                                <p class="text-xs text-center mt-2 font-semibold">Hansraj</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; color: white; text-align: center; line-height: 1.2;">
+                                    Hansraj
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">Hansraj</p>
                             </div>
                             
                             <!-- University 7: NIT -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
-                                     alt="NIT" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
-                                <p class="text-xs text-center mt-2 font-semibold">NIT</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: white;">
+                                    NIT
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">NIT</p>
                             </div>
                             
                             <!-- University 8: IIT -->
-                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
-                                <img src="https://upload.wikimedia.org/wikipedia/en/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg" 
-                                     alt="IIT" 
-                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
-                                <p class="text-xs text-center mt-2 font-semibold">IIT</p>
+                            <div style="background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 140px; border: 2px solid #FFD700;">
+                                <div style="width: 80px; height: 80px; margin: 0 auto; background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; color: white;">
+                                    IIT
+                                </div>
+                                <p style="font-size: 12px; text-align: center; margin-top: 8px; font-weight: 600; color: #333;">IIT</p>
                             </div>
                         </div>
                     </div>
