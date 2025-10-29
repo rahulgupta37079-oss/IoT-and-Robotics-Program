@@ -192,7 +192,7 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/d24d71557853c41c90f940523fbcd616" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/SRM_LOGO.png" 
                                              alt="SRM University" 
                                              onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/srm-university.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
@@ -205,9 +205,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/06e449900f018165fa1c752048e124c8" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/D._Y._Patil_University_logo.png" 
                                              alt="DY Patil University" 
-                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/dy-patil-university4889.logowik.com.webp'" 
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/d/df/Dr._D._Y._Patil_Vidyapeeth_logo.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
                                     </div>
@@ -218,9 +218,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/87f11f235696cd1362eb364f9fafb8cc" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
                                              alt="Jadavpur University" 
-                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/jadavpur-university1877.logowik.com.webp'" 
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/6/6c/Jadavpur_University_Logo.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
                                     </div>
@@ -231,9 +231,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/d82fdb6578f87407f0c70290b93df896" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
                                              alt="Hansraj College" 
-                                             onerror="this.onerror=null; this.src='https://logowik.com/content/uploads/images/hansraj-college7329.logowik.com.webp'" 
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/1/1f/Hansraj_College_Logo.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
                                     </div>
@@ -244,9 +244,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/aed1668f7e5878370f2f8e29951d6263" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
                                              alt="NIT" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/9/91/SVNIT_logo.png'" 
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">NIT</div>
                                     </div>
@@ -257,9 +257,9 @@ app.get('/', (c) => {
                             <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
                                 <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
                                     <div class="text-center">
-                                        <img src="https://page.gensparksite.com/v1/base64_upload/6c40de1a9a76f1b7001660b32cfea0bc" 
+                                        <img src="https://upload.wikimedia.org/wikipedia/en/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg" 
                                              alt="IIT" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/0/00/IIT_Hyderabad_Insignia.png'" 
+                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg'" 
                                              class="h-20 mx-auto mb-3 object-contain filter grayscale hover:grayscale-0 transition-all duration-300">
                                         <div class="text-sm text-gray-700 font-semibold">IIT</div>
                                     </div>
