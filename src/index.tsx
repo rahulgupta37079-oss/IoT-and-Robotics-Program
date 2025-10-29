@@ -160,118 +160,70 @@ app.get('/', (c) => {
                     </h3>
                     
                     <!-- University Logo Carousel -->
-                    <div class="relative overflow-hidden py-8">
-                        <div class="university-carousel flex items-center justify-center gap-12 flex-wrap">
+                    <div class="relative py-8">
+                        <div class="flex items-center justify-center gap-8 flex-wrap max-w-6xl mx-auto">
                             <!-- University 1: VIT -->
-                            <div class="university-logo-item scroll-animate">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
-                                             alt="VIT University" 
-                                             onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Vellore_Institute_of_Technology/Vellore_Institute_of_Technology-Logo.wine.svg'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">VIT University</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/c/c5/Vellore_Institute_of_Technology_seal_2017.svg" 
+                                     alt="VIT" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
+                                <p class="text-xs text-center mt-2 font-semibold">VIT University</p>
                             </div>
                             
                             <!-- University 2: BITS Pilani -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.1s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
-                                             alt="BITS Pilani" 
-                                             onerror="this.onerror=null; this.src='https://www.logo.wine/a/logo/Birla_Institute_of_Technology_and_Science%2C_Pilani/Birla_Institute_of_Technology_and_Science%2C_Pilani-Logo.wine.svg'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">BITS Pilani</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg" 
+                                     alt="BITS" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
+                                <p class="text-xs text-center mt-2 font-semibold">BITS Pilani</p>
                             </div>
                             
                             <!-- University 3: SRM -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.2s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/SRM_LOGO.png" 
-                                             alt="SRM University" 
-                                             onerror="this.onerror=null; this.src='https://cdn.worldvectorlogo.com/logos/srm-university.svg'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">SRM University</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/SRM_LOGO.png" 
+                                     alt="SRM" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
+                                <p class="text-xs text-center mt-2 font-semibold">SRM University</p>
                             </div>
                             
                             <!-- University 4: DY Patil -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.3s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/D._Y._Patil_University_logo.png" 
-                                             alt="DY Patil University" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/d/df/Dr._D._Y._Patil_Vidyapeeth_logo.png'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">DY Patil University</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/D._Y._Patil_University_logo.png" 
+                                     alt="DY Patil" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
+                                <p class="text-xs text-center mt-2 font-semibold">DY Patil</p>
                             </div>
                             
                             <!-- University 5: Jadavpur -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.4s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
-                                             alt="Jadavpur University" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/6/6c/Jadavpur_University_Logo.svg'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">Jadavpur University</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Jadavpur_University_Logo.svg" 
+                                     alt="Jadavpur" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
+                                <p class="text-xs text-center mt-2 font-semibold">Jadavpur</p>
                             </div>
                             
                             <!-- University 6: Hansraj -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.5s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
-                                             alt="Hansraj College" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/1/1f/Hansraj_College_Logo.png'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">Hansraj College</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/1/1f/Hansraj_College_Logo.png" 
+                                     alt="Hansraj" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
+                                <p class="text-xs text-center mt-2 font-semibold">Hansraj</p>
                             </div>
                             
                             <!-- University 7: NIT -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.6s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
-                                             alt="NIT" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">NIT</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/f/f6/National_Institute_of_Technology%2C_Trichy_Logo.png" 
+                                     alt="NIT" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block; object-fit: contain;">
+                                <p class="text-xs text-center mt-2 font-semibold">NIT</p>
                             </div>
                             
                             <!-- University 8: IIT -->
-                            <div class="university-logo-item scroll-animate" style="animation-delay: 0.7s">
-                                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-110 border-2 border-transparent hover:border-passion-yellow">
-                                    <div class="text-center">
-                                        <img src="https://upload.wikimedia.org/wikipedia/en/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg" 
-                                             alt="IIT" 
-                                             onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg'" 
-                                             class="h-20 w-20 mx-auto mb-3 object-contain transition-all duration-300" 
-                                             loading="eager">
-                                        <div class="text-sm text-gray-700 font-semibold">IIT</div>
-                                    </div>
-                                </div>
+                            <div class="bg-white p-4 rounded-xl shadow-md" style="width: 140px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/en/0/06/Indian_Institute_of_Technology_Delhi_Logo.svg" 
+                                     alt="IIT" 
+                                     style="width: 80px; height: 80px; margin: 0 auto; display: block;">
+                                <p class="text-xs text-center mt-2 font-semibold">IIT</p>
                             </div>
                         </div>
                     </div>
