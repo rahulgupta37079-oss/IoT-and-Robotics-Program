@@ -944,7 +944,7 @@ app.get('/', (c) => {
                         <p class="text-2xl text-passion-yellow font-bold mb-6">
                             Want to be our next success story?
                         </p>
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20getting%20added%20to%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20course%20starting%2010th%20November.%20Please%20share%20more%20details." 
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" 
                            target="_blank" class="inline-flex items-center gap-3 bg-passion-yellow hover:bg-yellow-500 text-black font-black px-10 py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl shadow-passion-yellow/50">
                             <i class="fab fa-whatsapp text-2xl"></i>
                             Join Our WhatsApp Group
@@ -1244,7 +1244,7 @@ app.get('/', (c) => {
                                 Contact our team for personalized guidance. We'll help you select the perfect program based on your learning goals, budget, and career aspirations.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                                <a href="https://wa.me/919137361474?text=Hi!%20I%20need%20help%20choosing%20the%20right%20program%20for%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20November." target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                                <a href="https://wa.me/919137361474?text=Hi!%20I%20need%20help%20choosing%20between%20Premium%20and%20Learning-Only%20packages%20for%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20Please%20explain%20the%20differences%20and%20help%20me%20decide!" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
                                     <i class="fab fa-whatsapp mr-2"></i>Chat With Us
                                 </a>
                                 <a href="tel:+919137361474" class="inline-flex items-center bg-passion-yellow hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
@@ -1384,7 +1384,7 @@ app.get('/', (c) => {
                                 <i class="fas fa-rocket mr-3"></i>ENROLL NOW
                             </span>
                         </button>
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20getting%20added%20to%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20course%20starting%2010th%20November.%20Please%20share%20more%20details." target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-3"></i>WHATSAPP US
                         </a>
                     </div>
@@ -1992,7 +1992,7 @@ app.get('/drone-course', (c) => {
                     </div>
                     
                     <div class="flex flex-wrap gap-4 justify-center">
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20Please%20share%20details." 
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
                            target="_blank"
                            class="bg-passion-yellow hover:bg-passion-gold text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center">
                             <i class="fas fa-rocket mr-3"></i>
@@ -2204,6 +2204,269 @@ app.get('/drone-course', (c) => {
             </div>
         </section>
 
+        <!-- What You'll Build Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-black mb-4">What You'll Build</h2>
+                        <p class="text-xl text-gray-600">Real projects you'll create during the course</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Project 1: Autonomous Delivery Drone -->
+                        <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl overflow-hidden shadow-lg border-2 border-blue-200 hover:shadow-2xl transition-all">
+                            <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-700 relative overflow-hidden">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=FUIX8TFf1d0Y%2Bpc8KXZEZ%2BAOIcEjLusAxXlrGbXoqAMzheoMdTn5WSsqrsVKSRCCJTC4IE1NWVQnlprOCbAj74nngYOgtl4%2B0tRFbXDNQr7HWBxt7g3xueN1e5bKitjwiTWssaho%2Bo5wMuI790SXL1iVRjSHJgr4pIXezD4l7HrSPyBVAHw%2FThqM8l3jdxZIYpYR%2BJVMhw5XlidBWbhnZzx0QybnY3IHvhN29aFE&u2=G9A%2B66mF6tcl%2FKm1&width=2560" 
+                                     alt="Autonomous Delivery Drone" 
+                                     class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-blue-900/90 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-white font-black text-xl mb-2">Autonomous Delivery Drone</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <span>GPS-based waypoint navigation</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <span>Package drop mechanism</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                        <span>Return-to-home automation</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Project 2: Infrastructure Inspection Drone -->
+                        <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl overflow-hidden shadow-lg border-2 border-green-200 hover:shadow-2xl transition-all">
+                            <div class="h-48 bg-gradient-to-br from-green-500 to-green-700 relative overflow-hidden">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=aIJ23Kj0p2M7SMZ%2Fz4hnNfS5AkMppQ%2F5iniBifJuo%2F4HHPtusIratZNYlotps3BaOfCQZfCvWCOly7JM0lhOwJlVy6nPvd%2B4EcDl8D3o1g7N114cGldkNoKmlBNwgtBm2dL9QBmN9EIlCQfDyK9%2Bej6jvY7UWMciy2rr2fnZBjHuaYR3roFCn3zwqv8YhUxup7Wr&u2=lRvcyoLIRCAvR8Ds&width=2560" 
+                                     alt="Infrastructure Inspection Drone" 
+                                     class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-green-900/90 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-white font-black text-xl mb-2">Inspection Drone</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                                        <span>Camera-based visual inspection</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                                        <span>Automated patrol routes</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                                        <span>Real-time data streaming</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Project 3: Aerial Mapping Drone -->
+                        <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl overflow-hidden shadow-lg border-2 border-purple-200 hover:shadow-2xl transition-all">
+                            <div class="h-48 bg-gradient-to-br from-purple-500 to-purple-700 relative overflow-hidden">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=OdMLR1zfSrfbn0iUmLuYbaszG4v1bFPWcbfKlRhcMCNXYb7qcyelyhdYgA8VS2u8ML1k9%2FWr67WP7tggakypS4%2Bfg37BEiSO4E6UVJR0FyX8FDLcuRXSqoo9XMbRPqmegyfdOaPYvdscos%2BAf9Ezp3OG&u2=w5lETGy4RvIPn32P&width=2560" 
+                                     alt="Aerial Mapping Drone" 
+                                     class="w-full h-full object-cover opacity-80">
+                                <div class="absolute inset-0 bg-gradient-to-t from-purple-900/90 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <h3 class="text-white font-black text-xl mb-2">Mapping & Surveillance</h3>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>Grid-based area coverage</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>Image stitching & processing</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                        <span>3D terrain modeling basics</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-black mb-4">Frequently Asked Questions</h2>
+                        <p class="text-xl text-gray-600">Everything you need to know about the course</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- FAQ 1 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">What is included in the FLYQ Drone Kit?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3">The FLYQ Drone Kit includes:</p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• ESP32-S3 Flight Controller (dual-core processor)</li>
+                                    <li>• 4x Brushless Motors (1104 7500KV)</li>
+                                    <li>• 4x Electronic Speed Controllers (ESCs)</li>
+                                    <li>• Quadcopter Frame (Carbon Fiber)</li>
+                                    <li>• LiPo Battery (3.7V 600mAh) with Charger</li>
+                                    <li>• IMU Sensor (MPU6050 - Gyroscope + Accelerometer)</li>
+                                    <li>• Barometer (BMP280 for altitude hold)</li>
+                                    <li>• Propellers Set</li>
+                                    <li>• Programming Cable (USB-C)</li>
+                                    <li>• Assembly Tools & Manual</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">Do I need prior programming experience?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p>Basic programming knowledge is recommended but not mandatory. We start with fundamentals of C/C++ and Arduino IDE. If you've done any coding before (Python, JavaScript, etc.), you'll adapt quickly. Complete beginners will get extra support and resources.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">What is the course schedule and duration?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3"><strong>Duration:</strong> 8 weeks (2 months)</p>
+                                <p class="mb-3"><strong>Format:</strong> Live online sessions + self-paced projects</p>
+                                <p class="mb-3"><strong>Schedule:</strong></p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• 3-4 live sessions per week (weekends + 2 weekday evenings)</li>
+                                    <li>• Each session: 1.5-2 hours</li>
+                                    <li>• Total: 30+ hours of instruction</li>
+                                    <li>• Recordings available for registered students</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">Will I get certification after completion?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3">Yes! Upon successful completion, you will receive:</p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• <strong>PassionBots Certification</strong> - Course Completion Certificate</li>
+                                    <li>• <strong>FLYQ Developer Badge</strong> - For completing all modules</li>
+                                    <li>• <strong>Capstone Project Certificate</strong> - For final project submission</li>
+                                    <li>• LinkedIn-ready credentials</li>
+                                    <li>• Portfolio-worthy projects to showcase</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 5 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">What are the system requirements for programming?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3"><strong>Computer Requirements:</strong></p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• Windows 10/11, macOS 10.15+, or Ubuntu 20.04+</li>
+                                    <li>• 4GB RAM minimum (8GB recommended)</li>
+                                    <li>• 10GB free disk space</li>
+                                    <li>• USB-C or USB-A port</li>
+                                    <li>• Stable internet connection for live sessions</li>
+                                </ul>
+                                <p class="mt-3"><strong>Software:</strong> Arduino IDE, PlatformIO, Python 3.x (all free and open-source)</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 6 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">Is the drone kit mine to keep after the course?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p>Yes, absolutely! The FLYQ Drone Kit is yours to keep permanently. You can continue experimenting, building new projects, and even modify it for your own innovations. We also provide lifetime access to course materials and community support.</p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 7 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">Can I get help if I'm stuck during the course?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3">Yes! We provide comprehensive support:</p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• <strong>Live Q&A Sessions:</strong> Ask questions directly during classes</li>
+                                    <li>• <strong>WhatsApp Support Group:</strong> Active community of students and mentors</li>
+                                    <li>• <strong>1-on-1 Doubt Clearing:</strong> Schedule personal sessions if needed</li>
+                                    <li>• <strong>Email Support:</strong> Get detailed written responses</li>
+                                    <li>• <strong>Project Reviews:</strong> Get feedback on your code and designs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- FAQ 8 -->
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-gray-200">
+                            <button class="w-full px-6 py-6 text-left font-bold text-lg flex items-center justify-between hover:bg-gray-50 transition-colors"
+                                    onclick="this.parentElement.querySelector('.faq-answer').classList.toggle('hidden'); this.querySelector('.faq-icon').classList.toggle('rotate-180')">
+                                <span class="text-gray-900">What career opportunities exist after this course?</span>
+                                <i class="fas fa-chevron-down faq-icon transition-transform text-passion-yellow"></i>
+                            </button>
+                            <div class="faq-answer hidden px-6 pb-6 text-gray-700">
+                                <p class="mb-3">Drone technology is one of the fastest-growing fields. Career paths include:</p>
+                                <ul class="space-y-2 ml-6">
+                                    <li>• Drone Software Engineer</li>
+                                    <li>• Flight Control Systems Developer</li>
+                                    <li>• Robotics Engineer</li>
+                                    <li>• Embedded Systems Developer</li>
+                                    <li>• UAV Research & Development</li>
+                                    <li>• Autonomous Systems Engineer</li>
+                                    <li>• Drone Service Provider/Entrepreneur</li>
+                                </ul>
+                                <p class="mt-3">We also provide industry connections and internship referrals for top performers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CTA Section -->
         <section class="py-20 bg-gradient-to-r from-drone-dark to-black text-white relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
@@ -2221,7 +2484,7 @@ app.get('/drone-course', (c) => {
                     </p>
                     
                     <div class="flex flex-wrap gap-4 justify-center">
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20Please%20share%20enrollment%20details%20and%20pricing." 
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
                            target="_blank"
                            class="bg-passion-yellow hover:bg-passion-gold text-black font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center">
                             <i class="fas fa-comments mr-3"></i>
@@ -2276,7 +2539,7 @@ app.get('/drone-course', (c) => {
 })
 
 // Helper function for generating module HTML (server-side)
-function generateModuleHTML(num: number, title: string, color: string, sections: Array<{title: string, items: string[]}>) {
+function generateModuleHTML(num: number, title: string, color: string, sections: Array<{title: string, items: string[]}>, images?: Array<{url: string, alt: string, title: string}>) {
   const colors: Record<string, {bg: string, border: string, text: string, icon: string}> = {
     blue: { bg: "bg-blue-50", border: "border-blue-500", text: "text-blue-600", icon: "bg-blue-500" },
     green: { bg: "bg-green-50", border: "border-green-500", text: "text-green-600", icon: "bg-green-500" },
@@ -2318,6 +2581,26 @@ function generateModuleHTML(num: number, title: string, color: string, sections:
             </ul>
           </div>
         `).join('')}
+        
+        ${images && images.length > 0 ? `
+          <div class="mt-8 pt-8 border-t-2 ${c.border}">
+            <h4 class="text-lg font-black ${c.text} mb-4">
+              <i class="fas fa-images mr-2"></i>Example Project Showcase
+            </h4>
+            <div class="grid md:grid-cols-3 gap-4">
+              ${images.map(img => `
+                <div class="rounded-xl overflow-hidden shadow-md border-2 ${c.border} hover:shadow-xl transition-all transform hover:scale-105">
+                  <div class="h-32 overflow-hidden bg-gray-100">
+                    <img src="${img.url}" alt="${img.alt}" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-3 ${c.bg}">
+                    <p class="text-sm font-bold ${c.text}">${img.title}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
       </div>
     </div>
   `;
@@ -2365,25 +2648,56 @@ app.get('/drone-curriculum', (c) => {
         <!-- Hero -->
         <section class="pt-24 pb-16 bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
             <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto text-center">
-                    <div class="inline-block mb-4 px-4 py-2 bg-blue-600/20 border border-blue-500 rounded-full">
-                        <span class="text-blue-400 font-bold text-sm">8 WEEKS • LIVE ONLINE</span>
-                    </div>
-                    <h1 class="text-4xl md:text-6xl font-black mb-4">
-                        Complete Curriculum
-                    </h1>
-                    <p class="text-xl text-gray-300 mb-8">
-                        Hands-on with FLYQ Drone (ESP32-S3)
-                    </p>
-                    <div class="flex flex-wrap gap-4 justify-center text-sm">
-                        <div class="bg-white/10 px-4 py-2 rounded-lg">
-                            <i class="fas fa-check-circle text-green-400 mr-2"></i>8 Comprehensive Modules
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <!-- Left: Text Content -->
+                        <div>
+                            <div class="inline-block mb-4 px-4 py-2 bg-blue-600/20 border border-blue-500 rounded-full">
+                                <span class="text-blue-400 font-bold text-sm">8 WEEKS • LIVE ONLINE</span>
+                            </div>
+                            <h1 class="text-4xl md:text-6xl font-black mb-4">
+                                Complete Curriculum
+                            </h1>
+                            <p class="text-xl text-gray-300 mb-8">
+                                Hands-on with FLYQ Drone (ESP32-S3)
+                            </p>
+                            <div class="flex flex-wrap gap-4 text-sm mb-8">
+                                <div class="bg-white/10 px-4 py-2 rounded-lg">
+                                    <i class="fas fa-check-circle text-green-400 mr-2"></i>8 Comprehensive Modules
+                                </div>
+                                <div class="bg-white/10 px-4 py-2 rounded-lg">
+                                    <i class="fas fa-check-circle text-green-400 mr-2"></i>30+ Live Sessions
+                                </div>
+                                <div class="bg-white/10 px-4 py-2 rounded-lg">
+                                    <i class="fas fa-check-circle text-green-400 mr-2"></i>Capstone Project
+                                </div>
+                            </div>
+                            <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
+                               class="inline-block bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-bold transition-all transform hover:scale-105">
+                                <i class="fab fa-whatsapp mr-2"></i>Enroll via WhatsApp
+                            </a>
                         </div>
-                        <div class="bg-white/10 px-4 py-2 rounded-lg">
-                            <i class="fas fa-check-circle text-green-400 mr-2"></i>30+ Live Sessions
-                        </div>
-                        <div class="bg-white/10 px-4 py-2 rounded-lg">
-                            <i class="fas fa-check-circle text-green-400 mr-2"></i>Capstone Project
+                        
+                        <!-- Right: FLYQ Drone Images Gallery -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="col-span-2 bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden border-2 border-yellow-500/30">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=sqf3qHrNsyZsI8%2BqIndAsm7fd0g%2BzoSqSJh95iBb1%2FNDOB8ZBziI9YkrzCtYM%2BnJO1xhIT%2Fj2J%2FkD96kvabZk%2FvdLxE%3D&u2=%2ByyY6dKJn4g9WF5r&width=2560" 
+                                     alt="ESP32-S3 Programmable Drone" 
+                                     class="w-full h-64 object-cover">
+                                <div class="p-4 bg-gradient-to-r from-blue-600/30 to-purple-600/30">
+                                    <p class="text-sm font-bold"><i class="fas fa-microchip mr-2"></i>ESP32-S3 Powered</p>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden border border-yellow-500/20">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=DKPwssF84dqIDCo3evesI8EsyItkL0tEVffZSvSUMrDMlFxSfBNZjCQW4NbtDOBA4vYX4rc9jE2nrzNTiK4MU4IOARIbHct0Q2gkH5ngEkbjalWQKPm7pXO0XJrgazU3F%2BA%2BTjOFJBA6fA%3D%3D&u2=algNR9fyv%2BQxUE2%2B&width=2560" 
+                                     alt="Drone Assembly" 
+                                     class="w-full h-32 object-cover">
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden border border-yellow-500/20">
+                                <img src="https://sspark.genspark.ai/cfimages?u1=bDIv%2Bc8NXh5BgFNPmEuRXZve6WbCyR9ztQNrHmoarUdHDbohl1CJbaJIBaErL3YzUJ90cyudux8Gz%2F%2FRQPRFiA%3D%3D&u2=ZLgRj1plrfveqeEW&width=2560" 
+                                     alt="DIY Drone Build" 
+                                     class="w-full h-32 object-cover">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2557,6 +2871,22 @@ app.get('/drone-curriculum', (c) => {
                         "Real-world flight demo",
                         "Report + presentation"
                       ]}
+                    ], [
+                      {
+                        url: "https://sspark.genspark.ai/cfimages?u1=8k35ersBkkJKTZwXSMu8pgWnSeuk302wgCYeckKUAqjh5MUWqgIsEbzXzbHKlsXSRS6OZqWP8JKDVlVwUw5Lk%2FzIM9du1SXjDgE5Pkf158C5vVwA7Ls5sb2VLbAor%2BnXgjAN1dzSkKCC3Lr4&u2=ugsbqVhm%2Fee5vOZ0&width=2560",
+                        alt: "Student Capstone Project Showcase",
+                        title: "Senior Design Projects"
+                      },
+                      {
+                        url: "https://sspark.genspark.ai/cfimages?u1=b32EXhh%2FPZvDVB819%2FaSm39mMdZzDJrwvKlN2K5ujG%2BaQLFeDUxeUrKucoGqWi4lh9XTnCsBY4Le8sckMk06sXhLU3XANo0AIoiHJptVK1AjZwokyqU2VxY4RcchPQ9C&u2=Bqjo33ZUvgq5U3WK&width=2560",
+                        alt: "High-Speed Racing Drone Project",
+                        title: "Racing Drone Build"
+                      },
+                      {
+                        url: "https://sspark.genspark.ai/cfimages?u1=JBdEJXfQcp7DJ9ar7%2FU7FgPm3x4dTHRB1ZiXgePjqCvbYYm2n6gUeLY0axT6nFLWTyo9JJlCNO8HwRNE1s1OhdMlyCWnFWL8QvPEtixk9b7QwdEYEg%3D%3D&u2=n1vCBvy%2FlzFXh2sn&width=2560",
+                        alt: "Robotics Education Projects",
+                        title: "Land-Air-Sea Robotics"
+                      }
                     ])}
 
                     ${generateModuleHTML(8, "Certification + Industry Guidance", "yellow", [
