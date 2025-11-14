@@ -22,7 +22,7 @@ app.get('/', (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>IoT & Robotics Internship | PassionBots – Batch 10 Nov</title>
+        <title>IoT & Robotics Internship | PassionBots – Batch 10 Dec</title>
         <meta name="description" content="Join a 2-month hands-on IoT & Robotics internship by PassionBots. Hardware kit included, live expert sessions, industrial mentors, dual certificates. Enroll now!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
@@ -68,12 +68,12 @@ app.get('/', (c) => {
                         <!-- Left Column: Text -->
                         <div class="text-white space-y-8 animate-slide-in-left">
                             <div class="inline-flex items-center bg-passion-yellow/10 border-2 border-passion-yellow px-6 py-3 rounded-full text-passion-yellow font-bold text-sm uppercase tracking-wide">
-                                <i class="fas fa-bolt mr-2"></i>Batch Starts 10th November
+                                <i class="fas fa-bolt mr-2"></i>Batch Starts 10th December
                             </div>
                             
                             <h2 class="text-5xl md:text-7xl font-black leading-tight">
                                 🚀 IoT & Robotics Internship<br/>
-                                <span class="text-passion-yellow">– Batch Starts 10th November!</span>
+                                <span class="text-passion-yellow">– Batch Starts 10th December!</span>
                             </h2>
                             
                             <p class="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
@@ -1375,7 +1375,7 @@ app.get('/', (c) => {
                     </h2>
                     
                     <p class="text-2xl text-black/80 mb-12 max-w-3xl mx-auto font-medium">
-                        Learn, build, and innovate with PassionBots. Only limited seats available for the 10th November batch.
+                        Learn, build, and innovate with PassionBots. Only limited seats available for the 10th December batch.
                     </p>
                     
                     <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
@@ -1392,7 +1392,7 @@ app.get('/', (c) => {
                     <div class="grid md:grid-cols-3 gap-8">
                         <div class="bg-black text-white p-8 rounded-3xl border-4 border-black">
                             <i class="fas fa-calendar-alt text-passion-yellow text-4xl mb-4"></i>
-                            <div class="font-black text-2xl mb-2">Starts 10th November</div>
+                            <div class="font-black text-2xl mb-2">Starts 10th December</div>
                             <div class="text-sm uppercase tracking-wide text-gray-400">Don't miss the batch!</div>
                         </div>
                         <div class="bg-black text-white p-8 rounded-3xl border-4 border-black">
@@ -1474,7 +1474,7 @@ app.get('/', (c) => {
                 <!-- Form header -->
                 <div class="text-center mb-8">
                     <h2 class="text-4xl font-black mb-2">Enroll Now 🚀</h2>
-                    <p class="text-gray-600">Fill in your details to join the internship batch starting 10th November</p>
+                    <p class="text-gray-600">Fill in your details to join the internship batch starting 10th December</p>
                 </div>
                 
                 <!-- Form -->
@@ -1900,6 +1900,379 @@ app.get('/admin', async (c) => {
       </html>
     `, 500)
   }
+})
+
+// Drone Engineering Course Page
+app.get('/drone-course', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Drone Engineering & Programmable Flight Course | PassionBots</title>
+        <meta name="description" content="Master drone design, programming, and autonomous flight. 8-week intensive course with FLYQ ESP32-S3 platform.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <link href="/static/style.css" rel="stylesheet">
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'passion-black': '#000000',
+                  'passion-yellow': '#FFD700',
+                  'passion-gold': '#FDB913',
+                  'drone-blue': '#00A8E8',
+                  'drone-dark': '#003459'
+                },
+                fontFamily: {
+                  sans: ['Inter', 'sans-serif'],
+                }
+              }
+            }
+          }
+        </script>
+    </head>
+    <body class="font-sans bg-white text-gray-900">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-passion-yellow/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-20">
+                    <a href="/" class="flex items-center space-x-3">
+                        <span class="text-2xl font-black text-passion-yellow">PassionBots</span>
+                        <span class="text-white font-bold">Drone Academy</span>
+                    </a>
+                    <a href="/" class="text-white hover:text-passion-yellow transition-colors">
+                        <i class="fas fa-home mr-2"></i>Back to Main Site
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 bg-gradient-to-br from-drone-dark via-black to-drone-dark relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-drone-blue rounded-full filter blur-3xl"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-passion-yellow rounded-full filter blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-5xl mx-auto text-center">
+                    <div class="inline-block mb-6 px-6 py-3 bg-drone-blue/20 border-2 border-drone-blue rounded-full">
+                        <span class="text-drone-blue font-bold text-sm">
+                            <i class="fas fa-drone mr-2"></i>8-WEEK INTENSIVE PROGRAM
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                        Drone Engineering &<br/>
+                        <span class="text-passion-yellow">Programmable Flight</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+                        Master the skies with hands-on drone design, programming, and flight.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center mb-12">
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
+                            <div class="text-passion-yellow text-2xl font-black">8 Weeks</div>
+                            <div class="text-gray-300 text-sm">Live Training</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
+                            <div class="text-passion-yellow text-2xl font-black">30+ Hours</div>
+                            <div class="text-gray-300 text-sm">Expert Sessions</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
+                            <div class="text-passion-yellow text-2xl font-black">FLYQ Kit</div>
+                            <div class="text-gray-300 text-sm">ESP32-S3 Based</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20Please%20share%20details." 
+                           target="_blank"
+                           class="bg-passion-yellow hover:bg-passion-gold text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center">
+                            <i class="fas fa-rocket mr-3"></i>
+                            Enroll Now
+                        </a>
+                        <a href="https://flyqdrone.in" 
+                           target="_blank"
+                           class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border-2 border-white/30 font-bold py-5 px-10 rounded-full text-lg transition-all duration-300 inline-flex items-center">
+                            <i class="fas fa-external-link-alt mr-3"></i>
+                            Visit FLYQ Drones
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Description -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        This <strong>8-week intensive live online programme</strong> is tailored for makers, engineers, and tech enthusiasts who want to learn drone hardware + software from the ground up.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Using the <strong class="text-drone-blue">FLYQ platform</strong> built around the <strong>ESP32-S3</strong>, you'll build a drone, code it to perform missions, and gain industry-ready skills.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Highlights -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-4 text-black">
+                        Program Highlights
+                    </h2>
+                    <div class="h-2 w-32 bg-passion-yellow mx-auto mb-16 rounded-full"></div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Highlight 1 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-drone-blue transition-all duration-300">
+                            <div class="text-4xl mb-4">🚀</div>
+                            <h3 class="text-2xl font-black mb-4 text-drone-dark">8 Weeks of Live Sessions</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Expert-led interactive classes covering flight mechanics, electronics assembly, embedded programming, autonomous missions.
+                            </p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Learn More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Highlight 2 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-drone-blue transition-all duration-300">
+                            <div class="text-4xl mb-4">🛠</div>
+                            <h3 class="text-2xl font-black mb-4 text-drone-dark">Hands-On Build & Fly</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Assemble your own FLYQ drone, configure hardware & firmware, test your own flight control code.
+                            </p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Learn More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Highlight 3 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-drone-blue transition-all duration-300">
+                            <div class="text-4xl mb-4">💻</div>
+                            <h3 class="text-2xl font-black mb-4 text-drone-dark">Multi-Language Programming</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Learn to work with Arduino, MicroPython, ESP-IDF on the ESP32-S3 controller.
+                            </p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Learn More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Highlight 4 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-drone-blue transition-all duration-300">
+                            <div class="text-4xl mb-4">📐</div>
+                            <h3 class="text-2xl font-black mb-4 text-drone-dark">Open-Source Platform</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Access full schematics, code and expand payloads & sensors (I²C, SPI, UART) for your drone projects.
+                            </p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Learn More <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Highlight 5 -->
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-drone-blue transition-all duration-300 md:col-span-2">
+                            <div class="text-4xl mb-4">🎓</div>
+                            <h3 class="text-2xl font-black mb-4 text-drone-dark">Certification & Career Path</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Finish with a project (e.g., autonomous flight, computer-vision assist) and get a certificate to show your ability with drone systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who Should Enroll -->
+        <section class="py-20 bg-drone-dark text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-4">
+                        Who Should Enroll
+                    </h2>
+                    <div class="h-2 w-32 bg-passion-yellow mx-auto mb-16 rounded-full"></div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-drone-blue transition-all">
+                            <div class="flex items-start">
+                                <div class="text-passion-yellow text-2xl mr-4">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Engineering & Tech Students</h3>
+                                    <p class="text-gray-300">Ready for an edge in IoT/robotics. Gain practical skills that set you apart in the job market.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-drone-blue transition-all">
+                            <div class="flex items-start">
+                                <div class="text-passion-yellow text-2xl mr-4">
+                                    <i class="fas fa-wrench"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Hobbyists & Makers</h3>
+                                    <p class="text-gray-300">Wanting to learn drone design + code, not just fly ready-made models. Build from scratch and understand every component.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:border-drone-blue transition-all">
+                            <div class="flex items-start">
+                                <div class="text-passion-yellow text-2xl mr-4">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold mb-2">Career-Focused Professionals</h3>
+                                    <p class="text-gray-300">Aiming to enter industries such as inspection, mapping, robotics research where drones and embedded systems meet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Details -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-4 text-black">
+                        Program Details
+                    </h2>
+                    <div class="h-2 w-32 bg-passion-yellow mx-auto mb-16 rounded-full"></div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="bg-gradient-to-br from-drone-blue to-drone-dark p-8 rounded-2xl text-white shadow-xl">
+                            <div class="text-passion-yellow text-3xl mb-4">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3 class="text-2xl font-black mb-3">Duration</h3>
+                            <p class="text-xl">8 weeks (approx 30 sessions)</p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-passion-yellow hover:text-white font-semibold mt-4 inline-flex items-center">
+                                View Schedule <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-gray-800 to-black p-8 rounded-2xl text-white shadow-xl">
+                            <div class="text-passion-yellow text-3xl mb-4">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3 class="text-2xl font-black mb-3">Mode</h3>
+                            <p class="text-xl">Live online + hardware kit shipped to you</p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-passion-yellow hover:text-white font-semibold mt-4 inline-flex items-center">
+                                Platform Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200">
+                            <div class="text-green-600 text-3xl mb-4">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3 class="text-xl font-black mb-3">No Prerequisites</h3>
+                            <p class="text-gray-700">No prior drone experience required — starts from basics and builds up.</p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Course Structure <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-8 rounded-2xl border-2 border-gray-200">
+                            <div class="text-drone-blue text-3xl mb-4">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <h3 class="text-xl font-black mb-3">Kit & Hardware</h3>
+                            <p class="text-gray-700">Own your FLYQ drone kit featuring the ESP32-S3 flight controller, motors, propellers and expansion capabilities.</p>
+                            <a href="https://flyqdrone.in" target="_blank" class="text-drone-blue hover:text-drone-dark font-semibold mt-4 inline-flex items-center">
+                                Kit Details <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-drone-dark to-black text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 left-0 w-96 h-96 bg-passion-yellow rounded-full filter blur-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-drone-blue rounded-full filter blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6">
+                        Ready to Master Drone Engineering?
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-10">
+                        Join the next batch and start building your own programmable drones
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20Please%20share%20enrollment%20details%20and%20pricing." 
+                           target="_blank"
+                           class="bg-passion-yellow hover:bg-passion-gold text-black font-black py-6 px-12 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center">
+                            <i class="fas fa-comments mr-3"></i>
+                            Get Course Details via WhatsApp
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i>+91 91373 61474</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-12 border-t border-white/10">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <div class="grid md:grid-cols-3 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-xl font-black mb-4 text-passion-yellow">PassionBots</h3>
+                            <p class="text-gray-400">Building future engineers through hands-on technology education.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Quick Links</h4>
+                            <ul class="space-y-2 text-gray-400">
+                                <li><a href="/" class="hover:text-passion-yellow transition-colors">IoT & Robotics Internship</a></li>
+                                <li><a href="/drone-course" class="hover:text-passion-yellow transition-colors">Drone Engineering Course</a></li>
+                                <li><a href="https://flyqdrone.in" target="_blank" class="hover:text-passion-yellow transition-colors">FLYQ Drones</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Contact</h4>
+                            <ul class="space-y-2 text-gray-400">
+                                <li><i class="fas fa-phone mr-2"></i>+91 91373 61474</li>
+                                <li><i class="fas fa-envelope mr-2"></i>info@passionbots.in</li>
+                                <li><i class="fas fa-globe mr-2"></i>www.passionbots.in</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center pt-8 border-t border-white/10 text-gray-400">
+                        <p>&copy; 2025 PassionBots. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="/static/app.js"></script>
+    </body>
+    </html>
+  `)
 })
 
 export default app
