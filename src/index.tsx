@@ -212,7 +212,7 @@ app.get('/', (c) => {
                         <!-- Right Column: Poster -->
                         <div class="relative animate-slide-in-right">
                             <div class="relative z-10 rounded-2xl overflow-hidden border-4 border-passion-yellow shadow-2xl shadow-passion-yellow/30">
-                                <img src="https://www.genspark.ai/api/files/s/aK1z1ugD?cache_control=3600" alt="IoT & Robotics Internship - Batch Starts 10th December" class="w-full h-auto" />
+                                <img src="https://www.genspark.ai/api/files/s/6VH1mTvC?cache_control=3600" alt="IoT & Robotics Internship - Batch Starts 10th December" class="w-full h-auto" />
                             </div>
                             <!-- Decorative Elements -->
                             <div class="absolute -top-8 -right-8 w-32 h-32 bg-passion-yellow rounded-full blur-3xl opacity-50 animate-pulse"></div>
