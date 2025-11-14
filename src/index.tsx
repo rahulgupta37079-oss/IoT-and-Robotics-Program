@@ -2275,6 +2275,54 @@ app.get('/drone-course', (c) => {
   `)
 })
 
+// Helper function for generating module HTML (server-side)
+function generateModuleHTML(num: number, title: string, color: string, sections: Array<{title: string, items: string[]}>) {
+  const colors: Record<string, {bg: string, border: string, text: string, icon: string}> = {
+    blue: { bg: "bg-blue-50", border: "border-blue-500", text: "text-blue-600", icon: "bg-blue-500" },
+    green: { bg: "bg-green-50", border: "border-green-500", text: "text-green-600", icon: "bg-green-500" },
+    purple: { bg: "bg-purple-50", border: "border-purple-500", text: "text-purple-600", icon: "bg-purple-500" },
+    orange: { bg: "bg-orange-50", border: "border-orange-500", text: "text-orange-600", icon: "bg-orange-500" },
+    red: { bg: "bg-red-50", border: "border-red-500", text: "text-red-600", icon: "bg-red-500" },
+    cyan: { bg: "bg-cyan-50", border: "border-cyan-500", text: "text-cyan-600", icon: "bg-cyan-500" },
+    pink: { bg: "bg-pink-50", border: "border-pink-500", text: "text-pink-600", icon: "bg-pink-500" },
+    yellow: { bg: "bg-yellow-50", border: "border-yellow-500", text: "text-yellow-600", icon: "bg-yellow-500" }
+  };
+  
+  const c = colors[color];
+  
+  return `
+    <div class="module-card bg-white rounded-2xl shadow-lg border-2 ${c.border} overflow-hidden">
+      <div class="bg-gradient-to-r from-gray-900 to-black text-white p-6">
+        <div class="flex items-center">
+          <div class="${c.icon} w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl mr-4">
+            ${num}
+          </div>
+          <div>
+            <div class="text-sm text-gray-400 font-semibold">MODULE ${num}</div>
+            <h3 class="text-2xl font-black">${title}</h3>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-8">
+        ${sections.map(section => `
+          <div class="mb-8 last:mb-0">
+            <h4 class="text-lg font-black ${c.text} mb-3">${section.title}</h4>
+            <ul class="space-y-2">
+              ${section.items.map(item => `
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle ${c.text} mt-1 mr-3 flex-shrink-0"></i>
+                  <span class="text-gray-700">${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
 // Drone Course Curriculum Page
 app.get('/drone-curriculum', (c) => {
   return c.html(`
@@ -2573,55 +2621,6 @@ app.get('/drone-curriculum', (c) => {
                 </div>
             </div>
         </footer>
-
-        <script>
-          function generateModuleHTML(num, title, color, sections) {
-            const colors = {
-              blue: { bg: "bg-blue-50", border: "border-blue-500", text: "text-blue-600", icon: "bg-blue-500" },
-              green: { bg: "bg-green-50", border: "border-green-500", text: "text-green-600", icon: "bg-green-500" },
-              purple: { bg: "bg-purple-50", border: "border-purple-500", text: "text-purple-600", icon: "bg-purple-500" },
-              orange: { bg: "bg-orange-50", border: "border-orange-500", text: "text-orange-600", icon: "bg-orange-500" },
-              red: { bg: "bg-red-50", border: "border-red-500", text: "text-red-600", icon: "bg-red-500" },
-              cyan: { bg: "bg-cyan-50", border: "border-cyan-500", text: "text-cyan-600", icon: "bg-cyan-500" },
-              pink: { bg: "bg-pink-50", border: "border-pink-500", text: "text-pink-600", icon: "bg-pink-500" },
-              yellow: { bg: "bg-yellow-50", border: "border-yellow-500", text: "text-yellow-600", icon: "bg-yellow-500" }
-            };
-            
-            const c = colors[color];
-            
-            return \`
-              <div class="module-card bg-white rounded-2xl shadow-lg border-2 \${c.border} overflow-hidden">
-                <div class="bg-gradient-to-r from-gray-900 to-black text-white p-6">
-                  <div class="flex items-center">
-                    <div class="\${c.icon} w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl mr-4">
-                      \${num}
-                    </div>
-                    <div>
-                      <div class="text-sm text-gray-400 font-semibold">MODULE \${num}</div>
-                      <h3 class="text-2xl font-black">\${title}</h3>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="p-8">
-                  \${sections.map(section => \`
-                    <div class="mb-8 last:mb-0">
-                      <h4 class="text-lg font-black \${c.text} mb-3">\${section.title}</h4>
-                      <ul class="space-y-2">
-                        \${section.items.map(item => \`
-                          <li class="flex items-start">
-                            <i class="fas fa-check-circle \${c.text} mt-1 mr-3 flex-shrink-0"></i>
-                            <span class="text-gray-700">\${item}</span>
-                          </li>
-                        \`).join('')}
-                      </ul>
-                    </div>
-                  \`).join('')}
-                </div>
-              </div>
-            \`;
-          }
-        </script>
     </body>
     </html>
   `)
