@@ -2275,4 +2275,356 @@ app.get('/drone-course', (c) => {
   `)
 })
 
+// Drone Course Curriculum Page
+app.get('/drone-curriculum', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Drone Engineering Curriculum | 8 Weeks Program | PassionBots</title>
+        <meta name="description" content="Complete 8-week drone engineering curriculum with ESP32-S3 FLYQ platform. From fundamentals to autonomous flight.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+          body { font-family: 'Inter', sans-serif; }
+          .module-card { transition: all 0.3s; }
+          .module-card:hover { transform: translateY(-4px); }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-500/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <a href="/drone-course" class="text-xl font-black text-yellow-500">
+                        <i class="fas fa-drone mr-2"></i>Drone Engineering Course
+                    </a>
+                    <div class="flex items-center gap-4">
+                        <a href="/drone-course" class="text-white hover:text-yellow-500 transition-colors">Overview</a>
+                        <a href="/drone-curriculum" class="text-yellow-500 font-bold">Curriculum</a>
+                        <a href="/" class="text-white hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-home"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="pt-24 pb-16 bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-block mb-4 px-4 py-2 bg-blue-600/20 border border-blue-500 rounded-full">
+                        <span class="text-blue-400 font-bold text-sm">8 WEEKS • LIVE ONLINE</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-black mb-4">
+                        Complete Curriculum
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Hands-on with FLYQ Drone (ESP32-S3)
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center text-sm">
+                        <div class="bg-white/10 px-4 py-2 rounded-lg">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>8 Comprehensive Modules
+                        </div>
+                        <div class="bg-white/10 px-4 py-2 rounded-lg">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>30+ Live Sessions
+                        </div>
+                        <div class="bg-white/10 px-4 py-2 rounded-lg">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>Capstone Project
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum Content -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto space-y-12">
+                    
+                    ${generateModuleHTML(1, "Drone Fundamentals & Aeronautical Basics", "blue", [
+                      { title: "1.1 Introduction to Drones", items: [
+                        "What is a drone?",
+                        "Types: Multirotors, Fixed-Wing, VTOL",
+                        "Applications in 2025: Delivery, Inspection, Mapping, Surveillance, Research"
+                      ]},
+                      { title: "1.2 Drone Anatomy", items: [
+                        "Frame types & materials",
+                        "Brushless motors (KV rating, torque, thrust curves)",
+                        "ESCs — Function, PWM signals, signal processing",
+                        "Propellers — pitch, diameter, airflow dynamics",
+                        "Flight Controller overview",
+                        "LiPo battery safety & ratings (C-rating, capacity, voltage)"
+                      ]},
+                      { title: "1.3 Flight Physics & Aerodynamics", items: [
+                        "Thrust, Drag, Lift, Weight",
+                        "Stability & control",
+                        "How roll, pitch, yaw are generated",
+                        "Thrust-to-weight ratio and load balancing",
+                        "Motor-propeller efficiency"
+                      ]},
+                      { title: "1.4 Regulatory Awareness", items: [
+                        "Indian drone rules (DGCA basics)",
+                        "Safe flying zones",
+                        "Handling & safety protocols"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(2, "Hardware Assembly & Electronics Foundation", "green", [
+                      { title: "2.1 FLYQ Drone Kit Unboxing", items: [
+                        "ESP32-S3 based flight controller",
+                        "Motor mounts & frame assembly",
+                        "Prop orientation",
+                        "Power distribution"
+                      ]},
+                      { title: "2.2 Electronics & Connections", items: [
+                        "Wiring ESCs",
+                        "Battery connectors (XT30/XT60)",
+                        "Signal & power lines",
+                        "Receiver & sensors (IMU, barometer)"
+                      ]},
+                      { title: "2.3 Sensor Fundamentals", items: [
+                        "IMU (Gyro + Accelerometer): how drones stay stable",
+                        "Magnetometer & Barometer",
+                        "Optical Flow Sensor (if present)",
+                        "Altitude sensing techniques",
+                        "GPS basics (if present in model)"
+                      ]},
+                      { title: "2.4 Pre-Flight & Calibration", items: [
+                        "ESC calibration",
+                        "Gyro & accelerometer calibration",
+                        "Propeller direction testing",
+                        "Safety lock checks"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(3, "Embedded Programming for Drone Control (ESP32-S3)", "purple", [
+                      { title: "3.1 Introduction to Flight Controller Firmware", items: [
+                        "What is a flight controller?",
+                        "Firmware architecture",
+                        "Task scheduling → loop, PID, sensor fusion"
+                      ]},
+                      { title: "3.2 Programming Ecosystem", items: [
+                        "Arduino Framework",
+                        "MicroPython for quick testing",
+                        "ESP-IDF (professional level)",
+                        "Understanding real-time constraints"
+                      ]},
+                      { title: "3.3 Motor Control Programming", items: [
+                        "PWM generation",
+                        "Reading IMU values",
+                        "Controlling motor speeds via code",
+                        "Safety cut-off programming"
+                      ]},
+                      { title: "3.4 PID Control System", items: [
+                        "What is PID?",
+                        "Why PID is required for stable flight",
+                        "Tuning Pitch/PID/Yaw PID loops",
+                        "Real-time adjustments"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(4, "Flight Control Systems & Drone Stability", "orange", [
+                      { title: "4.1 Sensor Fusion Techniques", items: [
+                        "Kalman Filter (high level)",
+                        "Complementary filter",
+                        "Combining gyro + accelerometer"
+                      ]},
+                      { title: "4.2 Flight Modes", items: [
+                        "Manual mode",
+                        "Stabilize mode",
+                        "Altitude hold",
+                        "Angle mode",
+                        "Autonomous path mode (for advanced)"
+                      ]},
+                      { title: "4.3 Telemetry & Real-Time Data", items: [
+                        "Understanding flight logs",
+                        "Reading sensor values",
+                        "Debugging unstable flight",
+                        "Motor imbalance diagnostics"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(5, "Autonomous Drone Programming", "red", [
+                      { title: "5.1 Mission Planning Fundamentals", items: [
+                        "Waypoint navigation",
+                        "Route optimization",
+                        "Handling drift & error correction"
+                      ]},
+                      { title: "5.2 GPS-based & Non-GPS Autonomous Flight", items: [
+                        "Optical-flow based indoor navigation",
+                        "Altitude-hold implementation",
+                        "Position hold logic"
+                      ]},
+                      { title: "5.3 Writing Custom Autonomous Code", items: [
+                        "Take-off sequence",
+                        "Autonomous hover",
+                        "Autonomous land",
+                        "Return-to-home logic (for compatible models)"
+                      ]},
+                      { title: "5.4 Payload & Expansion", items: [
+                        "Connecting external sensors via I²C/SPI/UART",
+                        "Adding camera modules (FPV/vision)",
+                        "Wireless communication (WiFi/BLE)"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(6, "Advanced Drone Systems", "cyan", [
+                      { title: "6.1 Real-Time Communication", items: [
+                        "WiFi control",
+                        "BLE-based joystick",
+                        "Telemetry via ESP-Now"
+                      ]},
+                      { title: "6.2 Vision-Based Extensions (Optional Model)", items: [
+                        "Line following",
+                        "Color tracking",
+                        "Object detection basics (via OpenCV on a companion board)"
+                      ]},
+                      { title: "6.3 Fail-Safe & Redundancy", items: [
+                        "Battery fail-safe",
+                        "Loss-of-signal handling",
+                        "Emergency landing logic",
+                        "Motor failure handling"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(7, "Capstone Project Development", "pink", [
+                      { title: "Project Options", items: [
+                        "Autonomous indoor flight using optical flow",
+                        "Gesture-controlled drone",
+                        "Object-following drone",
+                        "Live FPV streaming drone",
+                        "Path-following autonomous flight",
+                        "Mapping or delivery demo prototype"
+                      ]},
+                      { title: "Project Deliverables", items: [
+                        "Project planning",
+                        "Coding",
+                        "Testing",
+                        "Real-world flight demo",
+                        "Report + presentation"
+                      ]}
+                    ])}
+
+                    ${generateModuleHTML(8, "Certification + Industry Guidance", "yellow", [
+                      { title: "8.1 Certification Evaluation", items: [
+                        "Practical flight assessment",
+                        "Firmware coding test",
+                        "Safety & regulation understanding"
+                      ]},
+                      { title: "8.2 Industry Career Roadmap", items: [
+                        "Drone R&D",
+                        "Robotics tech roles",
+                        "Embedded systems career path",
+                        "UAV technician & field operations",
+                        "Portfolio + resume building"
+                      ]},
+                      { title: "8.3 Lifetime Community", items: [
+                        "Access to updates",
+                        "Support and networking",
+                        "Project guidance post-course"
+                      ]}
+                    ])}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-gradient-to-r from-blue-900 to-black text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl md:text-4xl font-black mb-4">
+                        Ready to Start Your Drone Engineering Journey?
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Join the next batch and master drone hardware + software
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20Course.%20Please%20share%20the%20curriculum%20and%20enrollment%20details." 
+                           target="_blank"
+                           class="bg-yellow-500 hover:bg-yellow-600 text-black font-black py-4 px-8 rounded-full text-lg transition-all transform hover:scale-105 inline-flex items-center">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Enroll Now via WhatsApp
+                        </a>
+                        <a href="/drone-course" 
+                           class="bg-white/10 hover:bg-white/20 border-2 border-white/30 text-white font-bold py-4 px-8 rounded-full text-lg transition-all inline-flex items-center">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back to Course Overview
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-8 border-t border-white/10">
+            <div class="container mx-auto px-4 text-center">
+                <p class="text-gray-400">&copy; 2025 PassionBots. All rights reserved.</p>
+                <div class="mt-4">
+                    <a href="/" class="text-gray-400 hover:text-yellow-500 mx-2">Home</a>
+                    <a href="/drone-course" class="text-gray-400 hover:text-yellow-500 mx-2">Course Overview</a>
+                    <a href="https://flyqdrone.in" target="_blank" class="text-gray-400 hover:text-yellow-500 mx-2">FLYQ Drones</a>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+          function generateModuleHTML(num, title, color, sections) {
+            const colors = {
+              blue: { bg: "bg-blue-50", border: "border-blue-500", text: "text-blue-600", icon: "bg-blue-500" },
+              green: { bg: "bg-green-50", border: "border-green-500", text: "text-green-600", icon: "bg-green-500" },
+              purple: { bg: "bg-purple-50", border: "border-purple-500", text: "text-purple-600", icon: "bg-purple-500" },
+              orange: { bg: "bg-orange-50", border: "border-orange-500", text: "text-orange-600", icon: "bg-orange-500" },
+              red: { bg: "bg-red-50", border: "border-red-500", text: "text-red-600", icon: "bg-red-500" },
+              cyan: { bg: "bg-cyan-50", border: "border-cyan-500", text: "text-cyan-600", icon: "bg-cyan-500" },
+              pink: { bg: "bg-pink-50", border: "border-pink-500", text: "text-pink-600", icon: "bg-pink-500" },
+              yellow: { bg: "bg-yellow-50", border: "border-yellow-500", text: "text-yellow-600", icon: "bg-yellow-500" }
+            };
+            
+            const c = colors[color];
+            
+            return \`
+              <div class="module-card bg-white rounded-2xl shadow-lg border-2 \${c.border} overflow-hidden">
+                <div class="bg-gradient-to-r from-gray-900 to-black text-white p-6">
+                  <div class="flex items-center">
+                    <div class="\${c.icon} w-12 h-12 rounded-full flex items-center justify-center text-white font-black text-xl mr-4">
+                      \${num}
+                    </div>
+                    <div>
+                      <div class="text-sm text-gray-400 font-semibold">MODULE \${num}</div>
+                      <h3 class="text-2xl font-black">\${title}</h3>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="p-8">
+                  \${sections.map(section => \`
+                    <div class="mb-8 last:mb-0">
+                      <h4 class="text-lg font-black \${c.text} mb-3">\${section.title}</h4>
+                      <ul class="space-y-2">
+                        \${section.items.map(item => \`
+                          <li class="flex items-start">
+                            <i class="fas fa-check-circle \${c.text} mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="text-gray-700">\${item}</span>
+                          </li>
+                        \`).join('')}
+                      </ul>
+                    </div>
+                  \`).join('')}
+                </div>
+              </div>
+            \`;
+          }
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 export default app
