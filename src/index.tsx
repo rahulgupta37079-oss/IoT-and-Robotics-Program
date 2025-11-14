@@ -45,8 +45,100 @@ app.get('/', (c) => {
         </script>
     </head>
     <body class="bg-white font-sans">
+        <!-- Global Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-passion-yellow/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo -->
+                    <a href="/" class="flex items-center space-x-2">
+                        <span class="text-2xl font-black text-white">Passion<span class="text-passion-yellow">Bots</span></span>
+                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            IoT & Robotics
+                        </a>
+                        <div class="relative group">
+                            <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
+                                Drone Course
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute top-full left-0 mt-2 w-64 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/drone-course" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-drone mr-3"></i>Course Overview
+                                    </a>
+                                    <a href="/drone-curriculum" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-book mr-3"></i>Full Curriculum
+                                    </a>
+                                    <a href="/drone-course#faq" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-question-circle mr-3"></i>FAQs
+                                    </a>
+                                    <a href="/drone-course#projects" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-rocket mr-3"></i>Projects
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            Admin
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            FLYQ Drones
+                        </a>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <div class="hidden md:block">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20know%20about%20PassionBots%20courses.%20Please%20share%20details!" 
+                           target="_blank"
+                           class="bg-passion-yellow hover:bg-passion-gold text-black font-black px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 inline-flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            Enroll Now
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Navigation -->
+                <div id="mobile-menu" class="hidden md:hidden pb-4">
+                    <div class="flex flex-col space-y-2">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            IoT & Robotics Internship
+                        </a>
+                        <a href="/drone-course" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-drone mr-2"></i>Drone Course Overview
+                        </a>
+                        <a href="/drone-curriculum" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-book mr-2"></i>Drone Curriculum
+                        </a>
+                        <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-question-circle mr-2"></i>FAQs
+                        </a>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            Admin Dashboard
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            FLYQ Drones
+                        </a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20know%20about%20PassionBots%20courses.%20Please%20share%20details!" 
+                           target="_blank"
+                           class="bg-passion-yellow text-black font-black px-6 py-3 rounded-full text-center mt-4">
+                            <i class="fab fa-whatsapp mr-2"></i>Enroll via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
         <!-- Hero Section -->
-        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black pt-20">
             <!-- Animated Background -->
             <div class="absolute inset-0 overflow-hidden opacity-20">
                 <div class="tech-grid"></div>
@@ -1557,6 +1649,16 @@ app.get('/', (c) => {
         </div>
 
         <script src="/static/app.js"></script>
+        <script>
+          // Mobile menu toggle
+          document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = this.querySelector('i');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+          });
+        </script>
     </body>
     </html>
   `)
@@ -1937,17 +2039,94 @@ app.get('/drone-course', (c) => {
     </head>
     <body class="font-sans bg-white text-gray-900">
         
-        <!-- Navigation -->
+        <!-- Global Navigation -->
         <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-passion-yellow/20">
             <div class="container mx-auto px-4">
                 <div class="flex items-center justify-between h-20">
-                    <a href="/" class="flex items-center space-x-3">
-                        <span class="text-2xl font-black text-passion-yellow">PassionBots</span>
-                        <span class="text-white font-bold">Drone Academy</span>
+                    <!-- Logo -->
+                    <a href="/" class="flex items-center space-x-2">
+                        <span class="text-2xl font-black text-white">Passion<span class="text-passion-yellow">Bots</span></span>
                     </a>
-                    <a href="/" class="text-white hover:text-passion-yellow transition-colors">
-                        <i class="fas fa-home mr-2"></i>Back to Main Site
-                    </a>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            IoT & Robotics
+                        </a>
+                        <div class="relative group">
+                            <button class="text-passion-yellow font-bold flex items-center">
+                                Drone Course
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute top-full left-0 mt-2 w-64 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/drone-course" class="block px-4 py-3 text-passion-yellow font-bold bg-passion-yellow/10 rounded-lg">
+                                        <i class="fas fa-drone mr-3"></i>Course Overview
+                                    </a>
+                                    <a href="/drone-curriculum" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-book mr-3"></i>Full Curriculum
+                                    </a>
+                                    <a href="/drone-course#faq" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-question-circle mr-3"></i>FAQs
+                                    </a>
+                                    <a href="/drone-course#projects" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-rocket mr-3"></i>Projects
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            Admin
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            FLYQ Drones
+                        </a>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <div class="hidden md:block">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
+                           target="_blank"
+                           class="bg-passion-yellow hover:bg-passion-gold text-black font-black px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 inline-flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            Enroll Now
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn-drone" class="md:hidden text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Navigation -->
+                <div id="mobile-menu-drone" class="hidden md:hidden pb-4">
+                    <div class="flex flex-col space-y-2">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            IoT & Robotics Internship
+                        </a>
+                        <a href="/drone-course" class="text-passion-yellow font-bold py-2 border-b border-white/10">
+                            <i class="fas fa-drone mr-2"></i>Drone Course Overview
+                        </a>
+                        <a href="/drone-curriculum" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-book mr-2"></i>Drone Curriculum
+                        </a>
+                        <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-question-circle mr-2"></i>FAQs
+                        </a>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            Admin Dashboard
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            FLYQ Drones
+                        </a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
+                           target="_blank"
+                           class="bg-passion-yellow text-black font-black px-6 py-3 rounded-full text-center mt-4">
+                            <i class="fab fa-whatsapp mr-2"></i>Enroll via WhatsApp
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -2205,7 +2384,7 @@ app.get('/drone-course', (c) => {
         </section>
 
         <!-- What You'll Build Section -->
-        <section class="py-20 bg-white">
+        <section id="projects" class="py-20 bg-white">
             <div class="container mx-auto px-4">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
@@ -2306,7 +2485,7 @@ app.get('/drone-course', (c) => {
         </section>
 
         <!-- FAQ Section -->
-        <section class="py-20 bg-gray-50">
+        <section id="faq" class="py-20 bg-gray-50">
             <div class="container mx-auto px-4">
                 <div class="max-w-4xl mx-auto">
                     <div class="text-center mb-16">
@@ -2533,6 +2712,16 @@ app.get('/drone-course', (c) => {
         </footer>
 
         <script src="/static/app.js"></script>
+        <script>
+          // Mobile menu toggle for drone course page
+          document.getElementById('mobile-menu-btn-drone').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-drone');
+            const icon = this.querySelector('i');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+          });
+        </script>
     </body>
     </html>
   `)
@@ -2627,18 +2816,92 @@ app.get('/drone-curriculum', (c) => {
     </head>
     <body class="bg-gray-50">
         
-        <!-- Navigation -->
-        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-500/20">
+        <!-- Global Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-passion-yellow/20">
             <div class="container mx-auto px-4">
-                <div class="flex items-center justify-between h-16">
-                    <a href="/drone-course" class="text-xl font-black text-yellow-500">
-                        <i class="fas fa-drone mr-2"></i>Drone Engineering Course
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo -->
+                    <a href="/" class="flex items-center space-x-2">
+                        <span class="text-2xl font-black text-white">Passion<span class="text-passion-yellow">Bots</span></span>
                     </a>
-                    <div class="flex items-center gap-4">
-                        <a href="/drone-course" class="text-white hover:text-yellow-500 transition-colors">Overview</a>
-                        <a href="/drone-curriculum" class="text-yellow-500 font-bold">Curriculum</a>
-                        <a href="/" class="text-white hover:text-yellow-500 transition-colors">
-                            <i class="fas fa-home"></i>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            IoT & Robotics
+                        </a>
+                        <div class="relative group">
+                            <button class="text-passion-yellow font-bold flex items-center">
+                                Drone Course
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute top-full left-0 mt-2 w-64 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/drone-course" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-drone mr-3"></i>Course Overview
+                                    </a>
+                                    <a href="/drone-curriculum" class="block px-4 py-3 text-passion-yellow font-bold bg-passion-yellow/10 rounded-lg">
+                                        <i class="fas fa-book mr-3"></i>Full Curriculum
+                                    </a>
+                                    <a href="/drone-course#faq" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-question-circle mr-3"></i>FAQs
+                                    </a>
+                                    <a href="/drone-course#projects" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-rocket mr-3"></i>Projects
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            Admin
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            FLYQ Drones
+                        </a>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <div class="hidden md:block">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
+                           target="_blank"
+                           class="bg-passion-yellow hover:bg-passion-gold text-black font-black px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 inline-flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i>
+                            Enroll Now
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn-curriculum" class="md:hidden text-white text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Navigation -->
+                <div id="mobile-menu-curriculum" class="hidden md:hidden pb-4">
+                    <div class="flex flex-col space-y-2">
+                        <a href="/" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            IoT & Robotics Internship
+                        </a>
+                        <a href="/drone-course" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-drone mr-2"></i>Drone Course Overview
+                        </a>
+                        <a href="/drone-curriculum" class="text-passion-yellow font-bold py-2 border-b border-white/10">
+                            <i class="fas fa-book mr-2"></i>Drone Curriculum
+                        </a>
+                        <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-question-circle mr-2"></i>FAQs
+                        </a>
+                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            Admin Dashboard
+                        </a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            FLYQ Drones
+                        </a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20Drone%20Engineering%20%26%20Programmable%20Flight%20Course.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Course%20curriculum%20and%20detailed%20module%20breakdown%0A%E2%9C%85%20FLYQ%20Drone%20Kit%20(ESP32-S3)%20specifications%0A%E2%9C%85%20Live%20session%20schedule%20and%20timing%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Certification%20details%0A%0APlease%20share%20complete%20information!" 
+                           target="_blank"
+                           class="bg-passion-yellow text-black font-black px-6 py-3 rounded-full text-center mt-4">
+                            <i class="fab fa-whatsapp mr-2"></i>Enroll via WhatsApp
                         </a>
                     </div>
                 </div>
@@ -2951,6 +3214,17 @@ app.get('/drone-curriculum', (c) => {
                 </div>
             </div>
         </footer>
+        
+        <script>
+          // Mobile menu toggle for curriculum page
+          document.getElementById('mobile-menu-btn-curriculum').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu-curriculum');
+            const icon = this.querySelector('i');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+          });
+        </script>
     </body>
     </html>
   `)
