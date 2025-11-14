@@ -82,9 +82,7 @@ app.get('/', (c) => {
                                 </div>
                             </div>
                         </div>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
-                            Admin
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
                         </a>
@@ -121,9 +119,7 @@ app.get('/', (c) => {
                         <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-question-circle mr-2"></i>FAQs
                         </a>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
-                            Admin Dashboard
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             FLYQ Drones
                         </a>
@@ -213,10 +209,10 @@ app.get('/', (c) => {
                             </div>
                         </div>
                         
-                        <!-- Right Column: Image -->
+                        <!-- Right Column: Poster -->
                         <div class="relative animate-slide-in-right">
                             <div class="relative z-10 rounded-2xl overflow-hidden border-4 border-passion-yellow shadow-2xl shadow-passion-yellow/30">
-                                <img src="https://page.gensparksite.com/v1/base64_upload/10d41da9922ad9e95435c5d0ead88ab5" alt="Robot" class="w-full h-auto" />
+                                <img src="https://www.genspark.ai/api/files/s/aK1z1ugD?cache_control=3600" alt="IoT & Robotics Internship - Batch Starts 10th December" class="w-full h-auto" />
                             </div>
                             <!-- Decorative Elements -->
                             <div class="absolute -top-8 -right-8 w-32 h-32 bg-passion-yellow rounded-full blur-3xl opacity-50 animate-pulse"></div>
@@ -2076,9 +2072,7 @@ app.get('/drone-course', (c) => {
                                 </div>
                             </div>
                         </div>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
-                            Admin
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
                         </a>
@@ -2115,9 +2109,7 @@ app.get('/drone-course', (c) => {
                         <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-question-circle mr-2"></i>FAQs
                         </a>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
-                            Admin Dashboard
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             FLYQ Drones
                         </a>
@@ -2853,9 +2845,7 @@ app.get('/drone-curriculum', (c) => {
                                 </div>
                             </div>
                         </div>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold">
-                            Admin
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
                         </a>
@@ -2892,9 +2882,7 @@ app.get('/drone-curriculum', (c) => {
                         <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-question-circle mr-2"></i>FAQs
                         </a>
-                        <a href="/admin" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
-                            Admin Dashboard
-                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             FLYQ Drones
                         </a>
