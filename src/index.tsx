@@ -159,69 +159,69 @@ app.get('/', (c) => {
                                 <i class="fas fa-bolt mr-2"></i>Batch Starts 10th December
                             </div>
                             
-                            <h2 class="text-5xl md:text-7xl font-black leading-tight">
+                            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight">
                                 🚀 IoT & Robotics Internship<br/>
                                 <span class="text-passion-yellow">– Batch Starts 10th December!</span>
                             </h2>
                             
-                            <p class="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
+                            <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-light leading-relaxed">
                                 2-Month Internship | Live Sessions | Industrial Mentorship | Hardware Kit Included
                             </p>
                             
                             <!-- Key Highlights Grid -->
-                            <div class="grid grid-cols-2 gap-6 py-8">
-                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
-                                    <i class="fas fa-certificate text-passion-yellow text-4xl mb-4 group-hover:scale-110 transition-transform"></i>
-                                    <div class="font-black text-3xl text-white mb-1">2</div>
-                                    <div class="text-sm text-gray-400 uppercase tracking-wide">Certificates</div>
+                            <div class="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 py-8">
+                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-3 sm:p-4 md:p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
+                                    <i class="fas fa-certificate text-passion-yellow text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                                    <div class="font-black text-xl sm:text-2xl md:text-3xl text-white mb-1">2</div>
+                                    <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wide">Certificates</div>
                                 </div>
                                 
-                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
-                                    <i class="fas fa-box-open text-passion-yellow text-4xl mb-4 group-hover:scale-110 transition-transform"></i>
-                                    <div class="font-black text-3xl text-white mb-1">Hardware Kit</div>
-                                    <div class="text-sm text-gray-400 uppercase tracking-wide">Delivered Free</div>
+                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-3 sm:p-4 md:p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
+                                    <i class="fas fa-box-open text-passion-yellow text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                                    <div class="font-black text-xl sm:text-2xl md:text-3xl text-white mb-1">Hardware Kit</div>
+                                    <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wide">Delivered Free</div>
                                 </div>
                                 
-                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
-                                    <i class="fas fa-video text-passion-yellow text-4xl mb-4 group-hover:scale-110 transition-transform"></i>
-                                    <div class="font-black text-3xl text-white mb-1">Live</div>
-                                    <div class="text-sm text-gray-400 uppercase tracking-wide">Expert Sessions</div>
+                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-3 sm:p-4 md:p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
+                                    <i class="fas fa-video text-passion-yellow text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                                    <div class="font-black text-xl sm:text-2xl md:text-3xl text-white mb-1">Live</div>
+                                    <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wide">Expert Sessions</div>
                                 </div>
                                 
-                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
-                                    <i class="fas fa-industry text-passion-yellow text-4xl mb-4 group-hover:scale-110 transition-transform"></i>
-                                    <div class="font-black text-3xl text-white mb-1">Industrial</div>
-                                    <div class="text-sm text-gray-400 uppercase tracking-wide">Mentorship</div>
+                                <div class="bg-passion-dark border-2 border-passion-yellow/20 p-3 sm:p-4 md:p-6 rounded-xl hover:border-passion-yellow transition-all duration-300 group">
+                                    <i class="fas fa-industry text-passion-yellow text-2xl sm:text-3xl md:text-4xl mb-2 sm:mb-3 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                                    <div class="font-black text-xl sm:text-2xl md:text-3xl text-white mb-1">Industrial</div>
+                                    <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wide">Mentorship</div>
                                 </div>
                             </div>
                             
                             <!-- CTA Buttons -->
-                            <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                                <button onclick="openEnrollmentModal()" class="group relative bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-passion-yellow/50 text-center overflow-hidden cursor-pointer">
+                            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+                                <button onclick="openEnrollmentModal()" class="group relative bg-passion-yellow hover:bg-yellow-400 text-black font-black py-4 sm:py-5 px-6 sm:px-10 rounded-full text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-passion-yellow/50 text-center overflow-hidden cursor-pointer">
                                     <span class="relative z-10 flex items-center justify-center">
-                                        <i class="fas fa-rocket mr-3"></i>ENROLL NOW
+                                        <i class="fas fa-rocket mr-2 sm:mr-3"></i>ENROLL NOW
                                     </span>
                                     <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                 </button>
-                                <a href="#about" class="bg-transparent border-3 border-passion-yellow text-passion-yellow hover:bg-passion-yellow hover:text-black font-black py-5 px-10 rounded-full text-lg transition-all duration-300 text-center">
-                                    <i class="fas fa-info-circle mr-3"></i>LEARN MORE
+                                <a href="#about" class="bg-transparent border-2 sm:border-3 border-passion-yellow text-passion-yellow hover:bg-passion-yellow hover:text-black font-black py-4 sm:py-5 px-6 sm:px-10 rounded-full text-base sm:text-lg transition-all duration-300 text-center">
+                                    <i class="fas fa-info-circle mr-2 sm:mr-3"></i>LEARN MORE
                                 </a>
                             </div>
                         </div>
                         
                         <!-- Right Column: Poster -->
-                        <div class="relative animate-slide-in-right">
-                            <div class="relative z-10 rounded-2xl overflow-hidden border-4 border-passion-yellow shadow-2xl shadow-passion-yellow/30">
-                                <img src="https://www.genspark.ai/api/files/s/qLXAvSvd" alt="IoT & Robotics Internship - Batch Starts 10th December 2024" class="w-full h-auto" />
+                        <div class="relative animate-slide-in-right mt-8 lg:mt-0">
+                            <div class="relative z-10 rounded-xl sm:rounded-2xl overflow-hidden border-2 sm:border-4 border-passion-yellow shadow-2xl shadow-passion-yellow/30">
+                                <img src="https://www.genspark.ai/api/files/s/JbhWqPBl?cache_control=3600" alt="IoT & Robotics Internship - Batch Starts 10th December 2024" class="w-full h-auto" />
                             </div>
-                            <!-- Decorative Elements -->
-                            <div class="absolute -top-8 -right-8 w-32 h-32 bg-passion-yellow rounded-full blur-3xl opacity-50 animate-pulse"></div>
-                            <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-passion-yellow rounded-full blur-3xl opacity-30 animate-pulse delay-1000"></div>
+                            <!-- Decorative Elements - Hidden on mobile -->
+                            <div class="hidden md:block absolute -top-8 -right-8 w-32 h-32 bg-passion-yellow rounded-full blur-3xl opacity-50 animate-pulse"></div>
+                            <div class="hidden md:block absolute -bottom-8 -left-8 w-40 h-40 bg-passion-yellow rounded-full blur-3xl opacity-30 animate-pulse delay-1000"></div>
                             
-                            <!-- Floating Badge -->
-                            <div class="absolute -top-6 -left-6 bg-black border-3 border-passion-yellow text-passion-yellow px-8 py-4 rounded-2xl font-black shadow-2xl animate-float transform rotate-3">
-                                <div class="text-2xl">LIMITED</div>
-                                <div class="text-sm uppercase tracking-wide">Seats Available</div>
+                            <!-- Floating Badge - Responsive sizing -->
+                            <div class="absolute -top-4 sm:-top-6 -left-4 sm:-left-6 bg-black border-2 sm:border-3 border-passion-yellow text-passion-yellow px-4 sm:px-8 py-2 sm:py-4 rounded-xl sm:rounded-2xl font-black shadow-2xl animate-float transform rotate-3">
+                                <div class="text-lg sm:text-2xl">LIMITED</div>
+                                <div class="text-xs sm:text-sm uppercase tracking-wide">Seats Available</div>
                             </div>
                         </div>
                     </div>
