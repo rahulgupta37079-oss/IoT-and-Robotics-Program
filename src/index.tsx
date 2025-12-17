@@ -1754,6 +1754,43 @@ app.post('/api/enroll', async (c) => {
   }
 })
 
+// API: Update enrollment status
+app.put('/api/enrollments/:id/status', async (c) => {
+  try {
+    const { DB } = c.env
+    const id = c.req.param('id')
+    const { status } = await c.req.json()
+    
+    if (!['pending', 'contacted', 'enrolled', 'rejected'].includes(status)) {
+      return c.json({ success: false, message: 'Invalid status' }, 400)
+    }
+    
+    await DB.prepare('UPDATE enrollments SET status = ? WHERE id = ?')
+      .bind(status, id)
+      .run()
+    
+    return c.json({ success: true, message: 'Status updated successfully' })
+  } catch (error) {
+    return c.json({ success: false, message: 'Failed to update status' }, 500)
+  }
+})
+
+// API: Delete enrollment
+app.delete('/api/enrollments/:id', async (c) => {
+  try {
+    const { DB } = c.env
+    const id = c.req.param('id')
+    
+    await DB.prepare('DELETE FROM enrollments WHERE id = ?')
+      .bind(id)
+      .run()
+    
+    return c.json({ success: true, message: 'Enrollment deleted successfully' })
+  } catch (error) {
+    return c.json({ success: false, message: 'Failed to delete enrollment' }, 500)
+  }
+})
+
 // API: Get all enrollments (admin view)
 app.get('/api/enrollments', async (c) => {
   try {
@@ -1962,23 +1999,28 @@ app.get('/admin', async (c) => {
                                       <th class="p-4 text-left font-bold text-gray-700">University</th>
                                       <th class="p-4 text-left font-bold text-gray-700">Status</th>
                                       <th class="p-4 text-left font-bold text-gray-700">Date</th>
+                                      <th class="p-4 text-center font-bold text-gray-700">Actions</th>
                                   </tr>
                               </thead>
                               <tbody>
                                   ${enrollments.results.length === 0 ? `
                                       <tr>
-                                          <td colspan="8" class="p-8 text-center text-gray-500">
+                                          <td colspan="9" class="p-8 text-center text-gray-500">
                                               <i class="fas fa-inbox text-4xl mb-4"></i>
                                               <p class="font-semibold">No enrollments yet</p>
                                               <p class="text-sm">Enrollments will appear here once students submit the form</p>
                                           </td>
                                       </tr>
                                   ` : enrollments.results.map((enrollment: any) => `
-                                      <tr class="border-b hover:bg-gray-50">
+                                      <tr class="border-b hover:bg-gray-50" id="row-${enrollment.id}">
                                           <td class="p-4 font-mono text-sm">#${enrollment.id}</td>
                                           <td class="p-4 font-semibold">${enrollment.name}</td>
-                                          <td class="p-4 text-sm">${enrollment.email}</td>
-                                          <td class="p-4 text-sm">${enrollment.phone}</td>
+                                          <td class="p-4 text-sm">
+                                              <a href="mailto:${enrollment.email}" class="text-blue-600 hover:underline">${enrollment.email}</a>
+                                          </td>
+                                          <td class="p-4 text-sm">
+                                              <a href="tel:${enrollment.phone}" class="text-blue-600 hover:underline">${enrollment.phone}</a>
+                                          </td>
                                           <td class="p-4">
                                               <span class="px-3 py-1 rounded-full text-xs font-bold ${enrollment.course_type === 'premium' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
                                                   ${enrollment.course_type === 'premium' ? '₹14,999 Premium' : '₹7,999 Learning'}
@@ -1986,16 +2028,32 @@ app.get('/admin', async (c) => {
                                           </td>
                                           <td class="p-4 text-sm">${enrollment.university || '-'}</td>
                                           <td class="p-4">
-                                              <span class="px-3 py-1 rounded-full text-xs font-bold ${
-                                                enrollment.status === 'pending' ? 'bg-orange-100 text-orange-800' : 
-                                                enrollment.status === 'contacted' ? 'bg-blue-100 text-blue-800' : 
-                                                enrollment.status === 'enrolled' ? 'bg-green-100 text-green-800' : 
-                                                'bg-red-100 text-red-800'
+                                              <select onchange="updateStatus(${enrollment.id}, this.value)" class="px-3 py-1 rounded-full text-xs font-bold border-2 cursor-pointer ${
+                                                enrollment.status === 'pending' ? 'bg-orange-100 text-orange-800 border-orange-300' : 
+                                                enrollment.status === 'contacted' ? 'bg-blue-100 text-blue-800 border-blue-300' : 
+                                                enrollment.status === 'enrolled' ? 'bg-green-100 text-green-800 border-green-300' : 
+                                                'bg-red-100 text-red-800 border-red-300'
                                               }">
-                                                  ${enrollment.status}
-                                              </span>
+                                                  <option value="pending" ${enrollment.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                                  <option value="contacted" ${enrollment.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                                                  <option value="enrolled" ${enrollment.status === 'enrolled' ? 'selected' : ''}>Enrolled</option>
+                                                  <option value="rejected" ${enrollment.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                                              </select>
                                           </td>
-                                          <td class="p-4 text-sm text-gray-600">${new Date(enrollment.created_at).toLocaleString()}</td>
+                                          <td class="p-4 text-sm text-gray-600">${new Date(enrollment.created_at).toLocaleDateString()} ${new Date(enrollment.created_at).toLocaleTimeString()}</td>
+                                          <td class="p-4 text-center space-x-2">
+                                              <a href="https://wa.me/${enrollment.phone}?text=Hi%20${encodeURIComponent(enrollment.name)},%20regarding%20your%20PassionBots%20enrollment..." 
+                                                 target="_blank"
+                                                 class="inline-block bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs font-bold transition"
+                                                 title="WhatsApp">
+                                                  <i class="fab fa-whatsapp"></i>
+                                              </a>
+                                              <button onclick="deleteEnrollment(${enrollment.id})" 
+                                                      class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs font-bold transition"
+                                                      title="Delete">
+                                                  <i class="fas fa-trash"></i>
+                                              </button>
+                                          </td>
                                       </tr>
                                   `).join('')}
                               </tbody>
@@ -2005,16 +2063,148 @@ app.get('/admin', async (c) => {
 
                   <!-- API Endpoints Info -->
                   <div class="mt-8 bg-black text-white p-6 rounded-lg">
-                      <h3 class="text-xl font-black mb-4 text-passion-yellow">API Endpoints</h3>
-                      <div class="space-y-2 font-mono text-sm">
-                          <p><span class="text-green-400">GET</span> /admin - This admin dashboard</p>
-                          <p><span class="text-green-400">GET</span> /api/enrollments - Get all enrollments (JSON)</p>
-                          <p><span class="text-green-400">GET</span> /api/stats - Get statistics (JSON)</p>
-                          <p><span class="text-yellow-400">POST</span> /api/enroll - Submit new enrollment</p>
+                      <h3 class="text-xl font-black mb-4 text-passion-yellow">API Endpoints & Quick Actions</h3>
+                      <div class="grid md:grid-cols-2 gap-4">
+                          <div>
+                              <h4 class="font-bold text-green-400 mb-2">Available Endpoints:</h4>
+                              <div class="space-y-2 font-mono text-sm">
+                                  <p><span class="text-green-400">GET</span> /admin - Admin dashboard</p>
+                                  <p><span class="text-green-400">GET</span> /api/enrollments - All enrollments</p>
+                                  <p><span class="text-yellow-400">POST</span> /api/enroll - New enrollment</p>
+                                  <p><span class="text-blue-400">PUT</span> /api/enrollments/:id/status - Update status</p>
+                                  <p><span class="text-red-400">DELETE</span> /api/enrollments/:id - Delete enrollment</p>
+                              </div>
+                          </div>
+                          <div>
+                              <h4 class="font-bold text-passion-yellow mb-2">Quick Actions:</h4>
+                              <div class="space-y-2">
+                                  <button onclick="exportToCSV()" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-bold transition">
+                                      <i class="fas fa-file-csv mr-2"></i>Export to CSV
+                                  </button>
+                                  <a href="/" class="block w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-bold text-center transition">
+                                      <i class="fas fa-external-link-alt mr-2"></i>View Landing Page
+                                  </a>
+                              </div>
+                          </div>
                       </div>
                   </div>
               </div>
           </div>
+          
+          <script>
+              // Update enrollment status
+              async function updateStatus(id, status) {
+                  if (!confirm(\`Update status to "\${status}"?\`)) {
+                      location.reload();
+                      return;
+                  }
+                  
+                  try {
+                      const response = await fetch(\`/api/enrollments/\${id}/status\`, {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ status })
+                      });
+                      
+                      const result = await response.json();
+                      
+                      if (result.success) {
+                          alert('Status updated successfully!');
+                          location.reload();
+                      } else {
+                          alert('Failed to update status: ' + result.message);
+                          location.reload();
+                      }
+                  } catch (error) {
+                      alert('Error updating status');
+                      location.reload();
+                  }
+              }
+              
+              // Delete enrollment
+              async function deleteEnrollment(id) {
+                  if (!confirm('Are you sure you want to delete this enrollment? This action cannot be undone.')) {
+                      return;
+                  }
+                  
+                  try {
+                      const response = await fetch(\`/api/enrollments/\${id}\`, {
+                          method: 'DELETE'
+                      });
+                      
+                      const result = await response.json();
+                      
+                      if (result.success) {
+                          // Remove row with animation
+                          const row = document.getElementById(\`row-\${id}\`);
+                          if (row) {
+                              row.style.transition = 'opacity 0.3s';
+                              row.style.opacity = '0';
+                              setTimeout(() => {
+                                  row.remove();
+                                  alert('Enrollment deleted successfully!');
+                              }, 300);
+                          }
+                      } else {
+                          alert('Failed to delete enrollment: ' + result.message);
+                      }
+                  } catch (error) {
+                      alert('Error deleting enrollment');
+                  }
+              }
+              
+              // Export to CSV
+              function exportToCSV() {
+                  const table = document.querySelector('table');
+                  let csv = [];
+                  
+                  // Headers
+                  const headers = ['ID', 'Name', 'Email', 'Phone', 'Course', 'University', 'Status', 'Date'];
+                  csv.push(headers.join(','));
+                  
+                  // Rows
+                  const rows = table.querySelectorAll('tbody tr');
+                  rows.forEach(row => {
+                      const cols = row.querySelectorAll('td');
+                      if (cols.length > 1) {
+                          const rowData = [
+                              cols[0].textContent.trim(),
+                              cols[1].textContent.trim(),
+                              cols[2].textContent.trim(),
+                              cols[3].textContent.trim(),
+                              cols[4].textContent.trim(),
+                              cols[5].textContent.trim(),
+                              cols[6].querySelector('select')?.value || '',
+                              cols[7].textContent.trim()
+                          ];
+                          csv.push(rowData.map(val => \`"\${val}"\`).join(','));
+                      }
+                  });
+                  
+                  // Download
+                  const csvContent = csv.join('\\n');
+                  const blob = new Blob([csvContent], { type: 'text/csv' });
+                  const url = window.URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = \`passionbots-enrollments-\${new Date().toISOString().split('T')[0]}.csv\`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  window.URL.revokeObjectURL(url);
+              }
+              
+              // Auto-refresh every 60 seconds
+              let autoRefresh = setInterval(() => {
+                  console.log('Auto-refreshing data...');
+                  location.reload();
+              }, 60000);
+              
+              // Stop auto-refresh on user interaction
+              document.addEventListener('click', () => {
+                  clearInterval(autoRefresh);
+              });
+          </script>
       </body>
       </html>
     `)
