@@ -1,25 +1,32 @@
 # PassionBots - IoT & Robotics Internship Landing Page
 
 ## Project Overview
-- **Name**: PassionBots IoT & Robotics Internship Landing Page
-- **Goal**: Professional, high-converting landing page promoting PassionBots' IoT & Robotics Internship Program
+- **Name**: PassionBots - IoT & Robotics Internship + ROS 2 Nano Degree Landing Pages
+- **Goal**: Professional multi-course platform promoting PassionBots educational programs
 - **Design**: Premium black, yellow, and white color scheme with bold typography
+- **Courses Offered**:
+  - **IoT & Robotics Internship** (2 months, starts 10th January 2026)
+  - **Drone Engineering Course** (8 weeks, FLYQ drone kit included)
+  - **ROS 2 Nano Degree** (11 modules, 100+ hours, starting 10th January 2026)
 - **Features**: 
-  - Responsive hero section with animated tech grid background
-  - Interactive FAQ section with smooth animations
-  - 15+ student testimonials in professional card layout
+  - Responsive hero sections with animated backgrounds
+  - Unified global navigation menu across all pages
+  - Interactive FAQ sections with smooth animations
+  - Multiple course landing pages with detailed curricula
   - Program benefits showcase with hover effects
-  - Mentor profiles with icon-based design (no images)
-  - Step-by-step enrollment process
-  - WhatsApp and website CTAs
+  - WhatsApp integration for enrollment inquiries
+  - Mobile-responsive design
 
 ## URLs
 - **Production (Cloudflare Pages)**: https://passionbots-internship.pages.dev
-- **Deployment URL**: https://c47b6186.passionbots-internship.pages.dev
-- **Local Development**: http://localhost:3000
-- **Sandbox Preview**: https://3000-ipgib2s5cyi4ydez1gu9u-b32ec7bb.sandbox.novita.ai
-- **GitHub**: (To be added after repository creation)
-- **Contact Email**: sales@passionbots.in
+- **Latest Deployment**: https://32f08b4a.passionbots-internship.pages.dev
+- **IoT Internship**: https://passionbots-internship.pages.dev/
+- **Drone Course Overview**: https://passionbots-internship.pages.dev/drone-course
+- **Drone Curriculum**: https://passionbots-internship.pages.dev/drone-curriculum
+- **ROS 2 Course Overview**: https://passionbots-internship.pages.dev/ros2-course
+- **ROS 2 Curriculum**: https://passionbots-internship.pages.dev/ros2-curriculum
+- **Admin Dashboard**: https://passionbots-internship.pages.dev/admin
+- **Contact Email**: info@passionbots.in
 - **Phone**: +91 91373 61474
 - **WhatsApp**: https://wa.me/919137361474
 - **Official Website**: https://www.passionbots.in
@@ -261,11 +268,18 @@ npx wrangler pages secret put API_KEY --project-name webapp
 ### ✅ Cloudflare Pages
 - **Status**: LIVE AND DEPLOYED ✅
 - **Production URL**: https://passionbots-internship.pages.dev
+- **Latest Deployment**: https://32f08b4a.passionbots-internship.pages.dev
 - **Project Name**: passionbots-internship
 - **Branch**: main
-- **Last Deploy**: October 24, 2025
-- **Build Output**: 120.92 kB
-- **Deployment ID**: c47b6186
+- **Last Deploy**: December 17, 2025
+- **Build Output**: 279.23 kB
+- **Deployment ID**: 32f08b4a
+
+### Live Pages:
+- ✅ IoT & Robotics Internship Landing Page (Updated to Jan 10, 2026)
+- ✅ Drone Engineering Course Overview & Curriculum (8 modules)
+- ✅ ROS 2 Nano Degree Overview & Curriculum (11 modules)
+- ✅ Admin Dashboard (enrollment management)
 
 ### ✅ Netlify Configuration
 - **Status**: Ready for deployment
@@ -426,8 +440,49 @@ webapp/
 ## License
 © 2024 PassionBots. All rights reserved.
 
+## Recent Updates (December 17, 2025)
+
+### ✅ Date Updates
+- Updated IoT & Robotics Internship batch start date from **December 10, 2024** to **January 10, 2026**
+- Updated all WhatsApp messages with new January 2026 dates
+- Updated poster image and copyright year to 2026
+
+### ✅ New Course Added: ROS 2 Nano Degree
+- **Course Overview Page** (`/ros2-course`):
+  - 11 comprehensive modules covering ROS 2 fundamentals to advanced applications
+  - 100+ hours of learning content
+  - 10+ real-world projects
+  - SLAM, Navigation, Gazebo simulation, URDF modeling
+  - Industrial certifications
+  - Complete FAQ section
+  - WhatsApp enrollment integration
+  
+- **Curriculum Page** (`/ros2-curriculum`):
+  - **Module 1**: ROS 2 & Linux Environment Setup
+  - **Module 2**: Linux and Ubuntu Fundamentals
+  - **Module 3**: Core Concepts of ROS 2
+  - **Module 4**: ROS 2 Foundation
+  - **Module 5**: Simulation (Gazebo & RViz)
+  - **Module 6**: Exploration of TortoiseBot Packages
+  - **Module 7**: Manipulation & Navigation
+  - **Module 8**: Implementing Plugins with URDF
+  - **Module 9**: SLAM, Navigation & Autonomous Control
+  - **Module 10**: Capstone / Industrial Projects
+  - **Module 11**: EXTRAS: OpenCV Integration
+
+### ✅ Navigation Menu Updates
+- Added ROS 2 Nano Degree dropdown menu to global navigation
+- Desktop navigation with dropdown for ROS 2 course links
+- Mobile navigation updated with ROS 2 menu items
+- Consistent navigation across all pages
+
+### ✅ WhatsApp Integration
+- All WhatsApp links updated with course-specific messaging
+- January 2026 dates reflected in all enrollment messages
+- Separate WhatsApp messages for IoT Internship and ROS 2 course
+
 ## Last Updated
-October 24, 2025
+December 17, 2025
 
 ---
 
