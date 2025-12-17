@@ -279,6 +279,7 @@ npx wrangler pages secret put API_KEY --project-name webapp
 - ✅ IoT & Robotics Internship Landing Page (Updated to Jan 10, 2026)
 - ✅ Drone Engineering Course Overview & Curriculum (8 modules)
 - ✅ ROS 2 Nano Degree Overview & Curriculum (11 modules)
+- ✅ **Gallery Page - "Our Journey"** (https://passionbots-internship.pages.dev/gallery)
 - ✅ Admin Dashboard (enrollment management)
 
 ### ✅ Netlify Configuration
@@ -289,14 +290,10 @@ npx wrangler pages secret put API_KEY --project-name webapp
 - **Node Version**: 18.0.0
 
 ## Features Not Yet Implemented
-- ❌ Backend enrollment form processing
-- ❌ Database for storing inquiries
 - ❌ Email notifications
 - ❌ Payment integration (Razorpay/Stripe)
 - ❌ Student dashboard/portal
-- ❌ Admin panel for managing content
 - ❌ Blog/News section
-- ❌ Course curriculum details page
 - ❌ Live chat support widget
 - ❌ Analytics dashboard
 
@@ -441,6 +438,20 @@ webapp/
 © 2024 PassionBots. All rights reserved.
 
 ## Recent Updates (December 17, 2025)
+
+### ✅ Gallery Page - "Our Journey" (NEW!)
+- **Route**: `/gallery` 
+- **Features**:
+  - Beautiful masonry/grid layout responsive across all devices
+  - Full-screen lightbox for image viewing with keyboard navigation (←/→/Esc)
+  - Category filters: All Photos, Events, Workshops, Projects, Team, Awards
+  - Smooth hover animations and scale effects
+  - Professional gradient backgrounds
+  - Next/Previous image navigation in lightbox
+  - Integrated with main navigation menu on all pages
+  - WhatsApp CTA for enrollment
+- **Placeholder Images**: Currently using Unsplash images; ready to replace with actual Google Drive images
+- **How to Update Images**: Replace the `galleryData` array in the JavaScript section with your actual image URLs
 
 ### ✅ Date Updates
 - Updated IoT & Robotics Internship batch start date from **December 10, 2024** to **January 10, 2026**
