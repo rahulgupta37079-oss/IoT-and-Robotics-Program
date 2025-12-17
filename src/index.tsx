@@ -107,6 +107,10 @@ app.get('/', (c) => {
                             </div>
                         </div>
 
+                        <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            <i class="fas fa-images mr-2"></i>Gallery
+                        </a>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
                         </a>
@@ -1881,6 +1885,464 @@ app.get('/api/stats', async (c) => {
 })
 
 // Admin Dashboard Route
+// Gallery Page - Our Journey
+app.get('/gallery', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Our Journey - PassionBots Gallery</title>
+        <meta name="description" content="Experience PassionBots journey through our gallery of events, workshops, projects, and achievements.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <style>
+            .gallery-item {
+                position: relative;
+                overflow: hidden;
+                cursor: pointer;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .gallery-item:hover {
+                transform: scale(1.03);
+                z-index: 10;
+            }
+            .gallery-item img {
+                transition: transform 0.6s ease;
+            }
+            .gallery-item:hover img {
+                transform: scale(1.1);
+            }
+            .gallery-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+                transform: translateY(100%);
+                transition: transform 0.4s ease;
+                padding: 20px;
+            }
+            .gallery-item:hover .gallery-overlay {
+                transform: translateY(0);
+            }
+            .lightbox {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                z-index: 9999;
+                animation: fadeIn 0.3s ease;
+            }
+            .lightbox.active {
+                display: flex;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .filter-btn.active {
+                background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%);
+                color: #000;
+            }
+            .masonry-grid {
+                column-count: 3;
+                column-gap: 1.5rem;
+            }
+            @media (max-width: 1024px) {
+                .masonry-grid {
+                    column-count: 2;
+                }
+            }
+            @media (max-width: 640px) {
+                .masonry-grid {
+                    column-count: 1;
+                }
+            }
+            .masonry-item {
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+        </style>
+    </head>
+    <body class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-90 backdrop-blur-lg border-b border-yellow-500">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="/" class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-robot text-2xl text-black"></i>
+                        </div>
+                        <span class="text-2xl font-bold bg-gradient-to-r from-yellow-400 to-yellow-600 bg-clip-text text-transparent">
+                            PassionBots
+                        </span>
+                    </a>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-gray-300 hover:text-yellow-500 transition-colors">Home</a>
+                        <a href="/gallery" class="text-yellow-500 font-bold">Gallery</a>
+                        <a href="/ros2-course" class="text-gray-300 hover:text-yellow-500 transition-colors">ROS 2</a>
+                        <a href="/drone-course" class="text-gray-300 hover:text-yellow-500 transition-colors">Drones</a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20know%20about%20PassionBots%20courses.%20Please%20share%20details!" 
+                           class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black px-6 py-2 rounded-full font-bold hover:shadow-lg hover:shadow-yellow-500/50 transition-all">
+                            Enroll Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-32 pb-20 px-6">
+            <div class="container mx-auto text-center">
+                <h1 class="text-6xl md:text-7xl font-extrabold mb-6">
+                    <span class="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">
+                        Our Journey
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto">
+                    Explore the moments that define PassionBots - from groundbreaking workshops to inspiring student achievements
+                </p>
+                
+                <!-- Category Filters -->
+                <div class="flex flex-wrap justify-center gap-4 mb-16">
+                    <button onclick="filterGallery('all')" class="filter-btn active px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-th mr-2"></i>All Photos
+                    </button>
+                    <button onclick="filterGallery('events')" class="filter-btn px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </button>
+                    <button onclick="filterGallery('workshops')" class="filter-btn px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-users-cog mr-2"></i>Workshops
+                    </button>
+                    <button onclick="filterGallery('projects')" class="filter-btn px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-project-diagram mr-2"></i>Projects
+                    </button>
+                    <button onclick="filterGallery('team')" class="filter-btn px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-users mr-2"></i>Team
+                    </button>
+                    <button onclick="filterGallery('awards')" class="filter-btn px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 bg-gray-800 text-white">
+                        <i class="fas fa-trophy mr-2"></i>Awards
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="pb-20 px-6">
+            <div class="container mx-auto">
+                <div id="gallery-container" class="masonry-grid">
+                    <!-- Gallery items will be dynamically added here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-20">
+                    <i class="fas fa-images text-6xl text-gray-700 mb-4"></i>
+                    <p class="text-xl text-gray-500">No images found in this category</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="lightbox items-center justify-center">
+            <button onclick="closeLightbox()" class="absolute top-8 right-8 text-white text-4xl hover:text-yellow-500 transition-colors z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <button onclick="previousImage()" class="absolute left-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:text-yellow-500 transition-colors z-50">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextImage()" class="absolute right-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:text-yellow-500 transition-colors z-50">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="max-w-7xl max-h-screen p-8">
+                <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl">
+                <div id="lightbox-info" class="text-center mt-6">
+                    <h3 id="lightbox-title" class="text-2xl font-bold text-yellow-500 mb-2"></h3>
+                    <p id="lightbox-description" class="text-gray-400"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <section class="py-20 px-6">
+            <div class="container mx-auto">
+                <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-3xl p-12 text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold text-black mb-6">
+                        Ready to Be Part of Our Journey?
+                    </h2>
+                    <p class="text-xl text-black opacity-90 mb-8 max-w-2xl mx-auto">
+                        Join thousands of students who've transformed their careers through PassionBots
+                    </p>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20join%20the%20PassionBots%20journey.%20Please%20share%20enrollment%20details!" 
+                       class="inline-block bg-black text-yellow-500 px-10 py-4 rounded-full text-lg font-bold hover:bg-gray-900 transition-all hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2"></i>Start Your Journey Today
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black border-t border-gray-800 py-12 px-6">
+            <div class="container mx-auto">
+                <div class="text-center space-y-6">
+                    <div class="flex justify-center space-x-6">
+                        <a href="tel:+919137361474" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>+91 91373 61474
+                        </a>
+                        <a href="mailto:info@passionbots.in" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-envelope mr-2"></i>info@passionbots.in
+                        </a>
+                        <a href="https://www.passionbots.in" target="_blank" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-globe mr-2"></i>www.passionbots.in
+                        </a>
+                    </div>
+                    <div class="border-t border-gray-800 pt-6">
+                        <p class="text-gray-400">&copy; 2026 PassionBots. All rights reserved. | <span class="text-yellow-500 font-bold">Building Future Robotics Engineers</span></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Gallery Data - REPLACE WITH YOUR ACTUAL IMAGE URLs FROM GOOGLE DRIVE
+            // To add your images: Share each image from Google Drive and use direct links
+            const galleryData = [
+                // Events
+                {
+                    id: 1,
+                    category: 'events',
+                    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+                    title: 'Tech Summit 2025',
+                    description: 'Our annual robotics and IoT technology summit'
+                },
+                {
+                    id: 2,
+                    category: 'events',
+                    image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800',
+                    title: 'Industry Meet 2025',
+                    description: 'Connecting students with industry leaders'
+                },
+                // Workshops
+                {
+                    id: 3,
+                    category: 'workshops',
+                    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800',
+                    title: 'ROS 2 Workshop',
+                    description: 'Hands-on robotics programming workshop'
+                },
+                {
+                    id: 4,
+                    category: 'workshops',
+                    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800',
+                    title: 'Drone Assembly Workshop',
+                    description: 'Building and programming autonomous drones'
+                },
+                {
+                    id: 5,
+                    category: 'workshops',
+                    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800',
+                    title: 'IoT Hackathon',
+                    description: '24-hour innovation challenge'
+                },
+                // Projects
+                {
+                    id: 6,
+                    category: 'projects',
+                    image: 'https://images.unsplash.com/photo-1563207153-f403bf289096?w=800',
+                    title: 'Autonomous Delivery Bot',
+                    description: 'Student project using Nav2 and SLAM'
+                },
+                {
+                    id: 7,
+                    category: 'projects',
+                    image: 'https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=800',
+                    title: 'Smart Warehouse Robot',
+                    description: 'Inventory management automation'
+                },
+                {
+                    id: 8,
+                    category: 'projects',
+                    image: 'https://images.unsplash.com/photo-1587590227264-0ac64ce63ce8?w=800',
+                    title: 'Agricultural Drone',
+                    description: 'Precision farming technology'
+                },
+                // Team
+                {
+                    id: 9,
+                    category: 'team',
+                    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800',
+                    title: 'Team PassionBots 2025',
+                    description: 'Our amazing team of mentors and students'
+                },
+                {
+                    id: 10,
+                    category: 'team',
+                    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800',
+                    title: 'Mentorship Session',
+                    description: 'One-on-one guidance from industry experts'
+                },
+                // Awards
+                {
+                    id: 11,
+                    category: 'awards',
+                    image: 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800',
+                    title: 'Best Innovation Award',
+                    description: 'National Robotics Competition 2025'
+                },
+                {
+                    id: 12,
+                    category: 'awards',
+                    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800',
+                    title: 'Excellence in Education',
+                    description: 'Recognized by top universities'
+                },
+                // More Events
+                {
+                    id: 13,
+                    category: 'events',
+                    image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800',
+                    title: 'Annual Graduation Ceremony',
+                    description: 'Celebrating our successful graduates'
+                },
+                {
+                    id: 14,
+                    category: 'workshops',
+                    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800',
+                    title: 'PCB Design Workshop',
+                    description: 'Electronics and circuit design masterclass'
+                },
+                {
+                    id: 15,
+                    category: 'projects',
+                    image: 'https://images.unsplash.com/photo-1589254065878-42c9da997008?w=800',
+                    title: 'Smart Home System',
+                    description: 'IoT-based home automation project'
+                }
+            ];
+
+            let currentFilter = 'all';
+            let currentImageIndex = 0;
+            let filteredImages = [];
+
+            // Initialize gallery
+            function initGallery() {
+                filterGallery('all');
+            }
+
+            // Filter gallery by category
+            function filterGallery(category) {
+                currentFilter = category;
+                
+                // Update filter buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                // Filter images
+                filteredImages = category === 'all' 
+                    ? galleryData 
+                    : galleryData.filter(item => item.category === category);
+                
+                // Render gallery
+                const container = document.getElementById('gallery-container');
+                const emptyState = document.getElementById('empty-state');
+                
+                if (filteredImages.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    container.innerHTML = filteredImages.map((item, index) => \`
+                        <div class="masonry-item gallery-item rounded-2xl overflow-hidden bg-gray-800" 
+                             onclick="openLightbox(\${index})"
+                             data-category="\${item.category}">
+                            <img src="\${item.image}" alt="\${item.title}" class="w-full h-auto object-cover">
+                            <div class="gallery-overlay">
+                                <h3 class="text-xl font-bold text-yellow-500 mb-2">\${item.title}</h3>
+                                <p class="text-sm text-gray-300">\${item.description}</p>
+                                <div class="mt-3">
+                                    <span class="inline-block px-3 py-1 bg-yellow-500 bg-opacity-20 text-yellow-500 rounded-full text-xs font-semibold">
+                                        <i class="fas fa-\${getCategoryIcon(item.category)} mr-1"></i>\${item.category.toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    \`).join('');
+                }
+            }
+
+            // Get category icon
+            function getCategoryIcon(category) {
+                const icons = {
+                    'events': 'calendar-alt',
+                    'workshops': 'users-cog',
+                    'projects': 'project-diagram',
+                    'team': 'users',
+                    'awards': 'trophy'
+                };
+                return icons[category] || 'image';
+            }
+
+            // Open lightbox
+            function openLightbox(index) {
+                currentImageIndex = index;
+                const item = filteredImages[index];
+                
+                document.getElementById('lightbox-img').src = item.image;
+                document.getElementById('lightbox-title').textContent = item.title;
+                document.getElementById('lightbox-description').textContent = item.description;
+                document.getElementById('lightbox').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Close lightbox
+            function closeLightbox() {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Next image
+            function nextImage() {
+                currentImageIndex = (currentImageIndex + 1) % filteredImages.length;
+                const item = filteredImages[currentImageIndex];
+                document.getElementById('lightbox-img').src = item.image;
+                document.getElementById('lightbox-title').textContent = item.title;
+                document.getElementById('lightbox-description').textContent = item.description;
+            }
+
+            // Previous image
+            function previousImage() {
+                currentImageIndex = (currentImageIndex - 1 + filteredImages.length) % filteredImages.length;
+                const item = filteredImages[currentImageIndex];
+                document.getElementById('lightbox-img').src = item.image;
+                document.getElementById('lightbox-title').textContent = item.title;
+                document.getElementById('lightbox-description').textContent = item.description;
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('lightbox').classList.contains('active')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') nextImage();
+                    if (e.key === 'ArrowLeft') previousImage();
+                }
+            });
+
+            // Initialize on load
+            initGallery();
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 app.get('/admin', async (c) => {
   const { DB } = c.env
   
@@ -2293,6 +2755,10 @@ app.get('/drone-course', (c) => {
                                 </div>
                             </div>
                         </div>
+
+                        <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold">
+                            <i class="fas fa-images mr-2"></i>Gallery
+                        </a>
 
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
@@ -3475,6 +3941,9 @@ app.get('/ros2-course', (c) => {
                     <a href="/" class="text-2xl font-black text-white">Passion<span class="text-orange-500">Bots</span></a>
                     <div class="hidden md:flex items-center space-x-8">
                         <a href="/" class="text-white hover:text-orange-500 transition-colors font-semibold">IoT & Robotics</a>
+                        <a href="/gallery" class="text-white hover:text-orange-500 transition-colors font-semibold">
+                            <i class="fas fa-images mr-1"></i>Gallery
+                        </a>
                         <a href="/drone-course" class="text-white hover:text-orange-500 transition-colors font-semibold">Drone Course</a>
                         <a href="/ros2-course" class="text-orange-500 font-semibold">ROS 2 Nano Degree</a>
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-orange-500 transition-colors font-semibold">FLYQ Drones</a>
@@ -4056,6 +4525,522 @@ app.get('/ros2-curriculum', (c) => {
                 <p class="text-gray-400">&copy; 2026 PassionBots. All rights reserved.</p>
             </div>
         </footer>
+    </body>
+    </html>
+  `)
+})
+
+// Gallery Page - Our Journey
+app.get('/gallery', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Our Journey - PassionBots Gallery</title>
+        <meta name="description" content="Explore PassionBots journey through events, workshops, projects, and achievements. Visual timeline of our robotics and IoT community.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+            
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 1.5rem;
+                padding: 2rem 0;
+            }
+            
+            .gallery-item {
+                position: relative;
+                overflow: hidden;
+                border-radius: 1rem;
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            
+            .gallery-item:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            }
+            
+            .gallery-item img {
+                width: 100%;
+                height: 300px;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+            
+            .gallery-item:hover img {
+                transform: scale(1.1);
+            }
+            
+            .gallery-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+                padding: 2rem 1.5rem 1.5rem;
+                transform: translateY(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .gallery-item:hover .gallery-overlay {
+                transform: translateY(0);
+            }
+            
+            .lightbox {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.95);
+                z-index: 9999;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem;
+            }
+            
+            .lightbox.active {
+                display: flex;
+            }
+            
+            .lightbox img {
+                max-width: 90%;
+                max-height: 90vh;
+                object-fit: contain;
+                border-radius: 0.5rem;
+            }
+            
+            .filter-btn.active {
+                background: #FFD700 !important;
+                color: #000 !important;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .fade-in {
+                animation: fadeIn 0.5s ease-out forwards;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-500/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-20">
+                    <a href="/" class="text-2xl font-black text-white">Passion<span class="text-yellow-500">Bots</span></a>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-white hover:text-yellow-500 transition-colors font-semibold">Home</a>
+                        <a href="/gallery" class="text-yellow-500 font-semibold">Gallery</a>
+                        <a href="/drone-course" class="text-white hover:text-yellow-500 transition-colors font-semibold">Courses</a>
+                    </div>
+                    <a href="/" class="bg-yellow-500 hover:bg-yellow-400 text-black font-black px-6 py-3 rounded-full transition-all">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="pt-32 pb-16 bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-block bg-yellow-500/20 border-2 border-yellow-500 rounded-full px-6 py-2 mb-6">
+                        <span class="text-yellow-500 font-black">📸 OUR JOURNEY</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black mb-6">
+                        Passion<span class="text-yellow-500">Bots</span> Gallery
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-4">
+                        Explore our journey through workshops, events, projects, and achievements
+                    </p>
+                    <p class="text-gray-400">
+                        From hands-on training sessions to industry collaborations - witness how we're building future engineers
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filters -->
+        <section class="bg-white border-b sticky top-20 z-40 shadow-lg">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="filterGallery('all')" class="filter-btn active px-6 py-3 rounded-full font-bold transition-all bg-yellow-500 text-black">
+                        <i class="fas fa-th mr-2"></i>All
+                    </button>
+                    <button onclick="filterGallery('workshops')" class="filter-btn px-6 py-3 rounded-full font-bold transition-all bg-gray-200 text-gray-800 hover:bg-gray-300">
+                        <i class="fas fa-chalkboard-teacher mr-2"></i>Workshops
+                    </button>
+                    <button onclick="filterGallery('events')" class="filter-btn px-6 py-3 rounded-full font-bold transition-all bg-gray-200 text-gray-800 hover:bg-gray-300">
+                        <i class="fas fa-calendar-alt mr-2"></i>Events
+                    </button>
+                    <button onclick="filterGallery('projects')" class="filter-btn px-6 py-3 rounded-full font-bold transition-all bg-gray-200 text-gray-800 hover:bg-gray-300">
+                        <i class="fas fa-project-diagram mr-2"></i>Projects
+                    </button>
+                    <button onclick="filterGallery('team')" class="filter-btn px-6 py-3 rounded-full font-bold transition-all bg-gray-200 text-gray-800 hover:bg-gray-300">
+                        <i class="fas fa-users mr-2"></i>Team
+                    </button>
+                    <button onclick="filterGallery('awards')" class="filter-btn px-6 py-3 rounded-full font-bold transition-all bg-gray-200 text-gray-800 hover:bg-gray-300">
+                        <i class="fas fa-trophy mr-2"></i>Awards
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div id="gallery-container" class="gallery-grid">
+                    <!-- Gallery items will be dynamically inserted here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-20">
+                    <i class="fas fa-images text-6xl text-gray-300 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-gray-600 mb-2">No images in this category yet</h3>
+                    <p class="text-gray-500">Try selecting a different category</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-black text-white">
+            <div class="container mx-auto px-4">
+                <div class="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto text-center">
+                    <div>
+                        <div class="text-5xl font-black text-yellow-500 mb-2" id="stats-workshops">50+</div>
+                        <div class="text-gray-400 font-semibold">Workshops Conducted</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-black text-yellow-500 mb-2" id="stats-students">500+</div>
+                        <div class="text-gray-400 font-semibold">Students Trained</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-black text-yellow-500 mb-2" id="stats-projects">100+</div>
+                        <div class="text-gray-400 font-semibold">Projects Built</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-black text-yellow-500 mb-2" id="stats-universities">20+</div>
+                        <div class="text-gray-400 font-semibold">University Partners</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-br from-yellow-500 to-yellow-600">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-black mb-6">
+                    Ready to Be Part of Our Journey?
+                </h2>
+                <p class="text-xl text-black/80 mb-8 max-w-2xl mx-auto">
+                    Join hundreds of students who have transformed their careers through hands-on robotics and IoT training
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="/" class="bg-black hover:bg-gray-900 text-yellow-500 font-black px-12 py-5 rounded-full text-xl transition-all transform hover:scale-105 shadow-2xl">
+                        <i class="fas fa-rocket mr-2"></i>Enroll Now
+                    </a>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I%20want%20to%20know%20more%20about%20PassionBots%20programs!" 
+                       target="_blank"
+                       class="bg-white hover:bg-gray-100 text-black font-black px-12 py-5 rounded-full text-xl transition-all transform hover:scale-105 shadow-2xl">
+                        <i class="fab fa-whatsapp mr-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-12">
+            <div class="container mx-auto px-4 text-center">
+                <h3 class="text-3xl font-black mb-6">Passion<span class="text-yellow-500">Bots</span></h3>
+                <div class="flex flex-wrap justify-center gap-6 mb-8">
+                    <a href="tel:+919137361474" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                        <i class="fas fa-phone mr-2"></i>+91 91373 61474
+                    </a>
+                    <a href="mailto:info@passionbots.in" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                        <i class="fas fa-envelope mr-2"></i>info@passionbots.in
+                    </a>
+                    <a href="https://www.passionbots.in" target="_blank" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                        <i class="fas fa-globe mr-2"></i>www.passionbots.in
+                    </a>
+                </div>
+                <div class="border-t border-gray-800 pt-6">
+                    <p class="text-gray-400">&copy; 2026 PassionBots. All rights reserved. | <span class="text-yellow-500 font-bold">Building Future Engineers</span></p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+            <button onclick="closeLightbox()" class="absolute top-8 right-8 text-white text-4xl hover:text-yellow-500 transition-colors z-10">
+                <i class="fas fa-times"></i>
+            </button>
+            <button onclick="previousImage(event)" class="absolute left-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:text-yellow-500 transition-colors z-10">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextImage(event)" class="absolute right-8 top-1/2 -translate-y-1/2 text-white text-5xl hover:text-yellow-500 transition-colors z-10">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="text-center">
+                <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+                <div class="mt-6 text-white">
+                    <h3 id="lightbox-title" class="text-2xl font-bold mb-2"></h3>
+                    <p id="lightbox-desc" class="text-gray-300"></p>
+                    <p id="lightbox-date" class="text-sm text-gray-400 mt-2"></p>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Gallery data - Replace these URLs with your actual Google Drive image URLs
+            // To get direct image links from Google Drive:
+            // 1. Right-click image > Get link > Change to "Anyone with the link"
+            // 2. Copy the file ID from the URL
+            // 3. Use format: https://drive.google.com/uc?export=view&id=FILE_ID
+            
+            const galleryData = [
+                // WORKSHOPS
+                {
+                    id: 1,
+                    category: 'workshops',
+                    title: 'IoT Workshop at VIT',
+                    description: 'Hands-on IoT and robotics training session with 100+ students',
+                    date: 'January 2024',
+                    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80',
+                },
+                {
+                    id: 2,
+                    category: 'workshops',
+                    title: 'Arduino Basics Workshop',
+                    description: 'Introduction to microcontrollers and embedded systems',
+                    date: 'February 2024',
+                    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80',
+                },
+                {
+                    id: 3,
+                    category: 'workshops',
+                    title: 'Robotics Bootcamp',
+                    description: 'Intensive 2-day robotics training program',
+                    date: 'March 2024',
+                    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80',
+                },
+                
+                // EVENTS
+                {
+                    id: 4,
+                    category: 'events',
+                    title: 'Tech Fest 2024',
+                    description: 'Annual technology exhibition showcasing student projects',
+                    date: 'April 2024',
+                    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
+                },
+                {
+                    id: 5,
+                    category: 'events',
+                    title: 'Robotics Competition',
+                    description: 'Inter-college robotics challenge with 50+ teams',
+                    date: 'May 2024',
+                    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80',
+                },
+                {
+                    id: 6,
+                    category: 'events',
+                    title: 'Industry Meet 2024',
+                    description: 'Networking event with leading robotics companies',
+                    date: 'June 2024',
+                    image: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=800&q=80',
+                },
+                
+                // PROJECTS
+                {
+                    id: 7,
+                    category: 'projects',
+                    title: 'Autonomous Delivery Robot',
+                    description: 'Student-built delivery robot with GPS navigation',
+                    date: 'July 2024',
+                    image: 'https://images.unsplash.com/photo-1563207153-f403bf289096?w=800&q=80',
+                },
+                {
+                    id: 8,
+                    category: 'projects',
+                    title: 'Smart Home Automation',
+                    description: 'IoT-based home automation system',
+                    date: 'August 2024',
+                    image: 'https://images.unsplash.com/photo-1558089687-5e675ae0c69f?w=800&q=80',
+                },
+                {
+                    id: 9,
+                    category: 'projects',
+                    title: 'Drone Navigation System',
+                    description: 'Autonomous drone with obstacle avoidance',
+                    date: 'September 2024',
+                    image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80',
+                },
+                
+                // TEAM
+                {
+                    id: 10,
+                    category: 'team',
+                    title: 'PassionBots Team 2024',
+                    description: 'Our dedicated team of mentors and trainers',
+                    date: 'October 2024',
+                    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
+                },
+                {
+                    id: 11,
+                    category: 'team',
+                    title: 'Student Mentors',
+                    description: 'Peer-to-peer learning and mentorship program',
+                    date: 'October 2024',
+                    image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80',
+                },
+                {
+                    id: 12,
+                    category: 'team',
+                    title: 'Teaching Staff',
+                    description: 'Expert instructors with industry experience',
+                    date: 'November 2024',
+                    image: 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80',
+                },
+                
+                // AWARDS
+                {
+                    id: 13,
+                    category: 'awards',
+                    title: 'Best Training Institute 2024',
+                    description: 'Recognized for excellence in technical education',
+                    date: 'November 2024',
+                    image: 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=800&q=80',
+                },
+                {
+                    id: 14,
+                    category: 'awards',
+                    title: 'Innovation Award',
+                    description: 'Award for innovative teaching methodologies',
+                    date: 'December 2024',
+                    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
+                },
+                {
+                    id: 15,
+                    category: 'awards',
+                    title: 'Student Excellence Award',
+                    description: 'Celebrating outstanding student achievements',
+                    date: 'December 2024',
+                    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=80',
+                },
+            ];
+            
+            let currentFilter = 'all';
+            let currentImageIndex = 0;
+            let filteredImages = [];
+            
+            // Initialize gallery
+            function initGallery() {
+                renderGallery('all');
+            }
+            
+            // Render gallery
+            function renderGallery(filter) {
+                const container = document.getElementById('gallery-container');
+                const emptyState = document.getElementById('empty-state');
+                
+                filteredImages = filter === 'all' 
+                    ? galleryData 
+                    : galleryData.filter(item => item.category === filter);
+                
+                if (filteredImages.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                
+                emptyState.classList.add('hidden');
+                
+                container.innerHTML = filteredImages.map((item, index) => \`
+                    <div class="gallery-item fade-in" onclick="openLightbox(\${index})" style="animation-delay: \${index * 0.1}s">
+                        <img src="\${item.image}" alt="\${item.title}" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h3 class="text-white font-bold text-lg mb-2">\${item.title}</h3>
+                            <p class="text-gray-300 text-sm mb-2">\${item.description}</p>
+                            <p class="text-yellow-500 text-xs font-semibold">
+                                <i class="far fa-calendar mr-1"></i>\${item.date}
+                            </p>
+                        </div>
+                    </div>
+                \`).join('');
+            }
+            
+            // Filter gallery
+            function filterGallery(category) {
+                currentFilter = category;
+                renderGallery(category);
+                
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-yellow-500', 'text-black');
+                    btn.classList.add('bg-gray-200', 'text-gray-800');
+                });
+                event.target.classList.add('active', 'bg-yellow-500', 'text-black');
+                event.target.classList.remove('bg-gray-200', 'text-gray-800');
+            }
+            
+            // Open lightbox
+            function openLightbox(index) {
+                currentImageIndex = index;
+                const item = filteredImages[index];
+                const lightbox = document.getElementById('lightbox');
+                const img = document.getElementById('lightbox-img');
+                const title = document.getElementById('lightbox-title');
+                const desc = document.getElementById('lightbox-desc');
+                const date = document.getElementById('lightbox-date');
+                
+                img.src = item.image;
+                title.textContent = item.title;
+                desc.textContent = item.description;
+                date.textContent = item.date;
+                
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Close lightbox
+            function closeLightbox() {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Previous image
+            function previousImage(e) {
+                e.stopPropagation();
+                currentImageIndex = (currentImageIndex - 1 + filteredImages.length) % filteredImages.length;
+                openLightbox(currentImageIndex);
+            }
+            
+            // Next image
+            function nextImage(e) {
+                e.stopPropagation();
+                currentImageIndex = (currentImageIndex + 1) % filteredImages.length;
+                openLightbox(currentImageIndex);
+            }
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!document.getElementById('lightbox').classList.contains('active')) return;
+                
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') previousImage(e);
+                if (e.key === 'ArrowRight') nextImage(e);
+            });
+            
+            // Initialize on load
+            window.addEventListener('DOMContentLoaded', initGallery);
+        </script>
     </body>
     </html>
   `)
