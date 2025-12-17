@@ -22,7 +22,7 @@ app.get('/', (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>IoT & Robotics Internship | PassionBots – Batch 10 Dec</title>
+        <title>IoT & Robotics Internship | PassionBots – Batch 10 Jan 2026</title>
         <meta name="description" content="Join a 2-month hands-on IoT & Robotics internship by PassionBots. Hardware kit included, live expert sessions, industrial mentors, dual certificates. Enroll now!">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
@@ -83,6 +83,30 @@ app.get('/', (c) => {
                             </div>
                         </div>
 
+                        <div class="relative group">
+                            <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
+                                ROS 2 Nano Degree
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div class="absolute top-full left-0 mt-2 w-64 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/ros2-course" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-robot mr-3"></i>Course Overview
+                                    </a>
+                                    <a href="/ros2-curriculum" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-book mr-3"></i>Full Curriculum
+                                    </a>
+                                    <a href="/ros2-course#faq" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-question-circle mr-3"></i>FAQs
+                                    </a>
+                                    <a href="/ros2-course#projects" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-project-diagram mr-3"></i>Projects
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             FLYQ Drones
                         </a>
@@ -118,6 +142,13 @@ app.get('/', (c) => {
                         </a>
                         <a href="/drone-course#faq" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-question-circle mr-2"></i>FAQs
+                        </a>
+
+                        <a href="/ros2-course" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-robot mr-2"></i>ROS 2 Nano Degree
+                        </a>
+                        <a href="/ros2-curriculum" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-book mr-2"></i>ROS 2 Curriculum
                         </a>
 
                         <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
@@ -156,12 +187,12 @@ app.get('/', (c) => {
                         <!-- Left Column: Text -->
                         <div class="text-white space-y-8 animate-slide-in-left">
                             <div class="inline-flex items-center bg-passion-yellow/10 border-2 border-passion-yellow px-6 py-3 rounded-full text-passion-yellow font-bold text-sm uppercase tracking-wide">
-                                <i class="fas fa-bolt mr-2"></i>Batch Starts 10th December
+                                <i class="fas fa-bolt mr-2"></i>Batch Starts 10th January
                             </div>
                             
                             <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight">
                                 🚀 IoT & Robotics Internship<br/>
-                                <span class="text-passion-yellow">– Batch Starts 10th December!</span>
+                                <span class="text-passion-yellow">– Batch Starts 10th January!</span>
                             </h2>
                             
                             <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-300 font-light leading-relaxed">
@@ -212,7 +243,7 @@ app.get('/', (c) => {
                         <!-- Right Column: Poster -->
                         <div class="relative animate-slide-in-right mt-8 lg:mt-0">
                             <div class="relative z-10 rounded-xl sm:rounded-2xl overflow-hidden border-2 sm:border-4 border-passion-yellow shadow-2xl shadow-passion-yellow/30">
-                                <img src="https://www.genspark.ai/api/files/s/42Y7pmVd?cache_control=3600" alt="IoT & Robotics Internship - Batch Starts 10th December 2024" class="w-full h-auto" />
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80" alt="IoT & Robotics Internship - Batch Starts 10th January 2026" class="w-full h-auto" />
                             </div>
                             <!-- Decorative Elements - Hidden on mobile -->
                             <div class="hidden md:block absolute -top-8 -right-8 w-32 h-32 bg-passion-yellow rounded-full blur-3xl opacity-50 animate-pulse"></div>
@@ -1032,7 +1063,7 @@ app.get('/', (c) => {
                         <p class="text-2xl text-passion-yellow font-bold mb-6">
                             Want to be our next success story?
                         </p>
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" 
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20January%202026.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" 
                            target="_blank" class="inline-flex items-center gap-3 bg-passion-yellow hover:bg-yellow-500 text-black font-black px-10 py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl shadow-passion-yellow/50">
                             <i class="fab fa-whatsapp text-2xl"></i>
                             Join Our WhatsApp Group
@@ -1332,7 +1363,7 @@ app.get('/', (c) => {
                                 Contact our team for personalized guidance. We'll help you select the perfect program based on your learning goals, budget, and career aspirations.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                                <a href="https://wa.me/919137361474?text=Hi!%20I%20need%20help%20choosing%20between%20Premium%20and%20Learning-Only%20packages%20for%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20Please%20explain%20the%20differences%20and%20help%20me%20decide!" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
+                                <a href="https://wa.me/919137361474?text=Hi!%20I%20need%20help%20choosing%20between%20Premium%20and%20Learning-Only%20packages%20for%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20January%202026.%20Please%20explain%20the%20differences%20and%20help%20me%20decide!" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
                                     <i class="fab fa-whatsapp mr-2"></i>Chat With Us
                                 </a>
                                 <a href="tel:+919137361474" class="inline-flex items-center bg-passion-yellow hover:bg-yellow-400 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105">
@@ -1463,7 +1494,7 @@ app.get('/', (c) => {
                     </h2>
                     
                     <p class="text-2xl text-black/80 mb-12 max-w-3xl mx-auto font-medium">
-                        Learn, build, and innovate with PassionBots. Only limited seats available for the 10th December batch.
+                        Learn, build, and innovate with PassionBots. Only limited seats available for the 10th January batch.
                     </p>
                     
                     <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
@@ -1472,7 +1503,7 @@ app.get('/', (c) => {
                                 <i class="fas fa-rocket mr-3"></i>ENROLL NOW
                             </span>
                         </button>
-                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20December.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20PassionBots%20IoT%20%26%20Robotics%20Internship%20starting%2010th%20January%202026.%20I'd%20like%20to%20know%20more%20about%3A%0A%0A%E2%9C%85%20Hardware%20Kit%20details%20(Arduino,%20ESP32,%20sensors)%0A%E2%9C%85%20Live%20session%20schedule%20(weekends%20%2B%20weekdays)%0A%E2%9C%85%20Premium%20vs%20Learning-Only%20package%20comparison%0A%E2%9C%85%20Pricing%20and%20enrollment%20process%0A%E2%9C%85%20Dual%20certification%20details%0A%0APlease%20share%20complete%20information!" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-black py-6 px-12 rounded-full text-2xl transition-all duration-300 transform hover:scale-105 shadow-2xl inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-3"></i>WHATSAPP US
                         </a>
                     </div>
@@ -1480,7 +1511,7 @@ app.get('/', (c) => {
                     <div class="grid md:grid-cols-3 gap-8">
                         <div class="bg-black text-white p-8 rounded-3xl border-4 border-black">
                             <i class="fas fa-calendar-alt text-passion-yellow text-4xl mb-4"></i>
-                            <div class="font-black text-2xl mb-2">Starts 10th December</div>
+                            <div class="font-black text-2xl mb-2">Starts 10th January</div>
                             <div class="text-sm uppercase tracking-wide text-gray-400">Don't miss the batch!</div>
                         </div>
                         <div class="bg-black text-white p-8 rounded-3xl border-4 border-black">
@@ -1545,7 +1576,7 @@ app.get('/', (c) => {
                         </div>
                     </div>
                     <div class="border-t border-passion-yellow/30 pt-8 text-center">
-                        <p class="text-gray-400 font-medium">&copy; 2024 PassionBots. All rights reserved. | <span class="text-passion-yellow font-bold">Building Future Engineers</span></p>
+                        <p class="text-gray-400 font-medium">&copy; 2026 PassionBots. All rights reserved. | <span class="text-passion-yellow font-bold">Building Future Engineers</span></p>
                     </div>
                 </div>
             </div>
@@ -1562,7 +1593,7 @@ app.get('/', (c) => {
                 <!-- Form header -->
                 <div class="text-center mb-8">
                     <h2 class="text-4xl font-black mb-2">Enroll Now 🚀</h2>
-                    <p class="text-gray-600">Fill in your details to join the internship batch starting 10th December</p>
+                    <p class="text-gray-600">Fill in your details to join the internship batch starting 10th January</p>
                 </div>
                 
                 <!-- Form -->
@@ -3213,6 +3244,564 @@ app.get('/drone-curriculum', (c) => {
             icon.classList.toggle('fa-times');
           });
         </script>
+    </body>
+    </html>
+  `)
+})
+
+// ROS 2 Nano Degree Course Overview Page
+app.get('/ros2-course', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ROS 2 Nano Degree | PassionBots – Starting 10th January 2026</title>
+        <meta name="description" content="Master ROS 2 (Robot Operating System) with hands-on projects. Learn SLAM, navigation, simulation, and robotics fundamentals. Industry-ready certification program.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+            .gradient-bg {
+                background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+            }
+            .float-animation { animation: float 3s ease-in-out infinite; }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Global Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-500/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-20">
+                    <a href="/" class="text-2xl font-black text-white">Passion<span class="text-yellow-500">Bots</span></a>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="/" class="text-white hover:text-yellow-500 transition-colors font-semibold">IoT & Robotics</a>
+                        <a href="/drone-course" class="text-white hover:text-yellow-500 transition-colors font-semibold">Drone Course</a>
+                        <a href="/ros2-course" class="text-yellow-500 font-semibold">ROS 2 Nano Degree</a>
+                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-yellow-500 transition-colors font-semibold">FLYQ Drones</a>
+                    </div>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20ROS%202%20Nano%20Degree%20starting%2010th%20January%202026.%20Please%20share%20the%20curriculum%20and%20enrollment%20details!" 
+                       target="_blank"
+                       class="bg-yellow-500 hover:bg-yellow-400 text-black font-black px-6 py-3 rounded-full transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>Enroll Now
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="gradient-bg pt-32 pb-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto text-center">
+                    <div class="inline-block bg-yellow-500/20 border-2 border-yellow-500 rounded-full px-6 py-2 mb-6">
+                        <span class="text-yellow-500 font-black text-sm">STARTS 10TH JANUARY 2026 • INDUSTRY-READY PROGRAM</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black text-white mb-6">
+                        ROS 2 <span class="text-yellow-500">Nano Degree</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-4">
+                        Master Robot Operating System 2 from Fundamentals to Industry Applications
+                    </p>
+                    <p class="text-lg text-gray-400 mb-8 max-w-3xl mx-auto">
+                        Comprehensive hands-on program covering ROS 2, Linux, SLAM, Navigation, Gazebo Simulation, and real-world robotics projects
+                    </p>
+                    
+                    <!-- Key Features -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <i class="fas fa-robot text-4xl text-yellow-500 mb-3"></i>
+                            <div class="text-2xl font-black text-white">11+ Modules</div>
+                            <div class="text-sm text-gray-300">Comprehensive Curriculum</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <i class="fas fa-project-diagram text-4xl text-yellow-500 mb-3"></i>
+                            <div class="text-2xl font-black text-white">10+ Projects</div>
+                            <div class="text-sm text-gray-300">Hands-on Learning</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <i class="fas fa-certificate text-4xl text-yellow-500 mb-3"></i>
+                            <div class="text-2xl font-black text-white">Industry Cert</div>
+                            <div class="text-sm text-gray-300">PassionBots Certified</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                            <i class="fas fa-users text-4xl text-yellow-500 mb-3"></i>
+                            <div class="text-2xl font-black text-white">Expert Mentors</div>
+                            <div class="text-sm text-gray-300">Industry Professionals</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20ROS%202%20Nano%20Degree%20starting%2010th%20January%202026.%20Please%20share%20the%20curriculum,%20projects,%20and%20enrollment%20details!" 
+                           target="_blank"
+                           class="inline-flex items-center bg-yellow-500 hover:bg-yellow-400 text-black font-black px-12 py-5 rounded-full text-xl transition-all transform hover:scale-105">
+                            <i class="fab fa-whatsapp mr-3 text-2xl"></i>
+                            Enroll Now - Batch Starting 10th Jan 2026
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What You'll Learn -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-12">
+                        What You'll <span class="text-yellow-500">Master</span>
+                    </h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border-2 border-blue-200">
+                            <i class="fas fa-cogs text-5xl text-blue-600 mb-4"></i>
+                            <h3 class="text-2xl font-black mb-3">ROS 2 Fundamentals</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-check-circle text-blue-600 mr-2"></i>Nodes, Topics, Services, Actions</li>
+                                <li><i class="fas fa-check-circle text-blue-600 mr-2"></i>Publisher/Subscriber Pattern</li>
+                                <li><i class="fas fa-check-circle text-blue-600 mr-2"></i>Launch Files & Package Management</li>
+                                <li><i class="fas fa-check-circle text-blue-600 mr-2"></i>ROS 2 Tools & CLI</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border-2 border-purple-200">
+                            <i class="fas fa-map-marked-alt text-5xl text-purple-600 mb-4"></i>
+                            <h3 class="text-2xl font-black mb-3">SLAM & Navigation</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-check-circle text-purple-600 mr-2"></i>Cartographer SLAM</li>
+                                <li><i class="fas fa-check-circle text-purple-600 mr-2"></i>Nav2 Stack Implementation</li>
+                                <li><i class="fas fa-check-circle text-purple-600 mr-2"></i>Autonomous Mobile Robots</li>
+                                <li><i class="fas fa-check-circle text-purple-600 mr-2"></i>Path Planning & Obstacle Avoidance</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 border-2 border-green-200">
+                            <i class="fas fa-cube text-5xl text-green-600 mb-4"></i>
+                            <h3 class="text-2xl font-black mb-3">Simulation & URDF</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Gazebo Simulation</li>
+                                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>RViz Visualization</li>
+                                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>URDF Robot Modeling</li>
+                                <li><i class="fas fa-check-circle text-green-600 mr-2"></i>Sensor Plugins & Integration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full Curriculum Overview -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-12">
+                        Complete <span class="text-yellow-500">Curriculum</span>
+                    </h2>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="text-4xl font-black text-yellow-500 mb-2">11</div>
+                                <div class="text-gray-600 font-semibold">Core Modules</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl font-black text-yellow-500 mb-2">100+</div>
+                                <div class="text-gray-600 font-semibold">Learning Hours</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-4xl font-black text-yellow-500 mb-2">10+</div>
+                                <div class="text-gray-600 font-semibold">Real Projects</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-blue-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-1 text-blue-500 mr-2"></i>ROS 2 & Linux Environment Setup</h3>
+                            <p class="text-gray-600">Installation, distributions, programming languages, VS Code setup</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-green-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-2 text-green-500 mr-2"></i>Linux and Ubuntu Fundamentals</h3>
+                            <p class="text-gray-600">Terminal basics, Ubuntu installation, command-line mastery</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-purple-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-3 text-purple-500 mr-2"></i>Core Concepts of ROS 2</h3>
+                            <p class="text-gray-600">Architecture, middleware (DDS), nodes, topics, services, actions</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-yellow-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-4 text-yellow-500 mr-2"></i>ROS 2 Foundation</h3>
+                            <p class="text-gray-600">Build systems, packages, publisher/subscriber, launch files, TurtleSim</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-red-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-5 text-red-500 mr-2"></i>Simulation (Gazebo & RViz)</h3>
+                            <p class="text-gray-600">TurtleSim projects, Gazebo worlds, RViz visualization, TurtleBot</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-indigo-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-6 text-indigo-500 mr-2"></i>TortoiseBot Packages</h3>
+                            <p class="text-gray-600">Differential drive, odometry, lidar, camera plugins, state publishers</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-pink-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-7 text-pink-500 mr-2"></i>Manipulation & Navigation</h3>
+                            <p class="text-gray-600">SLAM (Cartographer), Nav2 stack, AMR, costmaps, URDFs</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-cyan-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-8 text-cyan-500 mr-2"></i>Implementing Plugins with URDF</h3>
+                            <p class="text-gray-600">Gazebo plugins, differential drive, lidar, camera, Xacro files</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-orange-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-9 text-orange-500 mr-2"></i>SLAM, Navigation & Autonomous Control</h3>
+                            <p class="text-gray-600">Custom Gazebo worlds, full SLAM and navigation implementation</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-teal-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-trophy text-teal-500 mr-2"></i>Capstone / Industrial Projects</h3>
+                            <p class="text-gray-600">Warehouse Inventory Robot, Mail/Item Delivery Bot</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border-l-4 border-gray-500">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-plus text-gray-500 mr-2"></i>EXTRAS: OpenCV Integration</h3>
+                            <p class="text-gray-600">Image processing, camera subscribers, computer vision</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <a href="/ros2-curriculum" class="inline-flex items-center bg-yellow-500 hover:bg-yellow-400 text-black font-black px-8 py-4 rounded-full text-lg transition-all transform hover:scale-105">
+                            <i class="fas fa-book-open mr-3"></i>
+                            View Full Detailed Curriculum
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects You'll Build -->
+        <section id="projects" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-4">
+                        Real-World <span class="text-yellow-500">Projects</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 text-center mb-12">Build industry-relevant robotics applications</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-all">
+                            <div class="p-8 text-white">
+                                <i class="fas fa-warehouse text-5xl mb-4"></i>
+                                <h3 class="text-2xl font-black mb-3">Warehouse Inventory Robot</h3>
+                                <p class="text-blue-100 mb-4">Autonomous navigation, SLAM mapping, item detection and inventory management</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Nav2</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">SLAM</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Computer Vision</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-all">
+                            <div class="p-8 text-white">
+                                <i class="fas fa-envelope text-5xl mb-4"></i>
+                                <h3 class="text-2xl font-black mb-3">Mail/Item Delivery Bot</h3>
+                                <p class="text-purple-100 mb-4">Autonomous delivery system, path planning, obstacle avoidance</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Path Planning</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Localization</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">ROS 2</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-500 to-green-700 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-all">
+                            <div class="p-8 text-white">
+                                <i class="fas fa-robot text-5xl mb-4"></i>
+                                <h3 class="text-2xl font-black mb-3">Custom TurtleBot Projects</h3>
+                                <p class="text-green-100 mb-4">Build custom robots with sensors, simulation, and real-world testing</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Gazebo</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">URDF</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full text-xs">Sensors</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-4xl md:text-5xl font-black text-center mb-12">
+                        Frequently Asked <span class="text-yellow-500">Questions</span>
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-question-circle text-yellow-500 mr-2"></i>What are the prerequisites?</h3>
+                            <p class="text-gray-600">Basic programming knowledge (Python preferred). No prior ROS experience required. We cover Linux fundamentals in the course.</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-question-circle text-yellow-500 mr-2"></i>What software do I need?</h3>
+                            <p class="text-gray-600">Ubuntu 22.04 (or VM), ROS 2 Humble, Gazebo, RViz, VS Code. We provide complete installation guides.</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-question-circle text-yellow-500 mr-2"></i>Do I get a certificate?</h3>
+                            <p class="text-gray-600">Yes! PassionBots Industry Certificate upon successful completion of all modules and projects.</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-question-circle text-yellow-500 mr-2"></i>What's the course duration?</h3>
+                            <p class="text-gray-600">Self-paced with 100+ hours of content. Recommended completion in 3-4 months with consistent effort.</p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h3 class="text-xl font-black mb-3"><i class="fas fa-question-circle text-yellow-500 mr-2"></i>Will I work with real robots?</h3>
+                            <p class="text-gray-600">You'll work extensively with Gazebo simulation. Physical robot hardware is optional but our curriculum prepares you for real robot deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-20 gradient-bg">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-6">
+                        Ready to Master <span class="text-yellow-500">ROS 2</span>?
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Join the Nano Degree program starting 10th January 2026
+                    </p>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20ROS%202%20Nano%20Degree%20starting%2010th%20January%202026.%20Please%20share%20enrollment%20details,%20pricing,%20and%20the%20complete%20curriculum!" 
+                       target="_blank"
+                       class="inline-flex items-center bg-yellow-500 hover:bg-yellow-400 text-black font-black px-12 py-5 rounded-full text-xl transition-all transform hover:scale-105 shadow-2xl">
+                        <i class="fab fa-whatsapp mr-3 text-2xl"></i>
+                        Enroll via WhatsApp - Limited Seats
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-6xl mx-auto text-center">
+                    <h3 class="text-3xl font-black mb-6">Passion<span class="text-yellow-500">Bots</span></h3>
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <a href="tel:+919137361474" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>+91 91373 61474
+                        </a>
+                        <a href="mailto:info@passionbots.in" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-envelope mr-2"></i>info@passionbots.in
+                        </a>
+                        <a href="https://www.passionbots.in" target="_blank" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                            <i class="fas fa-globe mr-2"></i>www.passionbots.in
+                        </a>
+                    </div>
+                    <div class="border-t border-gray-800 pt-6">
+                        <p class="text-gray-400">&copy; 2026 PassionBots. All rights reserved. | <span class="text-yellow-500 font-bold">Building Future Robotics Engineers</span></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+    </html>
+  `)
+})
+
+// Helper function for ROS 2 module generation
+function generateROS2ModuleHTML(num: number, title: string, color: string, sections: Array<{title: string, items: string[]}>) {
+  const sectionHTML = sections.map(section => `
+    <div class="mb-6">
+      <h4 class="text-lg font-black text-gray-800 mb-3 flex items-center">
+        <i class="fas fa-angle-right text-${color}-600 mr-2"></i>${section.title}
+      </h4>
+      <ul class="space-y-2">
+        ${section.items.map(item => `
+          <li class="flex items-start text-gray-700">
+            <i class="fas fa-check-circle text-${color}-500 mt-1 mr-3 flex-shrink-0"></i>
+            <span>${item}</span>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+  `).join('');
+
+  return `
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-l-8 border-${color}-500 hover:shadow-2xl transition-all">
+      <div class="bg-gradient-to-r from-${color}-500 to-${color}-600 p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-white/80 font-black text-sm mb-1">MODULE ${num}</div>
+            <h3 class="text-2xl md:text-3xl font-black text-white">${title}</h3>
+          </div>
+          <div class="bg-white/20 rounded-full w-16 h-16 flex items-center justify-center">
+            <span class="text-3xl font-black text-white">${num}</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-8">
+        ${sectionHTML}
+      </div>
+    </div>
+  `;
+}
+
+// ROS 2 Curriculum Page
+app.get('/ros2-curriculum', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ROS 2 Nano Degree - Complete Curriculum | 11 Modules | PassionBots</title>
+        <meta name="description" content="Comprehensive ROS 2 curriculum covering 11 modules: Linux, ROS 2 fundamentals, SLAM, navigation, Gazebo simulation, URDF, and capstone projects.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-yellow-500/20">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-20">
+                    <a href="/" class="text-2xl font-black text-white">Passion<span class="text-yellow-500">Bots</span></a>
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="/ros2-course" class="text-white hover:text-yellow-500">Overview</a>
+                        <a href="/ros2-curriculum" class="text-yellow-500">Curriculum</a>
+                        <a href="/" class="text-white hover:text-yellow-500">Home</a>
+                    </div>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20ROS%202%20Nano%20Degree%20starting%2010th%20January%202026.%20Please%20share%20the%20complete%20curriculum!" 
+                       target="_blank"
+                       class="bg-yellow-500 hover:bg-yellow-400 text-black font-black px-6 py-3 rounded-full">
+                        <i class="fab fa-whatsapp mr-2"></i>Enroll Now
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="pt-32 pb-16 bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-block bg-yellow-500/20 border-2 border-yellow-500 rounded-full px-6 py-2 mb-6">
+                        <span class="text-yellow-500 font-black">11 MODULES • 100+ HOURS • INDUSTRY PROJECTS</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-black mb-6">
+                        Complete <span class="text-yellow-500">ROS 2</span> Curriculum
+                    </h1>
+                    <p class="text-xl text-gray-300">
+                        From fundamentals to advanced robotics applications
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules -->
+        <section class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto space-y-12">
+                    
+                    ${generateROS2ModuleHTML(1, "ROS 2 & Linux Environment Setup", "blue", [
+                      {title: "ROS 2 Installation", items: ["ROS 2 distributions (Humble, Foxy)", "System requirements", "Installation on Ubuntu 22.04", "Environment configuration"]},
+                      {title: "Development Tools", items: ["VS Code setup", "Python and C++ for ROS 2", "Build tools installation", "Workspace configuration"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(2, "Linux and Ubuntu Fundamentals", "green", [
+                      {title: "Linux Basics", items: ["Ubuntu installation and setup", "Terminal and command-line interface", "File system navigation", "Package management with apt"]},
+                      {title: "Essential Commands", items: ["File operations (ls, cd, mkdir, rm)", "Text editors (nano, vim)", "Permissions and user management", "Process management"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(3, "Core Concepts of ROS 2", "purple", [
+                      {title: "ROS 2 Architecture", items: ["What is ROS 2?", "DDS middleware", "ROS 1 vs ROS 2 comparison", "Client libraries (rclpy, rclcpp)"]},
+                      {title: "Communication Patterns", items: ["Nodes and node graph", "Publisher and subscriber", "Services", "Actions", "ROS Industrial concepts"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(4, "ROS 2 Foundation", "yellow", [
+                      {title: "Build Systems", items: ["Ament and Colcon", "CMake basics", "Package creation", "Dependency management"]},
+                      {title: "Core Implementation", items: ["Publisher/Subscriber nodes", "Launch files", "TurtleSim tutorials", "Services and Actions", "Parameters and configuration"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(5, "Simulation (Gazebo & RViz)", "red", [
+                      {title: "TurtleSim Projects", items: ["TurtleSim movement control", "Linear and angular motion", "Square movement patterns", "Custom TurtleBot behaviors"]},
+                      {title: "Gazebo & RViz", items: ["Gazebo introduction", "RViz visualization", "Custom TurtleBot projects", "Sensor simulation"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(6, "Exploration of TortoiseBot Packages", "indigo", [
+                      {title: "TortoiseBot Components", items: ["Differential drive system", "Odometry calculation", "Lidar integration", "Camera plugins"]},
+                      {title: "State Publishers", items: ["Robot state publisher", "Joint state publisher", "Transform (TF) system", "URDF basics"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(7, "Manipulation & Navigation", "pink", [
+                      {title: "SLAM Implementation", items: ["Cartographer SLAM", "Map building", "Localization techniques", "SLAM parameter tuning"]},
+                      {title: "Navigation Stack", items: ["Nav2 stack introduction", "Autonomous Mobile Robots (AMR)", "Costmaps configuration", "URDF creation and debugging"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(8, "Implementing Plugins with URDF", "cyan", [
+                      {title: "Gazebo Plugins", items: ["Differential drive plugin", "Lidar plugin", "Camera plugin", "Custom sensor plugins"]},
+                      {title: "URDF & Xacro", items: ["URDF file structure", "Xacro macros", "Robot modeling", "Link and joint definitions"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(9, "SLAM, Navigation & Autonomous Control", "orange", [
+                      {title: "Custom World Creation", items: ["Gazebo world design", "Environment modeling", "Object placement", "Lighting and physics"]},
+                      {title: "Full Implementation", items: ["Complete SLAM workflow", "Navigation implementation", "Autonomous control", "Path planning and execution"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(10, "Capstone / Industrial Projects", "teal", [
+                      {title: "Major Project 1: Warehouse Inventory Robot", items: ["Autonomous navigation in warehouse", "Item detection and tracking", "Inventory management system", "SLAM and Nav2 integration"]},
+                      {title: "Major Project 2: Mail/Item Delivery Bot", items: ["Delivery route planning", "Obstacle avoidance", "Destination localization", "Real-world deployment strategies"]}
+                    ])}
+
+                    ${generateROS2ModuleHTML(11, "EXTRAS: OpenCV Integration", "gray", [
+                      {title: "Computer Vision", items: ["OpenCV with ROS 2", "Image processing basics", "Camera subscribers", "Object detection"]},
+                      {title: "Advanced Topics", items: ["Image filtering", "Edge detection", "Feature matching", "Integration with navigation"]}
+                    ])}
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 bg-gray-900 text-white">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-4xl font-black mb-6">Ready to Start Your ROS 2 Journey?</h2>
+                    <p class="text-xl text-gray-300 mb-8">Enroll now for the batch starting 10th January 2026</p>
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'm%20interested%20in%20the%20ROS%202%20Nano%20Degree%20starting%2010th%20January%202026.%20Please%20share%20enrollment%20details%20and%20pricing!" 
+                       target="_blank"
+                       class="inline-flex items-center bg-yellow-500 hover:bg-yellow-400 text-black font-black px-12 py-5 rounded-full text-xl">
+                        <i class="fab fa-whatsapp mr-3 text-2xl"></i>
+                        Enroll via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-black text-white py-12">
+            <div class="container mx-auto px-4 text-center">
+                <p class="text-gray-400">&copy; 2026 PassionBots. All rights reserved.</p>
+            </div>
+        </footer>
     </body>
     </html>
   `)
