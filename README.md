@@ -19,19 +19,50 @@
 
 ## URLs
 - **Production (Cloudflare Pages)**: https://passionbots-internship.pages.dev
-- **Latest Deployment**: https://32f08b4a.passionbots-internship.pages.dev
+- **Latest Deployment**: https://e2cbbce4.passionbots-internship.pages.dev
 - **IoT Internship**: https://passionbots-internship.pages.dev/
 - **Drone Course Overview**: https://passionbots-internship.pages.dev/drone-course
 - **Drone Curriculum**: https://passionbots-internship.pages.dev/drone-curriculum
 - **ROS 2 Course Overview**: https://passionbots-internship.pages.dev/ros2-course
 - **ROS 2 Curriculum**: https://passionbots-internship.pages.dev/ros2-curriculum
 - **Admin Dashboard**: https://passionbots-internship.pages.dev/admin
+- **Analytics Dashboard**: https://passionbots-internship.pages.dev/admin/analytics
+- **Checkout Page**: https://passionbots-internship.pages.dev/checkout
+- **Gallery (Our Journey)**: https://passionbots-internship.pages.dev/gallery
 - **Contact Email**: info@passionbots.in
 - **Phone**: +91 91373 61474
 - **WhatsApp**: https://wa.me/919137361474
 - **Official Website**: https://www.passionbots.in
 
 ## Currently Completed Features
+
+### ✅ 🛒 Shopping Cart & Discount System (NEW!)
+- **Add-to-Cart Functionality**: Replaced enrollment buttons with shopping cart
+- **30-Minute Countdown Timer**: Automatic 15% discount with code **QUICK15**
+- **Floating Cart Button**: Fixed position with item count badge
+- **Shopping Cart Modal**: 
+  - Real-time countdown display
+  - Cart item management (add/remove)
+  - Discount banner with visual urgency
+  - Subtotal, discount, and total calculations
+- **Checkout Page** (`/checkout`):
+  - Dedicated billing form
+  - Order summary with discount
+  - Razorpay payment integration
+  - Active countdown timer
+- **Payment APIs**:
+  - `/api/payments/create-order` - Create order with discount support
+  - `/api/payments/verify` - Verify payment with HMAC-SHA256
+- **Data Persistence**: LocalStorage for cart and timer
+- **Discount Logic**: 15% OFF on all items if checkout within 30 minutes
+- **Mobile Responsive**: Works perfectly on all devices
+
+**Pricing Examples:**
+- Premium Kit: ₹14,999 → **₹12,749** (Save ₹2,250)
+- Learning-Only: ₹7,999 → **₹6,799** (Save ₹1,200)
+- Both Programs: ₹22,998 → **₹19,548** (Save ₹3,450)
+
+See [CART_SYSTEM_GUIDE.md](CART_SYSTEM_GUIDE.md) for complete documentation.
 
 ### ✅ Hero Section (Black Background)
 - Full-screen hero banner with black background
@@ -367,7 +398,7 @@ npx wrangler pages secret put API_KEY --project-name webapp
 ### ✅ Cloudflare Pages
 - **Status**: LIVE AND DEPLOYED ✅
 - **Production URL**: https://passionbots-internship.pages.dev
-- **Latest Deployment**: https://32f08b4a.passionbots-internship.pages.dev
+- **Latest Deployment**: https://e2cbbce4.passionbots-internship.pages.dev
 - **Project Name**: passionbots-internship
 - **Branch**: main
 - **Last Deploy**: December 17, 2025
