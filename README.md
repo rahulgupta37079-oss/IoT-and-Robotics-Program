@@ -147,14 +147,60 @@
 - **Animations**: Smooth hover effects, tech grid pattern, floating elements
 - **Spacing**: Generous padding for premium feel
 
-## Data Architecture
-- **Storage**: Static HTML/CSS/JS served from Cloudflare Pages
-- **Backend**: Hono framework for lightweight edge routing
-- **Data Models**: None (static landing page with external CTAs)
-- **External Integrations**: 
-  - WhatsApp for inquiries
-  - PassionBots.in website for enrollment
-  - Image hosting via GenSpark CDN
+## System Architecture
+
+### Database (Cloudflare D1)
+**Database**: `passionbots-enrollments` (SQLite-based, globally distributed)
+
+**Table**: `enrollments`
+```sql
+- id (INTEGER PRIMARY KEY AUTOINCREMENT)
+- name (TEXT NOT NULL)
+- email (TEXT NOT NULL)
+- phone (TEXT NOT NULL)
+- course_type (TEXT NOT NULL) -- 'premium' or 'learning-only'
+- university (TEXT)
+- year_of_study (TEXT)
+- message (TEXT)
+- status (TEXT DEFAULT 'pending') -- 'pending', 'contacted', 'enrolled', 'rejected'
+- created_at (DATETIME DEFAULT CURRENT_TIMESTAMP)
+```
+
+**Indexes**: email, phone, created_at, status (for query optimization)
+
+### API Endpoints
+
+#### Enrollment API
+- **POST /api/enroll** - Submit enrollment form
+  - Validates: name, email (format), phone (10-digit), course_type
+  - Inserts to D1 database
+  - Returns: JSON success/error response
+  
+- **GET /api/enrollments** - Get all enrollments (admin)
+  - Supports: `?status=`, `?limit=`, `?offset=` query params
+  - Returns: JSON array of enrollments with pagination
+
+- **PUT /api/enrollments/:id/status** - Update enrollment status
+  - Body: `{ "status": "contacted" | "enrolled" | "rejected" }`
+  - Returns: JSON success response
+
+- **DELETE /api/enrollments/:id** - Delete enrollment
+  - Returns: JSON success response
+
+### Frontend Pages
+- **/** - IoT & Robotics Internship landing page
+- **/gallery** - Our Journey gallery with masonry layout
+- **/drone-course** - Drone Engineering overview
+- **/drone-curriculum** - Drone 8-module curriculum
+- **/ros2-course** - ROS 2 Nano Degree overview
+- **/ros2-curriculum** - ROS 2 11-module curriculum
+- **/admin** - Admin dashboard (enrollment management)
+
+### External Integrations
+- **WhatsApp**: Direct enrollment inquiries via pre-filled messages
+- **Cloudflare D1**: Database for enrollment storage
+- **Cloudflare Pages**: Edge deployment and hosting
+- **Unsplash**: Placeholder images (can be replaced with Google Drive images)
 
 ## Tech Stack
 - **Framework**: Hono (lightweight edge framework)
@@ -170,14 +216,67 @@
 
 ### For Students/Visitors:
 1. **Explore the Program**: Scroll through sections to learn about the internship
-2. **Read Testimonials**: See what past students say about their experience
-3. **Check FAQs**: Get answers to common questions
-4. **Enroll**: Click "Enroll Now" to visit the official website or WhatsApp button to inquire
+2. **Browse Gallery**: Visit `/gallery` to see "Our Journey" photos
+3. **Read Testimonials**: See what past students say about their experience
+4. **Check FAQs**: Get answers to common questions
+5. **Enroll**: Click "Enroll Now" buttons to fill the enrollment form
+   - Modal popup appears with form fields
+   - Fill: Name, Email, Phone, Course Type, University, Year, Message
+   - Submit → Data saved to database
+   - Auto-redirect to WhatsApp for immediate contact
+
+### For Administrators:
+
+#### Accessing Admin Dashboard
+- **URL**: https://passionbots-internship.pages.dev/admin
+- No authentication required (add if needed for security)
+
+#### Admin Dashboard Features
+
+**1. Statistics Cards (Real-time)**
+- Total Enrollments
+- Premium Kit Sign-ups
+- Learning-Only Sign-ups  
+- Pending Enrollments
+
+**2. Enrollment Table**
+- **Columns**: ID, Name, Email, Phone, Course Type, University, Status, Date, Actions
+- **Sortable**: Click column headers to sort
+- **Clickable contacts**: Click email/phone to contact directly
+
+**3. Status Management**
+- Click status dropdown to update:
+  - 🟡 **Pending** - New enrollment (default)
+  - 🔵 **Contacted** - Reached out to student
+  - 🟢 **Enrolled** - Successfully enrolled
+  - 🔴 **Rejected** - Not proceeding
+- Auto-saves on selection
+
+**4. Actions**
+- **WhatsApp Button**: Opens WhatsApp with pre-filled message to student
+- **Delete Button**: Removes enrollment (with confirmation)
+
+**5. Export Data**
+- **CSV Export**: Click "Export CSV" to download all enrollments
+- Includes all fields: name, email, phone, course, university, status, date
+
+**6. Auto-Refresh**
+- Dashboard refreshes every 30 seconds automatically
+- Shows latest enrollments without manual reload
+
+#### Workflow Example:
+1. Student fills enrollment form on website
+2. Data appears in admin dashboard (status: Pending)
+3. Admin reviews enrollment
+4. Click WhatsApp button → Opens chat with student
+5. After conversation, update status to "Contacted"
+6. Once enrolled, change status to "Enrolled"
+7. Export CSV for record-keeping or analytics
 
 ### Navigation:
 - Use smooth scrolling navigation
 - Click section links to jump to content
-- All CTAs lead to enrollment options
+- All CTAs lead to enrollment options or gallery
 
 ## Development Setup
 
@@ -289,13 +388,38 @@ npx wrangler pages secret put API_KEY --project-name webapp
 - **Publish Directory**: dist
 - **Node Version**: 18.0.0
 
+## ✅ Already Implemented Features
+
+### Enrollment System (FULLY FUNCTIONAL)
+- ✅ **Enrollment Form** - Modal popup form with validation
+- ✅ **Database Storage** - Cloudflare D1 database (`passionbots-enrollments`)
+- ✅ **Backend API** - POST `/api/enroll` for form submissions
+- ✅ **WhatsApp Integration** - Auto-redirect after successful enrollment
+
+### Admin Dashboard (FULLY FUNCTIONAL)
+- ✅ **Admin Panel** - `/admin` route with full management interface
+- ✅ **Statistics Dashboard** - Total, Premium, Learning-Only, Pending counts
+- ✅ **Enrollment Management** - View, update status, delete enrollments
+- ✅ **Status Updates** - Pending, Contacted, Enrolled, Rejected
+- ✅ **WhatsApp Direct Contact** - One-click contact from admin panel
+- ✅ **CSV Export** - Download enrollments as CSV
+- ✅ **Auto-refresh** - Real-time updates every 30 seconds
+- ✅ **Search & Filter** - Filter by status
+- ✅ **CRUD Operations** - Full Create, Read, Update, Delete
+
+### Course Pages (FULLY FUNCTIONAL)
+- ✅ **IoT & Robotics Landing Page** - Complete with all sections
+- ✅ **Drone Engineering Course** - Overview + 8-module curriculum
+- ✅ **ROS 2 Nano Degree** - Overview + 11-module curriculum  
+- ✅ **Gallery Page** - "Our Journey" with masonry layout & lightbox
+
 ## Features Not Yet Implemented
-- ❌ Email notifications
+- ❌ Email notifications (manual email workflow via admin panel)
 - ❌ Payment integration (Razorpay/Stripe)
-- ❌ Student dashboard/portal
+- ❌ Student dashboard/portal (for enrolled students)
 - ❌ Blog/News section
 - ❌ Live chat support widget
-- ❌ Analytics dashboard
+- ❌ Analytics dashboard (can use Cloudflare Analytics)
 
 ## Recommended Next Steps
 
@@ -350,25 +474,145 @@ webapp/
 
 ## Functional Entry URIs
 
-### Main Page:
-- **GET /**: Landing page with all sections
+### Frontend Pages (GET Requests)
+
+#### Main Landing Pages:
+- **GET /** - IoT & Robotics Internship landing page
   - Hero section with CTAs
   - About program
   - Benefits showcase
-  - Mentor profiles
-  - Student testimonials
-  - How to join
-  - FAQ section
+  - Mentor profiles (icon-based)
+  - Student testimonials (15 testimonials)
+  - How to join (4-step process)
+  - Pricing (Premium ₹14,999 / Learning-Only ₹7,999)
+  - FAQ section (6 questions)
   - Final CTA
-  - Footer
+  - Footer with contact info
+
+#### Course Pages:
+- **GET /drone-course** - Drone Engineering course overview
+  - Course highlights
+  - 8-module curriculum preview
+  - Projects showcase
+  - FAQ section
+  
+- **GET /drone-curriculum** - Full drone curriculum (8 modules)
+  - Module 1: Drone Basics & Safety
+  - Module 2: ESP32-S3 Programming
+  - Module 3-8: Advanced topics
+  
+- **GET /ros2-course** - ROS 2 Nano Degree overview
+  - Orange/red robotics theme
+  - 11 modules overview
+  - Real-world projects
+  - Robot images showcase
+  - FAQ section
+  
+- **GET /ros2-curriculum** - Full ROS 2 curriculum (11 modules)
+  - Color-coded module cards
+  - Detailed learning objectives
+  - Technology tags
+  - Project descriptions
+
+#### Gallery:
+- **GET /gallery** - "Our Journey" photo gallery
+  - Masonry/grid layout
+  - Category filters (Events, Workshops, Projects, Team, Awards)
+  - Full-screen lightbox viewer
+  - 15 placeholder images (ready for replacement)
+
+#### Admin:
+- **GET /admin** - Admin dashboard
+  - Statistics cards
+  - Enrollment table
+  - Status management
+  - CSV export
+  - Auto-refresh
+
+### API Endpoints (Backend)
+
+#### Enrollment API:
+- **POST /api/enroll** - Submit enrollment form
+  - **Body**: 
+    ```json
+    {
+      "name": "string (required)",
+      "email": "string (required, valid email)",
+      "phone": "string (required, 10 digits)",
+      "course_type": "premium | learning-only (required)",
+      "university": "string (optional)",
+      "year_of_study": "string (optional)",
+      "message": "string (optional)"
+    }
+    ```
+  - **Response**: 
+    ```json
+    {
+      "success": true,
+      "enrollment_id": 123,
+      "message": "Enrollment submitted successfully!"
+    }
+    ```
+  - **Validation**: Email format, 10-digit phone, valid course type
+
+- **GET /api/enrollments** - Get all enrollments (admin)
+  - **Query Params**: 
+    - `status` - Filter by status (pending, contacted, enrolled, rejected)
+    - `limit` - Number of results (default: 100)
+    - `offset` - Pagination offset (default: 0)
+  - **Response**: 
+    ```json
+    {
+      "enrollments": [
+        {
+          "id": 1,
+          "name": "John Doe",
+          "email": "john@example.com",
+          "phone": "9876543210",
+          "course_type": "premium",
+          "university": "MIT",
+          "year_of_study": "2nd Year",
+          "message": "Interested in IoT",
+          "status": "pending",
+          "created_at": "2026-01-10T10:30:00Z"
+        }
+      ],
+      "total": 50
+    }
+    ```
+
+- **PUT /api/enrollments/:id/status** - Update enrollment status
+  - **Body**: 
+    ```json
+    {
+      "status": "contacted" | "enrolled" | "rejected"
+    }
+    ```
+  - **Response**: 
+    ```json
+    {
+      "success": true,
+      "message": "Status updated successfully"
+    }
+    ```
+
+- **DELETE /api/enrollments/:id** - Delete enrollment
+  - **Response**: 
+    ```json
+    {
+      "success": true,
+      "message": "Enrollment deleted successfully"
+    }
+    ```
 
 ### Static Assets:
-- **GET /static/app.js**: Frontend JavaScript
-- **GET /static/style.css**: Custom CSS
+- **GET /static/app.js**: Frontend JavaScript (if applicable)
+- **GET /static/style.css**: Custom CSS (if applicable)
 
 ### External Links:
-- **Enrollment**: https://www.passionbots.in
-- **WhatsApp**: https://wa.me/?text=I%20want%20to%20join%20IoT%20and%20Robotics%20Internship
+- **WhatsApp**: https://wa.me/919137361474?text=... (various pre-filled messages)
+- **FLYQ Drones**: https://flyqdrone.in
+- **Official Website**: https://www.passionbots.in
 
 ## Design System
 
