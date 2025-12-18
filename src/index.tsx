@@ -1933,51 +1933,55 @@ app.get('/api/stats', async (c) => {
 app.get('/api/analytics/summary', async (c) => {
   try {
     const { DB } = c.env
-    const days = parseInt(c.req.query('days') || '7')
+    const daysParam = c.req.query('days') || '7'
+    const isAllTime = daysParam === 'all'
+    const days = isAllTime ? null : parseInt(daysParam)
+    
+    // Build WHERE clause
+    const whereClause = isAllTime ? '' : `WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')`
     
     // Total visitors
     const totalVisitors = await DB.prepare(`
-      SELECT COUNT(*) as count FROM visitor_analytics
-      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
-    `).bind(days).first()
+      SELECT COUNT(*) as count FROM visitor_analytics ${whereClause}
+    `).bind(...(isAllTime ? [] : [days])).first()
     
     // Unique visitors (by IP)
     const uniqueVisitors = await DB.prepare(`
-      SELECT COUNT(DISTINCT ip_address) as count FROM visitor_analytics
-      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
-    `).bind(days).first()
+      SELECT COUNT(DISTINCT ip_address) as count FROM visitor_analytics ${whereClause}
+    `).bind(...(isAllTime ? [] : [days])).first()
     
     // Top countries
     const topCountries = await DB.prepare(`
       SELECT country, COUNT(*) as count 
       FROM visitor_analytics
-      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+      ${whereClause}
       GROUP BY country
       ORDER BY count DESC
       LIMIT 10
-    `).bind(days).all()
+    `).bind(...(isAllTime ? [] : [days])).all()
     
     // Top pages
     const topPages = await DB.prepare(`
       SELECT page_url, COUNT(*) as count 
       FROM visitor_analytics
-      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+      ${whereClause}
       GROUP BY page_url
       ORDER BY count DESC
       LIMIT 10
-    `).bind(days).all()
+    `).bind(...(isAllTime ? [] : [days])).all()
     
-    // Daily visits trend
+    // Daily visits trend (limit to last 30 days for all-time view)
+    const trendDays = isAllTime ? 30 : days
     const dailyTrend = await DB.prepare(`
       SELECT DATE(visit_timestamp) as date, COUNT(*) as count
       FROM visitor_analytics
       WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
       GROUP BY DATE(visit_timestamp)
       ORDER BY date DESC
-    `).bind(days).all()
+    `).bind(trendDays).all()
     
     return c.json({
-      period_days: days,
+      period: isAllTime ? 'all' : `${days} days`,
       total_visitors: totalVisitors?.count || 0,
       unique_visitors: uniqueVisitors?.count || 0,
       top_countries: topCountries.results || [],
@@ -2506,7 +2510,7 @@ app.get('/gallery', (c) => {
   `)
 })
 
-// Analytics Dashboard (Admin)
+// Analytics Dashboard (Admin) - Simplified without charts
 app.get('/admin/analytics', async (c) => {
   return c.html(`
     <!DOCTYPE html>
@@ -2517,7 +2521,6 @@ app.get('/admin/analytics', async (c) => {
         <title>Analytics Dashboard - PassionBots</title>
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body class="bg-gray-50">
         <div class="min-h-screen">
@@ -2549,9 +2552,11 @@ app.get('/admin/analytics', async (c) => {
                 <div class="mb-6 flex justify-between items-center">
                     <h2 class="text-2xl font-bold text-gray-800">Visitor Analytics</h2>
                     <select id="period-filter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500">
+                        <option value="all">All Time</option>
                         <option value="7">Last 7 Days</option>
                         <option value="30">Last 30 Days</option>
                         <option value="90">Last 90 Days</option>
+                        <option value="365">Last Year</option>
                     </select>
                 </div>
 
@@ -2611,23 +2616,18 @@ app.get('/admin/analytics', async (c) => {
                     </div>
                 </div>
 
-                <!-- Charts -->
+                <!-- Top Pages & Top Countries -->
                 <div class="grid md:grid-cols-2 gap-6 mb-8">
-                    <!-- Daily Visits Chart -->
+                    <!-- Top Pages -->
                     <div class="bg-white p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-bold text-gray-800 mb-4">Daily Visits Trend</h3>
-                        <canvas id="dailyChart"></canvas>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-file mr-2 text-orange-500"></i>Top Pages
+                        </h3>
+                        <div id="top-pages-list" class="space-y-3">
+                            <p class="text-gray-500 text-center py-4">Loading...</p>
+                        </div>
                     </div>
 
-                    <!-- Top Pages Chart -->
-                    <div class="bg-white p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-bold text-gray-800 mb-4">Top Pages</h3>
-                        <canvas id="pagesChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Top Countries & Recent Visitors -->
-                <div class="grid md:grid-cols-2 gap-6 mb-8">
                     <!-- Top Countries -->
                     <div class="bg-white p-6 rounded-lg shadow-md">
                         <h3 class="text-xl font-bold text-gray-800 mb-4">
@@ -2637,23 +2637,21 @@ app.get('/admin/analytics', async (c) => {
                             <p class="text-gray-500 text-center py-4">Loading...</p>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Recent Visits -->
-                    <div class="bg-white p-6 rounded-lg shadow-md">
-                        <h3 class="text-xl font-bold text-gray-800 mb-4">
-                            <i class="fas fa-clock mr-2 text-green-500"></i>Recent Visits (Last 30 min)
-                        </h3>
-                        <div id="recent-visits" class="space-y-2 max-h-96 overflow-y-auto">
-                            <p class="text-gray-500 text-center py-4">Loading...</p>
-                        </div>
+                <!-- Recent Visits -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-clock mr-2 text-green-500"></i>Recent Visits (Last 100)
+                    </h3>
+                    <div id="recent-visits" class="space-y-2 max-h-96 overflow-y-auto">
+                        <p class="text-gray-500 text-center py-4">Loading...</p>
                     </div>
                 </div>
             </div>
         </div>
 
         <script>
-            let dailyChart, pagesChart;
-
             // Load analytics data
             async function loadAnalytics() {
                 const days = document.getElementById('period-filter').value;
@@ -2676,6 +2674,22 @@ app.get('/admin/analytics', async (c) => {
                         document.getElementById('top-page').textContent = topPage === '/' ? 'Home' : topPage.substring(1, 15);
                     }
                     
+                    // Update top pages list
+                    const pagesList = document.getElementById('top-pages-list');
+                    if (summary.top_pages && summary.top_pages.length > 0) {
+                        pagesList.innerHTML = summary.top_pages.map((p, i) => \`
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                <div class="flex items-center">
+                                    <span class="font-bold text-lg text-gray-400 mr-3">\${i + 1}</span>
+                                    <span class="font-semibold text-gray-800">\${p.page_url === '/' ? 'Home' : p.page_url}</span>
+                                </div>
+                                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold">\${p.count} views</span>
+                            </div>
+                        \`).join('');
+                    } else {
+                        pagesList.innerHTML = '<p class="text-gray-500 text-center py-4">No data available</p>';
+                    }
+                    
                     // Update top countries list
                     const countriesList = document.getElementById('top-countries-list');
                     if (summary.top_countries && summary.top_countries.length > 0) {
@@ -2688,119 +2702,83 @@ app.get('/admin/analytics', async (c) => {
                                 <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold">\${c.count} visits</span>
                             </div>
                         \`).join('');
+                    } else {
+                        countriesList.innerHTML = '<p class="text-gray-500 text-center py-4">No data available</p>';
                     }
-                    
-                    // Update charts
-                    updateCharts(summary);
                     
                 } catch (error) {
                     console.error('Failed to load analytics:', error);
                 }
             }
 
-            // Load real-time data
-            async function loadRealtime() {
+            // Load recent visits
+            async function loadRecentVisits() {
                 try {
-                    const res = await fetch('/api/analytics/realtime');
+                    const res = await fetch('/api/analytics/visitors?limit=100');
                     const data = await res.json();
-                    
-                    document.getElementById('active-visitors').textContent = data.active_visitors || 0;
                     
                     // Update recent visits
                     const recentDiv = document.getElementById('recent-visits');
-                    if (data.recent_visits && data.recent_visits.length > 0) {
-                        recentDiv.innerHTML = data.recent_visits.map(v => {
-                            const time = new Date(v.visit_timestamp).toLocaleTimeString();
+                    if (data.visitors && data.visitors.length > 0) {
+                        recentDiv.innerHTML = data.visitors.map(v => {
+                            const date = new Date(v.visit_timestamp);
+                            const timeStr = date.toLocaleString();
                             return \`
-                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100 transition text-sm">
-                                    <div>
-                                        <span class="font-semibold text-gray-800">\${v.city || 'Unknown'}, \${v.country}</span>
-                                        <span class="text-gray-500 ml-2">\${v.page_url}</span>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded hover:bg-gray-100 transition">
+                                    <div class="flex-1">
+                                        <div class="flex items-center mb-1">
+                                            <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                                            <span class="font-semibold text-gray-800">\${v.city || 'Unknown'}, \${v.country || 'Unknown'}</span>
+                                        </div>
+                                        <div class="flex items-center text-sm text-gray-600">
+                                            <i class="fas fa-file text-orange-500 mr-2"></i>
+                                            <span>\${v.page_url}</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mt-1">\${v.ip_address || 'N/A'} • \${v.user_agent ? v.user_agent.substring(0, 50) + '...' : 'N/A'}</div>
                                     </div>
-                                    <span class="text-gray-400">\${time}</span>
+                                    <div class="text-right ml-4">
+                                        <div class="text-sm font-semibold text-gray-700">\${timeStr}</div>
+                                        <div class="text-xs text-gray-500">\${v.timezone || 'N/A'}</div>
+                                    </div>
                                 </div>
                             \`;
                         }).join('');
                     } else {
-                        recentDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No recent visits</p>';
+                        recentDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No visits recorded yet</p>';
                     }
                     
+                } catch (error) {
+                    console.error('Failed to load visitors:', error);
+                }
+            }
+
+            // Load real-time active visitors
+            async function loadRealtime() {
+                try {
+                    const res = await fetch('/api/analytics/realtime');
+                    const data = await res.json();
+                    document.getElementById('active-visitors').textContent = data.active_visitors || 0;
                 } catch (error) {
                     console.error('Failed to load real-time data:', error);
                 }
             }
 
-            // Update charts
-            function updateCharts(summary) {
-                // Daily visits chart
-                const dailyLabels = (summary.daily_trend || []).map(d => new Date(d.date).toLocaleDateString()).reverse();
-                const dailyData = (summary.daily_trend || []).map(d => d.count).reverse();
-                
-                if (dailyChart) dailyChart.destroy();
-                const dailyCtx = document.getElementById('dailyChart').getContext('2d');
-                dailyChart = new Chart(dailyCtx, {
-                    type: 'line',
-                    data: {
-                        labels: dailyLabels,
-                        datasets: [{
-                            label: 'Visits',
-                            data: dailyData,
-                            borderColor: '#3B82F6',
-                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                            tension: 0.4,
-                            fill: true
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false }
-                        }
-                    }
-                });
-                
-                // Top pages chart
-                const pageLabels = (summary.top_pages || []).map(p => p.page_url === '/' ? 'Home' : p.page_url).slice(0, 5);
-                const pageData = (summary.top_pages || []).map(p => p.count).slice(0, 5);
-                
-                if (pagesChart) pagesChart.destroy();
-                const pagesCtx = document.getElementById('pagesChart').getContext('2d');
-                pagesChart = new Chart(pagesCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: pageLabels,
-                        datasets: [{
-                            label: 'Page Views',
-                            data: pageData,
-                            backgroundColor: [
-                                '#10B981',
-                                '#F59E0B',
-                                '#EF4444',
-                                '#8B5CF6',
-                                '#06B6D4'
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false }
-                        }
-                    }
-                });
-            }
-
             // Period filter change
-            document.getElementById('period-filter').addEventListener('change', loadAnalytics);
+            document.getElementById('period-filter').addEventListener('change', () => {
+                loadAnalytics();
+                loadRecentVisits();
+            });
 
             // Initial load
             loadAnalytics();
+            loadRecentVisits();
             loadRealtime();
 
-            // Auto-refresh real-time data every 30 seconds
-            setInterval(loadRealtime, 30000);
+            // Auto-refresh every 30 seconds
+            setInterval(() => {
+                loadRecentVisits();
+                loadRealtime();
+            }, 30000);
         </script>
     </body>
     </html>
