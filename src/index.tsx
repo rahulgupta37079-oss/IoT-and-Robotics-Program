@@ -11,6 +11,49 @@ const app = new Hono<{ Bindings: Bindings }>()
 // Enable CORS for API routes
 app.use('/api/*', cors())
 
+// Visitor Analytics Middleware (tracks all page visits)
+app.use('*', async (c, next) => {
+  // Skip analytics for API and static routes
+  if (c.req.path.startsWith('/api/') || c.req.path.startsWith('/static/')) {
+    return next()
+  }
+
+  try {
+    const { env } = c
+    const ip = c.req.header('CF-Connecting-IP') || c.req.header('x-forwarded-for') || 'unknown'
+    const userAgent = c.req.header('user-agent') || 'unknown'
+    const referrer = c.req.header('referer') || 'direct'
+    const pageUrl = c.req.path
+    
+    // Get geolocation from Cloudflare (available in request)
+    const country = c.req.header('CF-IPCountry') || 'unknown'
+    const city = c.req.header('CF-IPCity') || 'unknown'
+    const region = c.req.header('CF-Region') || 'unknown'
+    const timezone = c.req.header('CF-Timezone') || 'unknown'
+
+    // Insert analytics data (async, don't wait)
+    env.DB.prepare(`
+      INSERT INTO visitor_analytics (ip_address, country, city, region, timezone, user_agent, page_url, referrer)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(ip, country, city, region, timezone, userAgent, pageUrl, referrer).run().catch(() => {})
+
+    // Update page views count (async)
+    const today = new Date().toISOString().split('T')[0]
+    env.DB.prepare(`
+      INSERT INTO page_views (page_url, view_count, unique_visitors, date)
+      VALUES (?, 1, 1, ?)
+      ON CONFLICT(page_url, date) 
+      DO UPDATE SET view_count = view_count + 1
+    `).bind(pageUrl, today).run().catch(() => {})
+
+  } catch (error) {
+    // Silent fail - don't break the app if analytics fails
+    console.error('Analytics error:', error)
+  }
+
+  return next()
+})
+
 // Serve static files from public directory
 app.use('/static/*', serveStatic({ root: './public' }))
 
@@ -1884,6 +1927,126 @@ app.get('/api/stats', async (c) => {
   }
 })
 
+// ==================== ANALYTICS API ====================
+
+// API: Get visitor analytics summary
+app.get('/api/analytics/summary', async (c) => {
+  try {
+    const { DB } = c.env
+    const days = parseInt(c.req.query('days') || '7')
+    
+    // Total visitors
+    const totalVisitors = await DB.prepare(`
+      SELECT COUNT(*) as count FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+    `).bind(days).first()
+    
+    // Unique visitors (by IP)
+    const uniqueVisitors = await DB.prepare(`
+      SELECT COUNT(DISTINCT ip_address) as count FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+    `).bind(days).first()
+    
+    // Top countries
+    const topCountries = await DB.prepare(`
+      SELECT country, COUNT(*) as count 
+      FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+      GROUP BY country
+      ORDER BY count DESC
+      LIMIT 10
+    `).bind(days).all()
+    
+    // Top pages
+    const topPages = await DB.prepare(`
+      SELECT page_url, COUNT(*) as count 
+      FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+      GROUP BY page_url
+      ORDER BY count DESC
+      LIMIT 10
+    `).bind(days).all()
+    
+    // Daily visits trend
+    const dailyTrend = await DB.prepare(`
+      SELECT DATE(visit_timestamp) as date, COUNT(*) as count
+      FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-' || ? || ' days')
+      GROUP BY DATE(visit_timestamp)
+      ORDER BY date DESC
+    `).bind(days).all()
+    
+    return c.json({
+      period_days: days,
+      total_visitors: totalVisitors?.count || 0,
+      unique_visitors: uniqueVisitors?.count || 0,
+      top_countries: topCountries.results || [],
+      top_pages: topPages.results || [],
+      daily_trend: dailyTrend.results || []
+    })
+  } catch (error) {
+    console.error('Analytics summary error:', error)
+    return c.json({ error: 'Failed to fetch analytics' }, 500)
+  }
+})
+
+// API: Get detailed visitor log (admin)
+app.get('/api/analytics/visitors', async (c) => {
+  try {
+    const { DB } = c.env
+    const limit = parseInt(c.req.query('limit') || '50')
+    const offset = parseInt(c.req.query('offset') || '0')
+    
+    const result = await DB.prepare(`
+      SELECT * FROM visitor_analytics
+      ORDER BY visit_timestamp DESC
+      LIMIT ? OFFSET ?
+    `).bind(limit, offset).all()
+    
+    const total = await DB.prepare(`
+      SELECT COUNT(*) as count FROM visitor_analytics
+    `).first()
+    
+    return c.json({
+      visitors: result.results || [],
+      total: total?.count || 0,
+      limit,
+      offset
+    })
+  } catch (error) {
+    return c.json({ error: 'Failed to fetch visitors' }, 500)
+  }
+})
+
+// API: Get real-time analytics
+app.get('/api/analytics/realtime', async (c) => {
+  try {
+    const { DB } = c.env
+    
+    // Visitors in last 5 minutes
+    const recentVisitors = await DB.prepare(`
+      SELECT COUNT(*) as count FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-5 minutes')
+    `).first()
+    
+    // Recent visitor details
+    const recentDetails = await DB.prepare(`
+      SELECT country, city, page_url, visit_timestamp
+      FROM visitor_analytics
+      WHERE visit_timestamp >= datetime('now', '-30 minutes')
+      ORDER BY visit_timestamp DESC
+      LIMIT 20
+    `).all()
+    
+    return c.json({
+      active_visitors: recentVisitors?.count || 0,
+      recent_visits: recentDetails.results || []
+    })
+  } catch (error) {
+    return c.json({ error: 'Failed to fetch real-time analytics' }, 500)
+  }
+})
+
 // Admin Dashboard Route
 // Gallery Page - Our Journey
 app.get('/gallery', (c) => {
@@ -2343,6 +2506,307 @@ app.get('/gallery', (c) => {
   `)
 })
 
+// Analytics Dashboard (Admin)
+app.get('/admin/analytics', async (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Analytics Dashboard - PassionBots</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body class="bg-gray-50">
+        <div class="min-h-screen">
+            <!-- Header -->
+            <header class="bg-black text-white p-6 shadow-lg">
+                <div class="container mx-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h1 class="text-3xl font-black">
+                            <span class="text-yellow-500">PassionBots</span> Admin Dashboard
+                        </h1>
+                        <a href="/" class="bg-yellow-500 text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition">
+                            <i class="fas fa-home mr-2"></i>Back to Site
+                        </a>
+                    </div>
+                    <!-- Navigation Tabs -->
+                    <nav class="flex space-x-4 border-t border-gray-700 pt-4">
+                        <a href="/admin" class="text-white hover:text-yellow-500 px-6 py-2 rounded-full font-bold transition">
+                            <i class="fas fa-users mr-2"></i>Enrollments
+                        </a>
+                        <a href="/admin/analytics" class="bg-yellow-500 text-black px-6 py-2 rounded-full font-bold">
+                            <i class="fas fa-chart-line mr-2"></i>Analytics
+                        </a>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="container mx-auto p-6">
+                <!-- Time Period Filter -->
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-gray-800">Visitor Analytics</h2>
+                    <select id="period-filter" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+                </div>
+
+                <!-- Real-time Stats -->
+                <div class="mb-6 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white p-6 rounded-lg shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-lg font-semibold opacity-90">Active Visitors (Last 5 min)</p>
+                            <p id="active-visitors" class="text-4xl font-black">-</p>
+                        </div>
+                        <div class="text-5xl">
+                            <i class="fas fa-users animate-pulse"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-semibold">Total Visitors</p>
+                                <p id="total-visitors" class="text-3xl font-black text-gray-800">-</p>
+                            </div>
+                            <i class="fas fa-eye text-4xl text-blue-500"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-semibold">Unique Visitors</p>
+                                <p id="unique-visitors" class="text-3xl font-black text-gray-800">-</p>
+                            </div>
+                            <i class="fas fa-user-check text-4xl text-green-500"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-semibold">Top Country</p>
+                                <p id="top-country" class="text-2xl font-black text-gray-800">-</p>
+                            </div>
+                            <i class="fas fa-globe text-4xl text-purple-500"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-orange-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-semibold">Top Page</p>
+                                <p id="top-page" class="text-xl font-black text-gray-800">-</p>
+                            </div>
+                            <i class="fas fa-file text-4xl text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Daily Visits Chart -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Daily Visits Trend</h3>
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+
+                    <!-- Top Pages Chart -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Top Pages</h3>
+                        <canvas id="pagesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Countries & Recent Visitors -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Top Countries -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2 text-blue-500"></i>Top Countries
+                        </h3>
+                        <div id="top-countries-list" class="space-y-3">
+                            <p class="text-gray-500 text-center py-4">Loading...</p>
+                        </div>
+                    </div>
+
+                    <!-- Recent Visits -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">
+                            <i class="fas fa-clock mr-2 text-green-500"></i>Recent Visits (Last 30 min)
+                        </h3>
+                        <div id="recent-visits" class="space-y-2 max-h-96 overflow-y-auto">
+                            <p class="text-gray-500 text-center py-4">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let dailyChart, pagesChart;
+
+            // Load analytics data
+            async function loadAnalytics() {
+                const days = document.getElementById('period-filter').value;
+                
+                try {
+                    // Summary data
+                    const summaryRes = await fetch(\`/api/analytics/summary?days=\${days}\`);
+                    const summary = await summaryRes.json();
+                    
+                    // Update stats
+                    document.getElementById('total-visitors').textContent = summary.total_visitors || 0;
+                    document.getElementById('unique-visitors').textContent = summary.unique_visitors || 0;
+                    
+                    if (summary.top_countries && summary.top_countries.length > 0) {
+                        document.getElementById('top-country').textContent = summary.top_countries[0].country;
+                    }
+                    
+                    if (summary.top_pages && summary.top_pages.length > 0) {
+                        const topPage = summary.top_pages[0].page_url;
+                        document.getElementById('top-page').textContent = topPage === '/' ? 'Home' : topPage.substring(1, 15);
+                    }
+                    
+                    // Update top countries list
+                    const countriesList = document.getElementById('top-countries-list');
+                    if (summary.top_countries && summary.top_countries.length > 0) {
+                        countriesList.innerHTML = summary.top_countries.map((c, i) => \`
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                <div class="flex items-center">
+                                    <span class="font-bold text-lg text-gray-400 mr-3">\${i + 1}</span>
+                                    <span class="font-semibold text-gray-800">\${c.country}</span>
+                                </div>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-bold">\${c.count} visits</span>
+                            </div>
+                        \`).join('');
+                    }
+                    
+                    // Update charts
+                    updateCharts(summary);
+                    
+                } catch (error) {
+                    console.error('Failed to load analytics:', error);
+                }
+            }
+
+            // Load real-time data
+            async function loadRealtime() {
+                try {
+                    const res = await fetch('/api/analytics/realtime');
+                    const data = await res.json();
+                    
+                    document.getElementById('active-visitors').textContent = data.active_visitors || 0;
+                    
+                    // Update recent visits
+                    const recentDiv = document.getElementById('recent-visits');
+                    if (data.recent_visits && data.recent_visits.length > 0) {
+                        recentDiv.innerHTML = data.recent_visits.map(v => {
+                            const time = new Date(v.visit_timestamp).toLocaleTimeString();
+                            return \`
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100 transition text-sm">
+                                    <div>
+                                        <span class="font-semibold text-gray-800">\${v.city || 'Unknown'}, \${v.country}</span>
+                                        <span class="text-gray-500 ml-2">\${v.page_url}</span>
+                                    </div>
+                                    <span class="text-gray-400">\${time}</span>
+                                </div>
+                            \`;
+                        }).join('');
+                    } else {
+                        recentDiv.innerHTML = '<p class="text-gray-500 text-center py-4">No recent visits</p>';
+                    }
+                    
+                } catch (error) {
+                    console.error('Failed to load real-time data:', error);
+                }
+            }
+
+            // Update charts
+            function updateCharts(summary) {
+                // Daily visits chart
+                const dailyLabels = (summary.daily_trend || []).map(d => new Date(d.date).toLocaleDateString()).reverse();
+                const dailyData = (summary.daily_trend || []).map(d => d.count).reverse();
+                
+                if (dailyChart) dailyChart.destroy();
+                const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+                dailyChart = new Chart(dailyCtx, {
+                    type: 'line',
+                    data: {
+                        labels: dailyLabels,
+                        datasets: [{
+                            label: 'Visits',
+                            data: dailyData,
+                            borderColor: '#3B82F6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+                
+                // Top pages chart
+                const pageLabels = (summary.top_pages || []).map(p => p.page_url === '/' ? 'Home' : p.page_url).slice(0, 5);
+                const pageData = (summary.top_pages || []).map(p => p.count).slice(0, 5);
+                
+                if (pagesChart) pagesChart.destroy();
+                const pagesCtx = document.getElementById('pagesChart').getContext('2d');
+                pagesChart = new Chart(pagesCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: pageLabels,
+                        datasets: [{
+                            label: 'Page Views',
+                            data: pageData,
+                            backgroundColor: [
+                                '#10B981',
+                                '#F59E0B',
+                                '#EF4444',
+                                '#8B5CF6',
+                                '#06B6D4'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+
+            // Period filter change
+            document.getElementById('period-filter').addEventListener('change', loadAnalytics);
+
+            // Initial load
+            loadAnalytics();
+            loadRealtime();
+
+            // Auto-refresh real-time data every 30 seconds
+            setInterval(loadRealtime, 30000);
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 app.get('/admin', async (c) => {
   const { DB } = c.env
   
@@ -2386,13 +2850,24 @@ app.get('/admin', async (c) => {
           <div class="min-h-screen">
               <!-- Header -->
               <header class="bg-black text-white p-6 shadow-lg">
-                  <div class="container mx-auto flex justify-between items-center">
-                      <h1 class="text-3xl font-black">
-                          <span class="text-passion-yellow">PassionBots</span> Admin Dashboard
-                      </h1>
-                      <a href="/" class="bg-passion-yellow text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition">
-                          <i class="fas fa-home mr-2"></i>Back to Site
-                      </a>
+                  <div class="container mx-auto">
+                      <div class="flex justify-between items-center mb-4">
+                          <h1 class="text-3xl font-black">
+                              <span class="text-passion-yellow">PassionBots</span> Admin Dashboard
+                          </h1>
+                          <a href="/" class="bg-passion-yellow text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-400 transition">
+                              <i class="fas fa-home mr-2"></i>Back to Site
+                          </a>
+                      </div>
+                      <!-- Navigation Tabs -->
+                      <nav class="flex space-x-4 border-t border-gray-700 pt-4">
+                          <a href="/admin" class="bg-passion-yellow text-black px-6 py-2 rounded-full font-bold">
+                              <i class="fas fa-users mr-2"></i>Enrollments
+                          </a>
+                          <a href="/admin/analytics" class="text-white hover:text-passion-yellow px-6 py-2 rounded-full font-bold transition">
+                              <i class="fas fa-chart-line mr-2"></i>Analytics
+                          </a>
+                      </nav>
                   </div>
               </header>
 
