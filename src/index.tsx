@@ -4,6 +4,9 @@ import { cors } from 'hono/cors'
 
 type Bindings = {
   DB: D1Database;
+  RAZORPAY_KEY_ID: string;
+  RAZORPAY_KEY_SECRET: string;
+  RESEND_API_KEY?: string;
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
@@ -2049,6 +2052,311 @@ app.get('/api/analytics/realtime', async (c) => {
   } catch (error) {
     return c.json({ error: 'Failed to fetch real-time analytics' }, 500)
   }
+})
+
+// ==================== RAZORPAY PAYMENT API ====================
+
+// API: Create Razorpay Order
+app.post('/api/payment/create-order', async (c) => {
+  try {
+    const { DB, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = c.env
+    const { enrollment_id, amount, email, phone, name } = await c.req.json()
+    
+    // Validate inputs
+    if (!enrollment_id || !amount || !email || !phone || !name) {
+      return c.json({ success: false, message: 'Missing required fields' }, 400)
+    }
+    
+    // Create Razorpay order
+    const orderData = {
+      amount: amount * 100, // Convert to paise (₹14,999 = 1499900 paise)
+      currency: 'INR',
+      receipt: `rcpt_${enrollment_id}_${Date.now()}`,
+      notes: {
+        enrollment_id: enrollment_id.toString(),
+        email: email,
+        phone: phone,
+        name: name
+      }
+    }
+    
+    const auth = btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`)
+    const response = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Basic ${auth}`
+      },
+      body: JSON.stringify(orderData)
+    })
+    
+    if (!response.ok) {
+      const error = await response.json()
+      console.error('Razorpay order creation failed:', error)
+      return c.json({ success: false, message: 'Failed to create payment order', error }, 500)
+    }
+    
+    const order = await response.json()
+    
+    // Save to database
+    await DB.prepare(`
+      INSERT INTO payment_transactions 
+      (enrollment_id, razorpay_order_id, amount, currency, email, phone, description, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'created')
+    `).bind(
+      enrollment_id,
+      order.id,
+      amount * 100, // Store in paise
+      'INR',
+      email,
+      phone,
+      `Course Payment - Enrollment #${enrollment_id}`
+    ).run()
+    
+    return c.json({
+      success: true,
+      order_id: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      key: RAZORPAY_KEY_ID
+    })
+    
+  } catch (error) {
+    console.error('Payment order creation error:', error)
+    return c.json({ success: false, message: 'Failed to create order', error: error.message }, 500)
+  }
+})
+
+// API: Verify Razorpay Payment
+app.post('/api/payment/verify', async (c) => {
+  try {
+    const { DB, RAZORPAY_KEY_SECRET } = c.env
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await c.req.json()
+    
+    // Verify signature
+    const text = `${razorpay_order_id}|${razorpay_payment_id}`
+    const encoder = new TextEncoder()
+    const keyData = encoder.encode(RAZORPAY_KEY_SECRET)
+    const messageData = encoder.encode(text)
+    
+    const cryptoKey = await crypto.subtle.importKey(
+      'raw',
+      keyData,
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    )
+    
+    const signature = await crypto.subtle.sign('HMAC', cryptoKey, messageData)
+    const hashArray = Array.from(new Uint8Array(signature))
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('')
+    
+    if (hashHex === razorpay_signature) {
+      // Update payment status
+      const result = await DB.prepare(`
+        UPDATE payment_transactions 
+        SET status = 'captured', 
+            razorpay_payment_id = ?, 
+            razorpay_signature = ?,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE razorpay_order_id = ?
+      `).bind(razorpay_payment_id, razorpay_signature, razorpay_order_id).run()
+      
+      // Get payment details
+      const payment = await DB.prepare(`
+        SELECT pt.*, e.name, e.email, e.course_type
+        FROM payment_transactions pt
+        JOIN enrollments e ON pt.enrollment_id = e.id
+        WHERE pt.razorpay_order_id = ?
+      `).bind(razorpay_order_id).first()
+      
+      // Update enrollment status to 'enrolled'
+      await DB.prepare(`
+        UPDATE enrollments SET status = 'enrolled' WHERE id = ?
+      `).bind(payment.enrollment_id).run()
+      
+      return c.json({
+        success: true,
+        message: 'Payment verified successfully',
+        payment: {
+          order_id: razorpay_order_id,
+          payment_id: razorpay_payment_id,
+          amount: payment.amount / 100, // Convert back to rupees
+          status: 'captured'
+        }
+      })
+    } else {
+      // Invalid signature
+      await DB.prepare(`
+        UPDATE payment_transactions 
+        SET status = 'failed'
+        WHERE razorpay_order_id = ?
+      `).bind(razorpay_order_id).run()
+      
+      return c.json({ success: false, message: 'Invalid payment signature' }, 400)
+    }
+    
+  } catch (error) {
+    console.error('Payment verification error:', error)
+    return c.json({ success: false, message: 'Payment verification failed', error: error.message }, 500)
+  }
+})
+
+// API: Get payment details
+app.get('/api/payment/:orderId', async (c) => {
+  try {
+    const { DB } = c.env
+    const orderId = c.req.param('orderId')
+    
+    const payment = await DB.prepare(`
+      SELECT pt.*, e.name, e.email, e.phone, e.course_type, e.university
+      FROM payment_transactions pt
+      JOIN enrollments e ON pt.enrollment_id = e.id
+      WHERE pt.razorpay_order_id = ?
+    `).bind(orderId).first()
+    
+    if (!payment) {
+      return c.json({ success: false, message: 'Payment not found' }, 404)
+    }
+    
+    return c.json({
+      success: true,
+      payment: {
+        ...payment,
+        amount: payment.amount / 100 // Convert to rupees
+      }
+    })
+    
+  } catch (error) {
+    return c.json({ success: false, message: 'Failed to fetch payment', error: error.message }, 500)
+  }
+})
+
+// API: Get all payments (admin)
+app.get('/api/payments', async (c) => {
+  try {
+    const { DB } = c.env
+    const status = c.req.query('status') || null
+    const limit = parseInt(c.req.query('limit') || '50')
+    
+    let query = `
+      SELECT pt.*, e.name, e.email, e.phone, e.course_type
+      FROM payment_transactions pt
+      JOIN enrollments e ON pt.enrollment_id = e.id
+    `
+    const params = []
+    
+    if (status) {
+      query += ' WHERE pt.status = ?'
+      params.push(status)
+    }
+    
+    query += ' ORDER BY pt.created_at DESC LIMIT ?'
+    params.push(limit)
+    
+    const result = await DB.prepare(query).bind(...params).all()
+    
+    // Convert amounts to rupees
+    const payments = (result.results || []).map(p => ({
+      ...p,
+      amount: p.amount / 100
+    }))
+    
+    return c.json({
+      success: true,
+      payments,
+      total: payments.length
+    })
+    
+  } catch (error) {
+    return c.json({ success: false, message: 'Failed to fetch payments', error: error.message }, 500)
+  }
+})
+
+// Payment Success Page
+app.get('/payment/success', (c) => {
+  const orderId = c.req.query('order_id') || ''
+  const paymentId = c.req.query('payment_id') || ''
+  
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Payment Successful - PassionBots</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    </head>
+    <body class="bg-gray-50">
+        <div class="min-h-screen flex items-center justify-center p-6">
+            <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <!-- Success Header -->
+                <div class="bg-gradient-to-r from-green-400 to-green-600 p-12 text-center">
+                    <div class="inline-block bg-white rounded-full p-6 mb-6">
+                        <i class="fas fa-check-circle text-6xl text-green-500"></i>
+                    </div>
+                    <h1 class="text-4xl font-black text-white mb-2">Payment Successful!</h1>
+                    <p class="text-xl text-white opacity-90">Thank you for your payment</p>
+                </div>
+                
+                <!-- Content -->
+                <div class="p-8">
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Payment Details</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Order ID:</span>
+                                <span class="font-mono text-sm text-gray-800">${orderId}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Payment ID:</span>
+                                <span class="font-mono text-sm text-gray-800">${paymentId}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Status:</span>
+                                <span class="text-green-600 font-bold">✅ PAID</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">What's Next?</h3>
+                        <ol class="space-y-2 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="inline-block w-6 h-6 bg-yellow-500 text-white rounded-full text-center text-sm font-bold mr-3 flex-shrink-0">1</span>
+                                <span>Check your email for payment receipt and course access details</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="inline-block w-6 h-6 bg-yellow-500 text-white rounded-full text-center text-sm font-bold mr-3 flex-shrink-0">2</span>
+                                <span>Our team will contact you within 24 hours via WhatsApp</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="inline-block w-6 h-6 bg-yellow-500 text-white rounded-full text-center text-sm font-bold mr-3 flex-shrink-0">3</span>
+                                <span>You'll receive course login credentials 2 days before batch starts</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="inline-block w-6 h-6 bg-yellow-500 text-white rounded-full text-center text-sm font-bold mr-3 flex-shrink-0">4</span>
+                                <span>Join our orientation session on 8th January 2026</span>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/" class="flex-1 bg-yellow-500 text-black text-center py-4 rounded-lg font-bold hover:bg-yellow-400 transition">
+                            <i class="fas fa-home mr-2"></i>Back to Home
+                        </a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I%20just%20completed%20my%20payment.%20Order%20ID:%20${orderId}" 
+                           class="flex-1 bg-green-500 text-white text-center py-4 rounded-lg font-bold hover:bg-green-600 transition">
+                            <i class="fab fa-whatsapp mr-2"></i>Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+    </html>
+  `)
 })
 
 // Admin Dashboard Route
