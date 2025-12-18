@@ -1304,8 +1304,8 @@ app.get('/', (c) => {
                                     </div>
                                 </div>
                                 
-                                <button onclick="openEnrollmentModal('premium')" class="block w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
-                                    <i class="fas fa-rocket mr-2"></i>ENROLL IN PREMIUM
+                                <button onclick="addToCart('premium', 'Premium Kit Program', 14999)" class="block w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
+                                    <i class="fas fa-shopping-cart mr-2"></i>ADD TO CART
                                 </button>
                             </div>
                         </div>
@@ -1392,8 +1392,8 @@ app.get('/', (c) => {
                                     </div>
                                 </div>
                                 
-                                <button onclick="openEnrollmentModal('learning-only')" class="block w-full bg-white hover:bg-gray-200 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
-                                    <i class="fas fa-graduation-cap mr-2"></i>ENROLL IN LEARNING-ONLY
+                                <button onclick="addToCart('learning-only', 'Learning-Only Program', 7999)" class="block w-full bg-white hover:bg-gray-200 text-black font-black py-5 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl text-center cursor-pointer">
+                                    <i class="fas fa-shopping-cart mr-2"></i>ADD TO CART
                                 </button>
                                 
                                 <p class="text-center text-gray-400 text-sm mt-6">
@@ -1725,6 +1725,66 @@ app.get('/', (c) => {
             </div>
         </div>
 
+        <!-- Shopping Cart Modal -->
+        <div id="cart-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+            <div class="bg-white rounded-3xl max-w-3xl w-full p-8 relative max-h-[90vh] overflow-y-auto">
+                <button onclick="closeCartModal()" class="absolute top-4 right-4 text-gray-500 hover:text-black transition-colors">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                
+                <div class="text-center mb-8">
+                    <h2 class="text-4xl font-black mb-2">Shopping Cart 🛒</h2>
+                    <p class="text-gray-600">Review your items before checkout</p>
+                </div>
+                
+                <!-- 30-Minute Discount Offer -->
+                <div id="discount-banner" class="bg-gradient-to-r from-red-500 to-orange-500 text-white p-6 rounded-2xl mb-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-black mb-2">🎉 Limited Time Offer!</h3>
+                            <p class="text-lg">Complete checkout within <span id="countdown-timer" class="font-black text-yellow-300">30:00</span> to get <strong class="text-yellow-300">15% OFF</strong>!</p>
+                            <p class="text-sm mt-2 opacity-90">Use code: <span class="bg-white text-red-500 px-3 py-1 rounded font-black">QUICK15</span></p>
+                        </div>
+                        <div class="text-6xl animate-bounce">⏰</div>
+                    </div>
+                </div>
+                
+                <!-- Cart Items -->
+                <div id="cart-items-container" class="space-y-4 mb-6">
+                    <!-- Cart items will be inserted here by JavaScript -->
+                </div>
+                
+                <!-- Cart Summary -->
+                <div class="border-t-2 border-gray-200 pt-6">
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between text-lg">
+                            <span class="text-gray-600">Subtotal:</span>
+                            <span class="font-bold" id="cart-subtotal">₹0</span>
+                        </div>
+                        <div id="discount-row" class="flex justify-between text-lg text-green-600 hidden">
+                            <span>Discount (15%):</span>
+                            <span class="font-bold" id="cart-discount">-₹0</span>
+                        </div>
+                        <div class="flex justify-between text-2xl font-black border-t-2 border-gray-200 pt-3">
+                            <span>Total:</span>
+                            <span class="text-passion-yellow" id="cart-total">₹0</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="proceedToCheckout()" class="w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-4 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl">
+                        <i class="fas fa-credit-card mr-2"></i>PROCEED TO CHECKOUT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Cart Button -->
+        <button id="floating-cart-btn" onclick="openCartModal()" 
+                class="fixed bottom-8 right-8 bg-passion-yellow hover:bg-yellow-400 text-black rounded-full w-16 h-16 flex items-center justify-center shadow-2xl transition-all duration-300 transform hover:scale-110 z-40 hidden">
+            <i class="fas fa-shopping-cart text-2xl"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-black">0</span>
+        </button>
+
         <script src="/static/app.js"></script>
         <script>
           // Mobile menu toggle
@@ -1735,6 +1795,193 @@ app.get('/', (c) => {
             icon.classList.toggle('fa-bars');
             icon.classList.toggle('fa-times');
           });
+
+          // Shopping Cart System
+          let cart = JSON.parse(localStorage.getItem('passionbots_cart')) || [];
+          let discountTimerEnd = localStorage.getItem('passionbots_timer_end');
+          let countdownInterval = null;
+
+          // Initialize countdown timer on page load
+          if (discountTimerEnd) {
+            startCountdownTimer();
+          }
+
+          function addToCart(courseType, courseName, price) {
+            // Check if item already in cart
+            const existingItem = cart.find(item => item.courseType === courseType);
+            
+            if (existingItem) {
+              alert('This course is already in your cart!');
+              openCartModal();
+              return;
+            }
+
+            // Add to cart
+            cart.push({
+              courseType: courseType,
+              courseName: courseName,
+              price: price
+            });
+
+            // Start 30-minute countdown if first item
+            if (cart.length === 1) {
+              const endTime = Date.now() + (30 * 60 * 1000); // 30 minutes from now
+              localStorage.setItem('passionbots_timer_end', endTime);
+              discountTimerEnd = endTime;
+              startCountdownTimer();
+            }
+
+            // Save cart
+            localStorage.setItem('passionbots_cart', JSON.stringify(cart));
+            updateCartUI();
+            openCartModal();
+
+            // Show success message
+            showToast('✅ Added to cart successfully!');
+          }
+
+          function removeFromCart(courseType) {
+            cart = cart.filter(item => item.courseType !== courseType);
+            localStorage.setItem('passionbots_cart', JSON.stringify(cart));
+            
+            // Clear timer if cart is empty
+            if (cart.length === 0) {
+              localStorage.removeItem('passionbots_timer_end');
+              discountTimerEnd = null;
+              if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+              }
+            }
+            
+            updateCartUI();
+            showToast('❌ Removed from cart');
+          }
+
+          function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const floatingCartBtn = document.getElementById('floating-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            
+            // Update cart count
+            cartCount.textContent = cart.length;
+            
+            // Show/hide floating cart button
+            if (cart.length > 0) {
+              floatingCartBtn.classList.remove('hidden');
+            } else {
+              floatingCartBtn.classList.add('hidden');
+            }
+
+            // Update cart items display
+            if (cart.length === 0) {
+              cartItemsContainer.innerHTML = '<div class="text-center py-12"><i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i><p class="text-gray-500 text-xl">Your cart is empty</p></div>';
+            } else {
+              cartItemsContainer.innerHTML = cart.map(item => \`
+                <div class="flex items-center justify-between bg-gray-50 p-4 rounded-xl">
+                  <div class="flex-1">
+                    <h4 class="font-black text-lg">\${item.courseName}</h4>
+                    <p class="text-sm text-gray-600">\${item.courseType === 'premium' ? 'With Hardware Kit' : 'Learning-Only'}</p>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <span class="text-2xl font-black text-passion-yellow">₹\${item.price.toLocaleString('en-IN')}</span>
+                    <button onclick="removeFromCart('\${item.courseType}')" class="text-red-500 hover:text-red-700 transition-colors">
+                      <i class="fas fa-trash text-xl"></i>
+                    </button>
+                  </div>
+                </div>
+              \`).join('');
+            }
+
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const isDiscountValid = discountTimerEnd && Date.now() < discountTimerEnd;
+            const discount = isDiscountValid ? Math.round(subtotal * 0.15) : 0;
+            const total = subtotal - discount;
+
+            document.getElementById('cart-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+            document.getElementById('cart-discount').textContent = '-₹' + discount.toLocaleString('en-IN');
+            document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN');
+
+            // Show/hide discount row
+            const discountRow = document.getElementById('discount-row');
+            if (isDiscountValid && cart.length > 0) {
+              discountRow.classList.remove('hidden');
+            } else {
+              discountRow.classList.add('hidden');
+            }
+          }
+
+          function startCountdownTimer() {
+            // Clear existing interval
+            if (countdownInterval) {
+              clearInterval(countdownInterval);
+            }
+
+            function updateTimer() {
+              if (!discountTimerEnd) return;
+              
+              const now = Date.now();
+              const remaining = discountTimerEnd - now;
+
+              if (remaining <= 0) {
+                // Timer expired
+                document.getElementById('countdown-timer').textContent = 'EXPIRED';
+                document.getElementById('discount-banner').classList.add('opacity-50');
+                clearInterval(countdownInterval);
+                localStorage.removeItem('passionbots_timer_end');
+                discountTimerEnd = null;
+                updateCartUI();
+                return;
+              }
+
+              const minutes = Math.floor(remaining / 60000);
+              const seconds = Math.floor((remaining % 60000) / 1000);
+              document.getElementById('countdown-timer').textContent = 
+                \`\${minutes.toString().padStart(2, '0')}:\${seconds.toString().padStart(2, '0')}\`;
+            }
+
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+          }
+
+          function openCartModal() {
+            updateCartUI();
+            if (discountTimerEnd && Date.now() < discountTimerEnd) {
+              startCountdownTimer();
+            }
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.getElementById('cart-modal').classList.add('flex');
+          }
+
+          function closeCartModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.getElementById('cart-modal').classList.remove('flex');
+          }
+
+          function proceedToCheckout() {
+            if (cart.length === 0) {
+              alert('Your cart is empty!');
+              return;
+            }
+            
+            // Redirect to checkout page
+            window.location.href = '/checkout';
+          }
+
+          function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-24 right-8 bg-black text-white px-6 py-3 rounded-full font-bold shadow-2xl z-50 animate-bounce';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+              toast.remove();
+            }, 3000);
+          }
+
+          // Initialize cart on page load
+          updateCartUI();
         </script>
     </body>
     </html>
@@ -2056,7 +2303,160 @@ app.get('/api/analytics/realtime', async (c) => {
 
 // ==================== RAZORPAY PAYMENT API ====================
 
-// API: Create Razorpay Order
+// API: Create Razorpay Order with Cart & Discount Support
+app.post('/api/payments/create-order', async (c) => {
+  try {
+    const { DB, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = c.env
+    const { name, email, phone, university, year_of_study, cart, amount, original_amount, discount, coupon_code, discount_percentage } = await c.req.json()
+    
+    // Validate inputs
+    if (!name || !email || !phone || !cart || !amount) {
+      return c.json({ success: false, message: 'Missing required fields' }, 400)
+    }
+    
+    // Validate phone number
+    if (!/^[0-9]{10}$/.test(phone)) {
+      return c.json({ success: false, message: 'Invalid phone number. Must be 10 digits' }, 400)
+    }
+    
+    // First, save enrollment data
+    const enrollmentPromises = cart.map(item => {
+      return DB.prepare(`
+        INSERT INTO enrollments (name, email, phone, course_type, university, year_of_study, message, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')
+      `).bind(
+        name,
+        email,
+        phone,
+        item.courseType,
+        university || '',
+        year_of_study || '',
+        `Cart Order - ${item.courseName} - Discount: ${discount_percentage}%`
+      ).run()
+    })
+    
+    await Promise.all(enrollmentPromises)
+    
+    // Create Razorpay order
+    const orderData = {
+      amount: amount * 100, // Convert to paise
+      currency: 'INR',
+      receipt: `rcpt_${Date.now()}_${Math.random().toString(36).substring(7)}`,
+      notes: {
+        email: email,
+        phone: phone,
+        name: name,
+        courses: cart.map(item => item.courseName).join(', '),
+        original_amount: original_amount,
+        discount: discount,
+        coupon_code: coupon_code || '',
+        discount_percentage: discount_percentage
+      }
+    }
+    
+    const auth = btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`)
+    const response = await fetch('https://api.razorpay.com/v1/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Basic ${auth}`
+      },
+      body: JSON.stringify(orderData)
+    })
+    
+    if (!response.ok) {
+      const error = await response.json()
+      console.error('Razorpay order creation failed:', error)
+      return c.json({ success: false, message: 'Failed to create payment order', error }, 500)
+    }
+    
+    const order = await response.json()
+    
+    // Save payment transaction to database
+    await DB.prepare(`
+      INSERT INTO payment_transactions 
+      (enrollment_id, razorpay_order_id, amount, currency, email, phone, description, status, discount_code, discount_amount)
+      VALUES (0, ?, ?, ?, ?, ?, ?, 'created', ?, ?)
+    `).bind(
+      order.id,
+      amount * 100, // Store in paise
+      'INR',
+      email,
+      phone,
+      `Cart Order - ${cart.map(i => i.courseName).join(', ')}`,
+      coupon_code || '',
+      discount
+    ).run()
+    
+    return c.json({
+      success: true,
+      order: {
+        id: order.id,
+        amount: order.amount,
+        currency: order.currency
+      },
+      key: RAZORPAY_KEY_ID
+    })
+    
+  } catch (error) {
+    console.error('Payment order creation error:', error)
+    return c.json({ success: false, message: 'Failed to create order', error: error.message }, 500)
+  }
+})
+
+// API: Verify Payment with Discount Support
+app.post('/api/payments/verify', async (c) => {
+  try {
+    const { DB, RAZORPAY_KEY_SECRET } = c.env
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await c.req.json()
+    
+    // Verify signature using HMAC SHA256
+    const text = `${razorpay_order_id}|${razorpay_payment_id}`
+    const encoder = new TextEncoder()
+    const data = encoder.encode(text)
+    const keyData = encoder.encode(RAZORPAY_KEY_SECRET)
+    
+    const cryptoKey = await crypto.subtle.importKey(
+      'raw',
+      keyData,
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign']
+    )
+    
+    const signature = await crypto.subtle.sign('HMAC', cryptoKey, data)
+    const expectedSignature = Array.from(new Uint8Array(signature))
+      .map(b => b.toString(16).padStart(2, '0'))
+      .join('')
+    
+    if (expectedSignature !== razorpay_signature) {
+      return c.json({ success: false, message: 'Invalid payment signature' }, 400)
+    }
+    
+    // Update payment status in database
+    await DB.prepare(`
+      UPDATE payment_transactions 
+      SET status = 'success', 
+          razorpay_payment_id = ?,
+          razorpay_signature = ?,
+          updated_at = CURRENT_TIMESTAMP
+      WHERE razorpay_order_id = ?
+    `).bind(razorpay_payment_id, razorpay_signature, razorpay_order_id).run()
+    
+    return c.json({
+      success: true,
+      message: 'Payment verified successfully',
+      payment_id: razorpay_payment_id,
+      order_id: razorpay_order_id
+    })
+    
+  } catch (error) {
+    console.error('Payment verification error:', error)
+    return c.json({ success: false, message: 'Payment verification failed', error: error.message }, 500)
+  }
+})
+
+// API: Create Razorpay Order (Legacy - for enrollment without cart)
 app.post('/api/payment/create-order', async (c) => {
   try {
     const { DB, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = c.env
@@ -2274,6 +2674,366 @@ app.get('/api/payments', async (c) => {
 })
 
 // Payment Success Page
+// Checkout Page
+app.get('/checkout', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Checkout - PassionBots</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'passion-dark': '#0a0e27',
+                  'passion-blue': '#1a237e',
+                  'passion-yellow': '#ffd700'
+                }
+              }
+            }
+          }
+        </script>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Navigation -->
+        <nav class="bg-passion-dark border-b-4 border-passion-yellow">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="/" class="text-2xl font-black text-white">
+                        <span class="text-passion-yellow">Passion</span>Bots
+                    </a>
+                    <a href="/" class="text-white hover:text-passion-yellow transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mx-auto px-6 py-12 max-w-6xl">
+            <h1 class="text-4xl font-black text-gray-800 mb-8 text-center">
+                <i class="fas fa-credit-card text-passion-yellow mr-3"></i>Checkout
+            </h1>
+
+            <!-- 30-Minute Discount Timer -->
+            <div id="discount-timer-banner" class="bg-gradient-to-r from-red-500 to-orange-500 text-white p-6 rounded-2xl mb-8 shadow-xl">
+                <div class="flex items-center justify-center gap-4">
+                    <div class="text-5xl animate-bounce">⏰</div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-black mb-1">🎉 Limited Time: 15% OFF!</h3>
+                        <p class="text-lg">Time remaining: <span id="checkout-timer" class="font-black text-yellow-300 text-2xl">30:00</span></p>
+                        <p class="text-sm mt-1 opacity-90">Auto-applied at checkout with code <span class="bg-white text-red-500 px-2 py-1 rounded font-black">QUICK15</span></p>
+                    </div>
+                    <div class="text-5xl animate-bounce">🎁</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Order Summary -->
+                <div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-shopping-bag text-passion-yellow mr-3"></i>Order Summary
+                        </h2>
+                        
+                        <div id="checkout-items-container" class="space-y-4 mb-6">
+                            <!-- Cart items will be inserted here -->
+                        </div>
+
+                        <div class="border-t-2 border-gray-200 pt-6 space-y-3">
+                            <div class="flex justify-between text-lg">
+                                <span class="text-gray-600">Subtotal:</span>
+                                <span class="font-bold" id="checkout-subtotal">₹0</span>
+                            </div>
+                            <div id="checkout-discount-row" class="flex justify-between text-lg text-green-600">
+                                <span>Discount (15% with QUICK15):</span>
+                                <span class="font-bold" id="checkout-discount">-₹0</span>
+                            </div>
+                            <div class="flex justify-between text-2xl font-black border-t-2 border-gray-200 pt-3">
+                                <span>Total:</span>
+                                <span class="text-passion-yellow" id="checkout-total">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Coupon Code Input -->
+                        <div class="mt-6 p-4 bg-green-50 border-2 border-green-500 rounded-xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                                <span class="font-bold text-green-700">Discount Code Applied: QUICK15</span>
+                            </div>
+                            <p class="text-sm text-gray-600">You're saving 15% on your order! 🎉</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Details Form -->
+                <div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-user text-passion-yellow mr-3"></i>Billing Details
+                        </h2>
+                        
+                        <form id="checkout-form" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold mb-2 text-gray-800">Full Name *</label>
+                                <input type="text" name="name" required 
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none"
+                                       placeholder="Enter your full name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2 text-gray-800">Email Address *</label>
+                                <input type="email" name="email" required 
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none"
+                                       placeholder="your.email@example.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2 text-gray-800">Phone Number *</label>
+                                <input type="tel" name="phone" required pattern="[0-9]{10}"
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none"
+                                       placeholder="9876543210">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-bold mb-2 text-gray-800">University/College</label>
+                                <input type="text" name="university"
+                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none"
+                                       placeholder="e.g., VIT, BITS Pilani...">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold mb-2 text-gray-800">Year of Study</label>
+                                <select name="year_of_study" 
+                                        class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-passion-yellow outline-none bg-white">
+                                    <option value="">Choose...</option>
+                                    <option value="1st">1st Year</option>
+                                    <option value="2nd">2nd Year</option>
+                                    <option value="3rd">3rd Year</option>
+                                    <option value="4th">4th Year</option>
+                                    <option value="graduated">Graduated</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-passion-yellow hover:bg-yellow-400 text-black font-black py-4 rounded-full text-xl transition-all duration-300 transform hover:scale-105 shadow-xl">
+                                <i class="fas fa-lock mr-2"></i>Pay Now with Razorpay
+                            </button>
+
+                            <p class="text-center text-sm text-gray-500 mt-4">
+                                <i class="fas fa-shield-alt text-green-500 mr-1"></i>Secure payment powered by Razorpay
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Security Badges -->
+                    <div class="mt-6 flex items-center justify-center gap-6 text-gray-500 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-lock text-green-500"></i>
+                            <span>SSL Secured</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-shield-alt text-blue-500"></i>
+                            <span>Safe Payment</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-credit-card text-orange-500"></i>
+                            <span>Multiple Options</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+          // Load cart data
+          let cart = JSON.parse(localStorage.getItem('passionbots_cart')) || [];
+          let discountTimerEnd = localStorage.getItem('passionbots_timer_end');
+          let countdownInterval = null;
+
+          // Redirect if cart is empty
+          if (cart.length === 0) {
+            alert('Your cart is empty!');
+            window.location.href = '/';
+          }
+
+          // Calculate totals
+          function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const isDiscountValid = discountTimerEnd && Date.now() < discountTimerEnd;
+            const discount = isDiscountValid ? Math.round(subtotal * 0.15) : 0;
+            const total = subtotal - discount;
+            
+            return { subtotal, discount, total, isDiscountValid };
+          }
+
+          // Display cart items
+          function displayCart() {
+            const container = document.getElementById('checkout-items-container');
+            const { subtotal, discount, total, isDiscountValid } = calculateTotals();
+            
+            container.innerHTML = cart.map(item => \`
+              <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                <div class="flex-1">
+                  <h4 class="font-black text-lg">\${item.courseName}</h4>
+                  <p class="text-sm text-gray-600">\${item.courseType === 'premium' ? 'With Hardware Kit' : 'Learning-Only'}</p>
+                </div>
+                <span class="text-xl font-black text-passion-yellow">₹\${item.price.toLocaleString('en-IN')}</span>
+              </div>
+            \`).join('');
+
+            document.getElementById('checkout-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+            document.getElementById('checkout-discount').textContent = '-₹' + discount.toLocaleString('en-IN');
+            document.getElementById('checkout-total').textContent = '₹' + total.toLocaleString('en-IN');
+
+            // Show/hide discount
+            const discountRow = document.getElementById('checkout-discount-row');
+            if (!isDiscountValid) {
+              discountRow.classList.add('hidden');
+              document.getElementById('discount-timer-banner').classList.add('opacity-50');
+            }
+          }
+
+          // Countdown timer
+          function startCountdownTimer() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            function updateTimer() {
+              if (!discountTimerEnd) return;
+              
+              const remaining = discountTimerEnd - Date.now();
+              if (remaining <= 0) {
+                document.getElementById('checkout-timer').textContent = 'EXPIRED';
+                document.getElementById('discount-timer-banner').classList.add('opacity-50');
+                clearInterval(countdownInterval);
+                localStorage.removeItem('passionbots_timer_end');
+                displayCart();
+                return;
+              }
+
+              const minutes = Math.floor(remaining / 60000);
+              const seconds = Math.floor((remaining % 60000) / 1000);
+              document.getElementById('checkout-timer').textContent = 
+                \`\${minutes.toString().padStart(2, '0')}:\${seconds.toString().padStart(2, '0')}\`;
+            }
+
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+          }
+
+          // Initialize
+          displayCart();
+          if (discountTimerEnd && Date.now() < discountTimerEnd) {
+            startCountdownTimer();
+          }
+
+          // Handle checkout form submission
+          document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const { subtotal, discount, total, isDiscountValid } = calculateTotals();
+            
+            // Prepare order data
+            const orderData = {
+              name: formData.get('name'),
+              email: formData.get('email'),
+              phone: formData.get('phone'),
+              university: formData.get('university') || '',
+              year_of_study: formData.get('year_of_study') || '',
+              cart: cart,
+              amount: total,
+              original_amount: subtotal,
+              discount: discount,
+              coupon_code: isDiscountValid ? 'QUICK15' : '',
+              discount_percentage: isDiscountValid ? 15 : 0
+            };
+
+            try {
+              // Create Razorpay order
+              const response = await fetch('/api/payments/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+              });
+
+              const result = await response.json();
+              
+              if (!result.success) {
+                alert('Error creating order: ' + result.message);
+                return;
+              }
+
+              // Open Razorpay checkout
+              const options = {
+                key: '${c.env.RAZORPAY_KEY_ID || 'rzp_live_3WFxp3SIFLrIj9'}',
+                amount: result.order.amount,
+                currency: result.order.currency,
+                name: 'PassionBots',
+                description: cart.map(item => item.courseName).join(', '),
+                order_id: result.order.id,
+                prefill: {
+                  name: orderData.name,
+                  email: orderData.email,
+                  contact: orderData.phone
+                },
+                theme: {
+                  color: '#ffd700'
+                },
+                handler: function(response) {
+                  // Payment successful
+                  verifyPayment(response, result.order.id);
+                }
+              };
+
+              const razorpay = new Razorpay(options);
+              razorpay.open();
+              
+            } catch (error) {
+              console.error('Checkout error:', error);
+              alert('An error occurred during checkout. Please try again.');
+            }
+          });
+
+          // Verify payment
+          async function verifyPayment(razorpayResponse, orderId) {
+            try {
+              const response = await fetch('/api/payments/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  razorpay_order_id: razorpayResponse.razorpay_order_id,
+                  razorpay_payment_id: razorpayResponse.razorpay_payment_id,
+                  razorpay_signature: razorpayResponse.razorpay_signature
+                })
+              });
+
+              const result = await response.json();
+              
+              if (result.success) {
+                // Clear cart and redirect to success page
+                localStorage.removeItem('passionbots_cart');
+                localStorage.removeItem('passionbots_timer_end');
+                window.location.href = \`/payment/success?order_id=\${razorpayResponse.razorpay_order_id}&payment_id=\${razorpayResponse.razorpay_payment_id}\`;
+              } else {
+                alert('Payment verification failed: ' + result.message);
+              }
+            } catch (error) {
+              console.error('Verification error:', error);
+              alert('Payment verification failed. Please contact support.');
+            }
+          }
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 app.get('/payment/success', (c) => {
   const orderId = c.req.query('order_id') || ''
   const paymentId = c.req.query('payment_id') || ''
