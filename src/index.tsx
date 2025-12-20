@@ -7252,6 +7252,155 @@ app.get('/isro-program', (c) => {
             </div>
         </section>
 
+        <!-- Trusted Universities Section -->
+        <section class="py-20 bg-gradient-to-br from-orange-50 to-blue-50">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Trusted by Leading Institutions</h2>
+                        <p class="text-xl text-gray-600">Students from top universities across India</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">IIT Delhi</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">IIT Bombay</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">NIT Trichy</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">BITS Pilani</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">VIT Vellore</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">SRM University</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">Manipal Institute</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">Anna University</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">DTU Delhi</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">VNIT Nagpur</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">Jadavpur University</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🎓</div>
+                                <p class="font-bold text-gray-800">COEP Pune</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Why Join This Program?</h2>
+                        <p class="text-xl text-gray-600">Comprehensive learning experience with ISRO collaboration</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-gradient-to-br from-orange-50 to-white border-2 border-isro-orange rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-certificate text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">ISRO Joint Certificate</h3>
+                            <p class="text-gray-700 leading-relaxed">Official certificate from ISRO + PassionBots, recognized across aerospace and robotics industries</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-isro-blue rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-box-open text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">Complete Hardware Kits</h3>
+                            <p class="text-gray-700 leading-relaxed">Model rocket kit and robotics components delivered to your doorstep for hands-on learning</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-white border-2 border-isro-orange rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-chalkboard-teacher text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">Live Expert Sessions</h3>
+                            <p class="text-gray-700 leading-relaxed">8 weeks of live interactive sessions with ISRO scientists and aerospace engineers</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-isro-blue rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-rocket text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">Live Rocket Launch</h3>
+                            <p class="text-gray-700 leading-relaxed">Experience the thrill of launching your own model rocket under expert supervision</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-orange-50 to-white border-2 border-isro-orange rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-user-tie text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">Industry Mentorship</h3>
+                            <p class="text-gray-700 leading-relaxed">Personal guidance from ISRO veterans and aerospace industry professionals</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-50 to-white border-2 border-isro-blue rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-users text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-gray-900 mb-4">Lifetime Community</h3>
+                            <p class="text-gray-700 leading-relaxed">Join exclusive alumni network with access to workshops, webinars, and career opportunities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Program Objectives -->
         <section class="py-20 bg-white">
             <div class="container mx-auto px-6">
