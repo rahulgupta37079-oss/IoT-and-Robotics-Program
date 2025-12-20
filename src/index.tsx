@@ -7103,8 +7103,11 @@ app.get('/isro-program', (c) => {
 
         <!-- Hero Section -->
         <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-isro-blue via-blue-900 to-black pt-20">
-            <!-- Animated Background -->
-            <div class="absolute inset-0 overflow-hidden opacity-30">
+            <!-- 3D Rocket Animation Canvas -->
+            <div id="rocket-canvas-container" class="absolute inset-0 z-0"></div>
+            
+            <!-- Animated Background (Stars) -->
+            <div class="absolute inset-0 overflow-hidden opacity-20 z-1">
                 <div class="stars"></div>
             </div>
             
@@ -8377,6 +8380,19 @@ app.get('/isro-program', (c) => {
                 </div>
             </div>
         </footer>
+
+        <!-- Scroll Trigger for Rocket Animation -->
+        <div id="rocket-scroll-trigger" style="height: 400vh; position: relative; z-index: 2;"></div>
+
+        <!-- Three.js Library -->
+        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+        
+        <!-- GSAP + ScrollTrigger -->
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+        
+        <!-- Rocket Animation Script -->
+        <script src="/static/rocket-animation.js"></script>
     </body>
     </html>
   `)
