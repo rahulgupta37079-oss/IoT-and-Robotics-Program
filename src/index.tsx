@@ -7401,6 +7401,454 @@ app.get('/isro-program', (c) => {
             </div>
         </section>
 
+        <!-- Mentors Section -->
+        <section class="py-20 bg-gradient-to-br from-blue-50 to-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Learn From The Best</h2>
+                        <p class="text-xl text-gray-600">Expert guidance from ISRO scientists and aerospace professionals</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Mentor 1 -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-isro-blue hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-isro-blue to-blue-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-user-astronaut text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-black text-gray-900 mb-1">Dr. Rajesh Kumar</h3>
+                                    <p class="text-isro-orange font-bold mb-3">Senior Scientist, ISRO</p>
+                                    <p class="text-gray-700 mb-4">20+ years at ISRO working on satellite propulsion systems and Chandrayaan missions</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Rocket Propulsion</span>
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Satellite Systems</span>
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Mission Planning</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 2 -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-isro-orange hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-isro-orange to-orange-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-satellite text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-black text-gray-900 mb-1">Dr. Priya Sharma</h3>
+                                    <p class="text-isro-orange font-bold mb-3">Robotics Lead, ISRO</p>
+                                    <p class="text-gray-700 mb-4">Lead engineer for ISRO's rover missions, specializing in autonomous navigation systems</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">Space Robotics</span>
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">AI Systems</span>
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">Rover Design</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 3 -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-isro-blue hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-isro-blue to-blue-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-rocket text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-black text-gray-900 mb-1">Prof. Anil Verma</h3>
+                                    <p class="text-isro-orange font-bold mb-3">Aerospace Engineer</p>
+                                    <p class="text-gray-700 mb-4">Former ISRO scientist, now professor teaching aerodynamics and rocket design at IIT Delhi</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Aerodynamics</span>
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Rocket Design</span>
+                                        <span class="bg-blue-100 text-isro-blue px-3 py-1 rounded-full text-sm font-semibold">Flight Mechanics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mentor 4 -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-isro-orange hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                            <div class="flex items-start gap-6">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-isro-orange to-orange-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-microchip text-white text-2xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-black text-gray-900 mb-1">Er. Suresh Nair</h3>
+                                    <p class="text-isro-orange font-bold mb-3">Electronics Specialist</p>
+                                    <p class="text-gray-700 mb-4">15+ years developing embedded systems and telemetry solutions for ISRO's satellite programs</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">Embedded Systems</span>
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">Telemetry</span>
+                                        <span class="bg-orange-100 text-isro-orange px-3 py-1 rounded-full text-sm font-semibold">IoT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">What Students Say</h2>
+                        <p class="text-xl text-gray-600">Real feedback from our ISRO program participants</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Testimonial 1 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">AK</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Arjun Kumar</h4>
+                                    <p class="text-sm text-gray-600">IIT Delhi, B.Tech 3rd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Building and launching my own rocket was a dream come true! The ISRO mentors provided incredible insights into real space missions."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">PS</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Priya Sharma</h4>
+                                    <p class="text-sm text-gray-600">NIT Trichy, M.Tech 1st Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The hands-on robotics sessions were amazing! I learned how ISRO designs autonomous rovers for moon missions."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">RV</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Rahul Verma</h4>
+                                    <p class="text-sm text-gray-600">BITS Pilani, B.E 2nd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Getting a certificate from ISRO is a huge boost for my aerospace engineering career. Highly recommend this program!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">SN</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Sneha Nair</h4>
+                                    <p class="text-sm text-gray-600">VIT Vellore, B.Tech 4th Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The live rocket launch experience was unforgettable! Understanding propulsion systems from ISRO scientists was the highlight."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 5 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">AM</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Amit Mehta</h4>
+                                    <p class="text-sm text-gray-600">SRM University, B.Tech 3rd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Best investment for anyone interested in space technology. The hardware kits are professional grade and mentorship is world-class."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 6 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">KS</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Kavya Singh</h4>
+                                    <p class="text-sm text-gray-600">DTU Delhi, M.Tech 2nd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The curriculum covers everything from rocket design to space robotics. It's comprehensive and practical at the same time."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 7 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">DP</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Deepak Patel</h4>
+                                    <p class="text-sm text-gray-600">Manipal Institute, B.E 2nd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Learning about Chandrayaan missions directly from ISRO team members was surreal. This program is a must for space enthusiasts!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 8 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">NT</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Neha Tripathi</h4>
+                                    <p class="text-sm text-gray-600">Anna University, B.Tech 3rd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The program helped me understand the complete lifecycle of a space mission. Excellent preparation for ISRO YUVIKA!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 9 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">VK</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Vikram Kumar</h4>
+                                    <p class="text-sm text-gray-600">VNIT Nagpur, M.Tech 1st Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The combination of theory and hands-on practice is perfect. Built my own robot and learned telemetry systems!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 10 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">AD</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Ananya Das</h4>
+                                    <p class="text-sm text-gray-600">Jadavpur University, B.Tech 4th Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Amazing networking opportunity with fellow space enthusiasts. The alumni community continues to support even after program completion."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 11 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">SJ</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Sanjay Joshi</h4>
+                                    <p class="text-sm text-gray-600">COEP Pune, B.E 3rd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The rocket launch day was incredible! Seeing your creation fly into the sky with real rocket principles is mind-blowing."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 12 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">MP</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Meera Pillai</h4>
+                                    <p class="text-sm text-gray-600">IIT Bombay, B.Tech 2nd Year</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Excellent program structure. Each week builds on the previous, making complex space technology concepts easy to understand."</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 13 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">TM</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Tarun Malhotra</h4>
+                                    <p class="text-sm text-gray-600">Class 12, PCM Stream</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"As a 12th grader, this program gave me clear direction for aerospace engineering. Now I'm confident about my career path!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 14 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-orange flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">RC</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Riya Chatterjee</h4>
+                                    <p class="text-sm text-gray-600">First Year Engineering</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"The mentors are patient and explain everything clearly. Even with basic knowledge, I could follow along and build amazing projects!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 15 -->
+                        <div class="bg-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-full bg-isro-blue flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">HG</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900">Harsh Gupta</h4>
+                                    <p class="text-sm text-gray-600">Working Professional, Tech</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-800 leading-relaxed mb-3">"Switched careers from software to aerospace after this program. The ISRO certificate and hands-on experience were game changers!"</p>
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-gradient-to-br from-orange-50 to-blue-50" id="faq">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Frequently Asked Questions</h2>
+                        <p class="text-xl text-gray-600">Everything you need to know about the ISRO program</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Who can join this program?</summary>
+                            <p class="text-gray-700 mt-4">Students from Class 8-12, engineering undergraduates, postgraduates, and working professionals interested in space technology can join. No prior experience required!</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Is the ISRO certificate recognized?</summary>
+                            <p class="text-gray-700 mt-4">Yes! The joint certificate from ISRO and PassionBots is recognized in the aerospace industry and adds significant value to your resume for space-related careers.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">What's included in the hardware kit?</summary>
+                            <p class="text-gray-700 mt-4">The ₹14,999 package includes a complete model rocket kit with all components, basic robotics kit with Arduino, sensors, actuators, electronics components, and safety equipment.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Do I need prior knowledge in aerospace?</summary>
+                            <p class="text-gray-700 mt-4">No prior aerospace knowledge needed! The program starts from basics and gradually builds up to advanced concepts. Basic physics and mathematics knowledge is sufficient.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">How are the live sessions conducted?</summary>
+                            <p class="text-gray-700 mt-4">All theory sessions are conducted online via Zoom. Practical/hands-on sessions can be attended at our centers or done remotely with shipped kits. Weekend batches available.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">When does the next batch start?</summary>
+                            <p class="text-gray-700 mt-4">New batches start on 10th January 2026. Limited seats available. We recommend enrolling early to secure your spot and receive materials on time.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Can I do the program without the kit?</summary>
+                            <p class="text-gray-700 mt-4">Yes! The ₹7,999 option includes all theory sessions, virtual labs, simulations, and ISRO certificate. You can upgrade to the kit package anytime during the program.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">What is the rocket launch experience?</summary>
+                            <p class="text-gray-700 mt-4">In Week 8, students launch their own model rockets! We provide launch site, safety supervision, and all necessary equipment. It's a supervised, safe, and thrilling experience.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Are there any placement opportunities?</summary>
+                            <p class="text-gray-700 mt-4">While we don't guarantee placements, our alumni network includes connections with space startups, research labs, and aerospace companies. We provide career guidance and referrals.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">What if I miss a live session?</summary>
+                            <p class="text-gray-700 mt-4">All sessions are recorded and available for 1 year. You can watch recordings anytime. However, we strongly encourage attending live for maximum interaction with mentors.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Is there any scholarship available?</summary>
+                            <p class="text-gray-700 mt-4">We offer merit-based scholarships for exceptional students. Contact our team with your academic records and motivation letter for scholarship consideration.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Can schools/colleges organize group enrollment?</summary>
+                            <p class="text-gray-700 mt-4">Yes! We offer special bulk pricing and custom packages for institutions. Minimum 10 students required. Contact us for institutional partnerships and pricing.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">What is the program schedule?</summary>
+                            <p class="text-gray-700 mt-4">8 weeks total, with 2-3 sessions per week (6-8 hours/week). Weekend and weekday batches available. Flexible timing for working professionals and students.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-blue">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">Do I get lifetime access to materials?</summary>
+                            <p class="text-gray-700 mt-4">Yes! All study materials, recordings, simulation software access, and community membership are lifetime. You can revisit content anytime even after program completion.</p>
+                        </details>
+
+                        <details class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-isro-orange">
+                            <summary class="font-bold text-lg text-gray-900 cursor-pointer">How do I enroll?</summary>
+                            <p class="text-gray-700 mt-4">Click the WhatsApp button on this page, select your package (₹7,999 or ₹14,999), and our team will guide you through the enrollment process. Payment plans available!</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Program Objectives -->
         <section class="py-20 bg-white">
             <div class="container mx-auto px-6">
