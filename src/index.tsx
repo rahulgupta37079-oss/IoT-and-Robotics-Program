@@ -7158,35 +7158,35 @@ app.get('/isro-program', (c) => {
                             <div class="bg-white border-4 border-passion-yellow rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-all duration-300">
                                 <div class="bg-black text-center py-6 border-b-4 border-passion-yellow">
                                     <div class="text-2xl font-black text-white mb-2">Program Only</div>
-                                    <div class="text-sm text-gray-400">Without Hardware Kit</div>
+                                    <div class="text-sm text-gray-300">Without Hardware Kit</div>
                                 </div>
-                                <div class="p-8 text-center">
+                                <div class="p-8 text-center bg-white">
                                     <div class="text-6xl font-black text-passion-yellow mb-4">₹7,999</div>
-                                    <div class="text-gray-600 mb-6">Per Student</div>
+                                    <div class="text-gray-900 font-semibold mb-6">Per Student</div>
                                     <ul class="text-left space-y-3 mb-8">
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700">8-Week Complete Curriculum</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-medium">8-Week Complete Curriculum</span>
                                         </li>
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700">Online Theory Sessions</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-medium">Online Theory Sessions</span>
                                         </li>
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700">Student Workbook & Manuals</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-medium">Student Workbook & Manuals</span>
                                         </li>
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700">ISRO Joint Certificate</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-medium">ISRO Joint Certificate</span>
                                         </li>
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700">Project Evaluation Report</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-medium">Project Evaluation Report</span>
                                         </li>
-                                        <li class="flex items-start opacity-50">
-                                            <i class="fas fa-times text-red-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-500 line-through">Hardware Kits</span>
+                                        <li class="flex items-start opacity-60">
+                                            <i class="fas fa-times text-red-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-600 line-through font-medium">Hardware Kits</span>
                                         </li>
                                     </ul>
                                     <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20enroll%20in%20the%20ISRO%20Program%20(Without%20Kit%20-%20₹7,999).%20Please%20share%20details!" 
@@ -7204,35 +7204,35 @@ app.get('/isro-program', (c) => {
                                 </div>
                                 <div class="bg-black text-center py-6 border-b-4 border-passion-yellow">
                                     <div class="text-2xl font-black text-passion-yellow mb-2">Complete Program</div>
-                                    <div class="text-sm text-gray-400">With Full Hardware Kits</div>
+                                    <div class="text-sm text-gray-300">With Full Hardware Kits</div>
                                 </div>
                                 <div class="p-8 text-center bg-white">
                                     <div class="text-6xl font-black text-black mb-4">₹14,999</div>
-                                    <div class="text-gray-600 mb-6">Per Student</div>
+                                    <div class="text-gray-900 font-semibold mb-6">Per Student</div>
                                     <ul class="text-left space-y-3 mb-8">
                                         <li class="flex items-start">
-                                            <i class="fas fa-check text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-bold">Everything in Program Only, PLUS:</span>
+                                            <i class="fas fa-check text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-bold">Everything in Program Only, PLUS:</span>
                                         </li>
                                         <li class="flex items-start">
                                             <i class="fas fa-rocket text-isro-orange text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-semibold">Complete Model Rocket Kit</span>
+                                            <span class="text-gray-900 font-semibold">Complete Model Rocket Kit</span>
                                         </li>
                                         <li class="flex items-start">
                                             <i class="fas fa-robot text-isro-blue text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-semibold">Basic Robotics Kit</span>
+                                            <span class="text-gray-900 font-semibold">Basic Robotics Kit</span>
                                         </li>
                                         <li class="flex items-start">
                                             <i class="fas fa-tools text-isro-orange text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-semibold">Electronics Components</span>
+                                            <span class="text-gray-900 font-semibold">Electronics Components</span>
                                         </li>
                                         <li class="flex items-start">
                                             <i class="fas fa-rocket-launch text-isro-blue text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-semibold">Live Rocket Launch Experience</span>
+                                            <span class="text-gray-900 font-semibold">Live Rocket Launch Experience</span>
                                         </li>
                                         <li class="flex items-start">
-                                            <i class="fas fa-shield-alt text-green-500 text-xl mr-3 mt-1"></i>
-                                            <span class="text-gray-700 font-semibold">Safety Kit & Manual</span>
+                                            <i class="fas fa-shield-alt text-green-600 text-xl mr-3 mt-1"></i>
+                                            <span class="text-gray-900 font-semibold">Safety Kit & Manual</span>
                                         </li>
                                     </ul>
                                     <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20enroll%20in%20the%20ISRO%20Program%20(With%20Complete%20Kit%20-%20₹14,999).%20Please%20share%20details!" 
@@ -7244,8 +7244,8 @@ app.get('/isro-program', (c) => {
                             </div>
                         </div>
 
-                        <p class="text-gray-300 text-center mb-8">
-                            <i class="fas fa-info-circle mr-2"></i>Schools & Institutions: Contact for bulk pricing and custom packages
+                        <p class="text-white text-center mb-8 bg-black/30 backdrop-blur-sm rounded-lg p-4 max-w-3xl mx-auto">
+                            <i class="fas fa-info-circle text-passion-yellow mr-2"></i><span class="font-semibold">Schools & Institutions:</span> Contact for bulk pricing and custom packages
                         </p>
                     </div>
                 </div>
@@ -7257,55 +7257,55 @@ app.get('/isro-program', (c) => {
             <div class="container mx-auto px-6">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">Program Objectives</h2>
-                        <p class="text-xl text-gray-600">Building India's next generation of space scientists</p>
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Program Objectives</h2>
+                        <p class="text-xl text-gray-700 font-medium">Building India's next generation of space scientists</p>
                     </div>
 
                     <div class="grid md:grid-cols-2 gap-8">
-                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-passion-yellow rounded-xl p-8">
+                        <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 border-2 border-passion-yellow rounded-xl p-8 shadow-lg">
                             <div class="flex items-start">
                                 <div class="w-12 h-12 bg-isro-blue rounded-full flex items-center justify-center flex-shrink-0 mr-4">
                                     <i class="fas fa-satellite text-white text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-black mb-3">ISRO Mission Knowledge</h3>
-                                    <p class="text-gray-700">Learn about ISRO's PSLV, GSLV, Chandrayaan, Mangalyaan missions and understand India's space program</p>
+                                    <h3 class="text-2xl font-black mb-3 text-gray-900">ISRO Mission Knowledge</h3>
+                                    <p class="text-gray-800 font-medium">Learn about ISRO's PSLV, GSLV, Chandrayaan, Mangalyaan missions and understand India's space program</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-isro-orange rounded-xl p-8">
+                        <div class="bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-isro-orange rounded-xl p-8 shadow-lg">
                             <div class="flex items-start">
                                 <div class="w-12 h-12 bg-isro-orange rounded-full flex items-center justify-center flex-shrink-0 mr-4">
                                     <i class="fas fa-rocket text-white text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-black mb-3">Hands-On Rocketry Skills</h3>
-                                    <p class="text-gray-700">Build and launch model rockets, understand propulsion, aerodynamics, and recovery systems</p>
+                                    <h3 class="text-2xl font-black mb-3 text-gray-900">Hands-On Rocketry Skills</h3>
+                                    <p class="text-gray-800 font-medium">Build and launch model rockets, understand propulsion, aerodynamics, and recovery systems</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-isro-blue rounded-xl p-8">
+                        <div class="bg-gradient-to-br from-blue-100 to-blue-200 border-2 border-isro-blue rounded-xl p-8 shadow-lg">
                             <div class="flex items-start">
                                 <div class="w-12 h-12 bg-black rounded-full flex items-center justify-center flex-shrink-0 mr-4">
                                     <i class="fas fa-robot text-passion-yellow text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-black mb-3">Robotics & Electronics</h3>
-                                    <p class="text-gray-700">Master sensors, actuators, Arduino programming, and build space-inspired robotic systems</p>
+                                    <h3 class="text-2xl font-black mb-3 text-gray-900">Robotics & Electronics</h3>
+                                    <p class="text-gray-800 font-medium">Master sensors, actuators, Arduino programming, and build space-inspired robotic systems</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-passion-yellow rounded-xl p-8">
+                        <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 border-2 border-passion-yellow rounded-xl p-8 shadow-lg">
                             <div class="flex items-start">
                                 <div class="w-12 h-12 bg-isro-orange rounded-full flex items-center justify-center flex-shrink-0 mr-4">
                                     <i class="fas fa-trophy text-white text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-black mb-3">Career Preparation</h3>
-                                    <p class="text-gray-700">Get ready for ISRO YUVIKA, internships, STEM competitions, and engineering careers</p>
+                                    <h3 class="text-2xl font-black mb-3 text-gray-900">Career Preparation</h3>
+                                    <p class="text-gray-800 font-medium">Get ready for ISRO YUVIKA, internships, STEM competitions, and engineering careers</p>
                                 </div>
                             </div>
                         </div>
@@ -7413,30 +7413,30 @@ app.get('/isro-program', (c) => {
             <div class="container mx-auto px-6">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">Capstone Projects</h2>
-                        <p class="text-xl text-gray-600">Choose your final project and showcase your skills</p>
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">Capstone Projects</h2>
+                        <p class="text-xl text-gray-700 font-medium">Choose your final project and showcase your skills</p>
                     </div>
 
                     <div class="grid md:grid-cols-4 gap-6">
-                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-500 rounded-xl p-6 text-center">
+                        <div class="bg-gradient-to-br from-blue-100 to-blue-200 border-2 border-blue-600 rounded-xl p-6 text-center shadow-lg">
                             <div class="text-5xl mb-4">🚀</div>
-                            <h3 class="font-black text-xl mb-2">Model Rocket</h3>
-                            <p class="text-gray-600">Design & Launch</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Model Rocket</h3>
+                            <p class="text-gray-800 font-medium">Design & Launch</p>
                         </div>
-                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-500 rounded-xl p-6 text-center">
+                        <div class="bg-gradient-to-br from-orange-100 to-orange-200 border-2 border-orange-600 rounded-xl p-6 text-center shadow-lg">
                             <div class="text-5xl mb-4">🤖</div>
-                            <h3 class="font-black text-xl mb-2">Space Rover</h3>
-                            <p class="text-gray-600">Prototype Build</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Space Rover</h3>
+                            <p class="text-gray-800 font-medium">Prototype Build</p>
                         </div>
-                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-500 rounded-xl p-6 text-center">
+                        <div class="bg-gradient-to-br from-purple-100 to-purple-200 border-2 border-purple-600 rounded-xl p-6 text-center shadow-lg">
                             <div class="text-5xl mb-4">🛰️</div>
-                            <h3 class="font-black text-xl mb-2">Satellite Model</h3>
-                            <p class="text-gray-600">Subsystem Design</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Satellite Model</h3>
+                            <p class="text-gray-800 font-medium">Subsystem Design</p>
                         </div>
-                        <div class="bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-500 rounded-xl p-6 text-center">
+                        <div class="bg-gradient-to-br from-green-100 to-green-200 border-2 border-green-600 rounded-xl p-6 text-center shadow-lg">
                             <div class="text-5xl mb-4">📋</div>
-                            <h3 class="font-black text-xl mb-2">Mission Proposal</h3>
-                            <p class="text-gray-600">Your ISRO Mission</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Mission Proposal</h3>
+                            <p class="text-gray-800 font-medium">Your ISRO Mission</p>
                         </div>
                     </div>
                 </div>
@@ -7448,8 +7448,8 @@ app.get('/isro-program', (c) => {
             <div class="container mx-auto px-6">
                 <div class="max-w-5xl mx-auto">
                     <div class="text-center mb-16">
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">What You Get</h2>
-                        <p class="text-xl text-gray-600">Complete learning package</p>
+                        <h2 class="text-4xl font-black text-gray-900 mb-4">What You Get</h2>
+                        <p class="text-xl text-gray-700 font-medium">Complete learning package</p>
                     </div>
 
                     <div class="grid md:grid-cols-3 gap-8">
@@ -7457,48 +7457,48 @@ app.get('/isro-program', (c) => {
                             <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-rocket text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Model Rocket Kit</h3>
-                            <p class="text-gray-600">Complete rocket with all components</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Model Rocket Kit</h3>
+                            <p class="text-gray-800 font-medium">Complete rocket with all components</p>
                         </div>
 
                         <div class="bg-white rounded-xl shadow-lg p-8 text-center">
                             <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-robot text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Robotics Kit</h3>
-                            <p class="text-gray-600">Arduino-based robot components</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Robotics Kit</h3>
+                            <p class="text-gray-800 font-medium">Arduino-based robot components</p>
                         </div>
 
                         <div class="bg-white rounded-xl shadow-lg p-8 text-center">
                             <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-book text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Student Workbook</h3>
-                            <p class="text-gray-600">Manuals & study materials</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Student Workbook</h3>
+                            <p class="text-gray-800 font-medium">Manuals & study materials</p>
                         </div>
 
                         <div class="bg-white rounded-xl shadow-lg p-8 text-center">
                             <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-certificate text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Joint Certificate</h3>
-                            <p class="text-gray-600">ISRO + PassionBots certification</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Joint Certificate</h3>
+                            <p class="text-gray-800 font-medium">ISRO + PassionBots certification</p>
                         </div>
 
                         <div class="bg-white rounded-xl shadow-lg p-8 text-center">
                             <div class="w-16 h-16 bg-isro-blue rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-chart-bar text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Evaluation Report</h3>
-                            <p class="text-gray-600">Detailed project assessment</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Evaluation Report</h3>
+                            <p class="text-gray-800 font-medium">Detailed project assessment</p>
                         </div>
 
                         <div class="bg-white rounded-xl shadow-lg p-8 text-center">
                             <div class="w-16 h-16 bg-isro-orange rounded-full flex items-center justify-center mx-auto mb-4">
                                 <i class="fas fa-users text-white text-2xl"></i>
                             </div>
-                            <h3 class="font-black text-xl mb-2">Community Access</h3>
-                            <p class="text-gray-600">Alumni network & support</p>
+                            <h3 class="font-black text-xl mb-2 text-gray-900">Community Access</h3>
+                            <p class="text-gray-800 font-medium">Alumni network & support</p>
                         </div>
                     </div>
                 </div>
