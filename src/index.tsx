@@ -7069,20 +7069,17 @@ app.get('/isro-program', (c) => {
           .isro-bg {
             background: linear-gradient(135deg, #0a0e27 0%, #000000 100%);
           }
-          .stars {
-            background-image: 
-              radial-gradient(2px 2px at 20px 30px, #ffd700, transparent),
-              radial-gradient(2px 2px at 60px 70px, white, transparent),
-              radial-gradient(1px 1px at 50px 50px, #ffd700, transparent),
-              radial-gradient(1px 1px at 130px 80px, white, transparent),
-              radial-gradient(2px 2px at 90px 10px, #ffd700, transparent);
-            background-repeat: repeat;
-            background-size: 200px 200px;
-            animation: twinkle 3s ease-in-out infinite;
+          .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ff6600;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
           }
-          @keyframes twinkle {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
+          @keyframes spin {
+            to { transform: rotate(360deg); }
           }
         </style>
     </head>
@@ -7103,13 +7100,6 @@ app.get('/isro-program', (c) => {
 
         <!-- Hero Section -->
         <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-isro-blue via-blue-900 to-black pt-20">
-            <!-- 3D Rocket Animation Canvas -->
-            <div id="rocket-canvas-container" class="absolute inset-0 z-0"></div>
-            
-            <!-- Animated Background (Stars) -->
-            <div class="absolute inset-0 overflow-hidden opacity-20 z-1">
-                <div class="stars"></div>
-            </div>
             
             <div class="container mx-auto px-4 py-20 relative z-10">
                 <div class="max-w-7xl mx-auto">
@@ -7186,53 +7176,24 @@ app.get('/isro-program', (c) => {
                             </div>
                         </div>
                         
-                        <!-- Right Column: Interactive 3D Rocket Model -->
+                        <!-- Right Column: PSLV 3D Model -->
                         <div class="relative">
-                            <!-- 3D Rocket Model Container -->
-                            <div class="relative z-10 rounded-2xl overflow-hidden border-4 border-isro-orange shadow-2xl shadow-isro-orange/30 bg-gradient-to-b from-blue-950 via-blue-900 to-black">
-                                <!-- 3D Model Viewer -->
-                                <model-viewer
-                                    id="rocket-3d-model"
-                                    src="https://modelviewer.dev/shared-assets/models/RocketShip.glb"
-                                    alt="Interactive 3D Rocket Model"
-                                    camera-controls
-                                    auto-rotate
-                                    auto-rotate-delay="1000"
-                                    rotation-per-second="30deg"
-                                    interaction-prompt="auto"
-                                    ar
-                                    ar-modes="webxr scene-viewer quick-look"
-                                    environment-image="neutral"
-                                    shadow-intensity="1"
-                                    exposure="1.2"
-                                    camera-orbit="0deg 75deg 105%"
-                                    min-camera-orbit="auto auto 50%"
-                                    max-camera-orbit="auto auto 200%"
-                                    style="width: 100%; height: 600px; background: transparent;"
-                                    loading="eager"
-                                >
-                                    <!-- Loading Progress -->
-                                    <div slot="progress-bar" class="progress-bar">
-                                        <div class="update-bar"></div>
-                                    </div>
-                                    
-                                    <!-- AR Button -->
-                                    <button slot="ar-button" class="ar-button">
-                                        <i class="fas fa-mobile-alt mr-2"></i>View in AR
-                                    </button>
-                                    
-                                    <!-- Instructions Overlay -->
-                                    <div class="interaction-prompt">
-                                        <div class="text-center text-white p-4 bg-black/50 backdrop-blur-md rounded-lg">
-                                            <i class="fas fa-hand-pointer text-isro-orange text-2xl mb-2"></i>
-                                            <p class="text-sm font-semibold">Drag to Rotate • Pinch to Zoom</p>
-                                        </div>
-                                    </div>
-                                </model-viewer>
-                                
-                                <!-- Model Info Badge -->
-                                <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm font-semibold border-2 border-isro-orange/30">
-                                    <i class="fas fa-cube mr-2 text-isro-orange"></i>3D Interactive Model
+                            <!-- PSLV 3D Model Container -->
+                            <div id="pslv-model-container" class="relative z-10 rounded-2xl overflow-hidden border-4 border-isro-orange shadow-2xl shadow-isro-orange/30 bg-gradient-to-b from-blue-950 via-blue-900 to-black" style="width: 100%; height: 600px;">
+                                <!-- Three.js will render here -->
+                            </div>
+                            
+                            <!-- Model Info Badge -->
+                            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm font-semibold border-2 border-isro-orange/30">
+                                <i class="fas fa-rocket mr-2 text-isro-orange"></i>Real PSLV C2 Model
+                            </div>
+                            
+                            <!-- Loading Indicator -->
+                            <div id="pslv-loading" class="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm rounded-2xl">
+                                <div class="text-center text-white">
+                                    <div class="loader mb-4"></div>
+                                    <p class="text-lg font-semibold">Loading PSLV Model...</p>
+                                    <p class="text-sm text-gray-400">5.7 MB</p>
                                 </div>
                             </div>
                             
@@ -8381,15 +8342,8 @@ app.get('/isro-program', (c) => {
             </div>
         </footer>
 
-        <!-- Scroll Trigger for Rocket Animation -->
-        <div id="rocket-scroll-trigger" style="height: 400vh; position: relative; z-index: 2;"></div>
-
         <!-- Three.js Library -->
         <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-        
-        <!-- GSAP + ScrollTrigger -->
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
         
         <!-- GLTFLoader (ES Module via import map) -->
         <script type="importmap">
@@ -8401,16 +8355,14 @@ app.get('/isro-program', (c) => {
         }
         </script>
         
-        <!-- PSLV Rocket Animation Script -->
+        <!-- Load GLTFLoader -->
         <script type="module">
             import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-            
-            // Make GLTFLoader available globally
             THREE.GLTFLoader = GLTFLoader;
             
-            // Load the animation script
+            // Load PSLV viewer script
             const script = document.createElement('script');
-            script.src = '/static/rocket-animation-pslv-fixed.js';
+            script.src = '/static/pslv-viewer-bright.js';
             document.body.appendChild(script);
         </script>
     </body>
