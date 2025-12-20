@@ -8387,12 +8387,15 @@ app.get('/isro-program', (c) => {
         <!-- Three.js Library -->
         <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
         
+        <!-- GLTFLoader for 3D Models -->
+        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
+        
         <!-- GSAP + ScrollTrigger -->
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
         
-        <!-- Rocket Animation Script -->
-        <script src="/static/rocket-animation.js"></script>
+        <!-- PSLV Rocket Animation Script (Real 3D Model) -->
+        <script src="/static/rocket-animation-pslv.js"></script>
     </body>
     </html>
   `)
