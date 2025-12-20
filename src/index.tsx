@@ -7084,13 +7084,13 @@ app.get('/isro-program', (c) => {
     </head>
     <body class="bg-white">
         <!-- Navigation -->
-        <nav class="bg-black border-b-4 border-passion-yellow fixed w-full top-0 z-50">
+        <nav class="bg-white border-b-4 border-isro-orange fixed w-full top-0 z-50 shadow-lg">
             <div class="container mx-auto px-6 py-4">
                 <div class="flex items-center justify-between">
-                    <a href="/" class="text-2xl font-black text-white">
-                        <span class="text-white">Passion</span><span class="text-passion-yellow">Bots</span>
+                    <a href="/" class="text-2xl font-black">
+                        <span class="text-isro-blue">Passion</span><span class="text-isro-orange">Bots</span>
                     </a>
-                    <a href="/" class="text-white hover:text-passion-yellow transition-colors">
+                    <a href="/" class="text-gray-700 hover:text-isro-orange transition-colors font-semibold">
                         <i class="fas fa-arrow-left mr-2"></i>Back to Home
                     </a>
                 </div>
@@ -7098,7 +7098,7 @@ app.get('/isro-program', (c) => {
         </nav>
 
         <!-- Hero Section -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-black to-gray-900 pt-20">
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-isro-blue via-blue-900 to-black pt-20">
             <!-- Animated Background -->
             <div class="absolute inset-0 overflow-hidden opacity-30">
                 <div class="stars"></div>
@@ -7114,7 +7114,7 @@ app.get('/isro-program', (c) => {
                             </div>
                             <div class="text-2xl text-isro-orange font-black">×</div>
                             <div class="text-4xl font-black">
-                                <span class="text-white">Passion</span><span class="text-isro-orange">Bots</span>
+                                <span class="text-isro-orange">Passion</span><span class="text-white">Bots</span>
                             </div>
                         </div>
                         <div class="w-32 h-1 bg-isro-orange mx-auto"></div>
@@ -7236,7 +7236,7 @@ app.get('/isro-program', (c) => {
         </section>
 
         <!-- Pricing Section (Moved after hero) -->
-        <section class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 py-20" id="pricing">
+        <section class="bg-gradient-to-br from-isro-blue via-blue-900 to-black py-20" id="pricing">
             <div class="container mx-auto px-6">
                 <div class="max-w-6xl mx-auto">
                     <div class="text-center mb-16">
