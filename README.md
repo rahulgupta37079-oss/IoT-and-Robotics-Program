@@ -1,13 +1,15 @@
-# PassionBots - IoT & Robotics Internship Landing Page
+# PassionBots - Multi-Course Educational Platform
 
 ## Project Overview
-- **Name**: PassionBots - IoT & Robotics Internship + ROS 2 Nano Degree Landing Pages
-- **Goal**: Professional multi-course platform promoting PassionBots educational programs
-- **Design**: Premium black, yellow, and white color scheme with bold typography
+- **Name**: PassionBots - Professional Multi-Course Educational Platform
+- **Goal**: Comprehensive platform promoting PassionBots educational programs in collaboration with industry partners (ISRO, Anant Vega)
+- **Design**: Premium black, yellow, and orange color scheme with bold typography and space-themed elements
 - **Courses Offered**:
   - **IoT & Robotics Internship** (2 months, starts 10th January 2026)
   - **Drone Engineering Course** (8 weeks, FLYQ drone kit included)
-  - **ROS 2 Nano Degree** (11 modules, 100+ hours, starting 10th January 2026)
+  - **ROS 2 Micro Degree** (11 modules, 100+ hours, starting 10th January 2026) - *RENAMED from Nano Degree*
+  - **Model Rocketry Workshop** (3 days, ₹2,500, in collaboration with Anant Vega) - **NEW!**
+  - **ISRO × PassionBots Program** (8 weeks, Space Technology, Robotics & Rocketry) - **NEW!**
 - **Features**: 
   - Responsive hero sections with animated backgrounds
   - Unified global navigation menu across all pages
@@ -15,16 +17,19 @@
   - Multiple course landing pages with detailed curricula
   - Program benefits showcase with hover effects
   - WhatsApp integration for enrollment inquiries
+  - Shopping cart with discount system
   - Mobile-responsive design
 
 ## URLs
 - **Production (Cloudflare Pages)**: https://passionbots-internship.pages.dev
-- **Latest Deployment**: https://e2cbbce4.passionbots-internship.pages.dev
+- **Latest Deployment**: https://307f54b8.passionbots-internship.pages.dev
 - **IoT Internship**: https://passionbots-internship.pages.dev/
 - **Drone Course Overview**: https://passionbots-internship.pages.dev/drone-course
 - **Drone Curriculum**: https://passionbots-internship.pages.dev/drone-curriculum
-- **ROS 2 Course Overview**: https://passionbots-internship.pages.dev/ros2-course
-- **ROS 2 Curriculum**: https://passionbots-internship.pages.dev/ros2-curriculum
+- **ROS 2 Micro Degree Overview**: https://passionbots-internship.pages.dev/ros2-course
+- **ROS 2 Micro Degree Curriculum**: https://passionbots-internship.pages.dev/ros2-curriculum
+- **Model Rocketry Workshop**: https://passionbots-internship.pages.dev/model-rocketry 🚀 **NEW!**
+- **ISRO × PassionBots Program**: https://passionbots-internship.pages.dev/isro-program 🛰️ **NEW!**
 - **Admin Dashboard**: https://passionbots-internship.pages.dev/admin
 - **Analytics Dashboard**: https://passionbots-internship.pages.dev/admin/analytics
 - **Checkout Page**: https://passionbots-internship.pages.dev/checkout
@@ -907,8 +912,77 @@ webapp/
 - January 2026 dates reflected in all enrollment messages
 - Separate WhatsApp messages for IoT Internship and ROS 2 course
 
+### ✅ 🚀 Model Rocketry Workshop (NEW!)
+**3-Day Hands-On Workshop in Collaboration with Anant Vega**
+- **Duration**: 3 Full Days (Morning to Evening Sessions)
+- **Fee**: ₹2,500 per student (All-inclusive with kit)
+- **Kit Included**: Complete model rocket kit for each student
+- **Features**:
+  - Day 1: Foundations - Theory, Newton's Laws, Aerodynamics, Safety Protocols
+  - Day 2: Building - Hands-on rocket assembly, fins, parachute system
+  - Day 3: Launch! - Supervised group launches, data analysis, certification
+- **What Students Learn**:
+  - Rocket science fundamentals
+  - Hands-on rocket building
+  - Launch operations & safety
+  - Recovery systems
+  - Group activities & competitions
+- **Deliverables**:
+  - Complete model rocket kit
+  - Supervised launch experience
+  - Workshop completion certificate
+- **Page URL**: https://passionbots-internship.pages.dev/model-rocketry
+- **Partner**: Anant Vega | Dot Explorations Pvt. Ltd.
+
+### ✅ 🛰️ ISRO × PassionBots Program (NEW!)
+**2-Month Certificate Program in Space Technology, Robotics & Rocketry**
+- **Duration**: 8 Weeks (60-70 hours total)
+- **Format**: Hybrid (Online Theory + Offline Hands-On)
+- **Target Group**: Class 8-12, First-year Engineering, Space Enthusiasts
+- **Official Collaboration**: Joint Certificate with ISRO Outreach
+- **8-Week Curriculum**:
+  1. **Week 1**: Space Science & ISRO - History, missions, ethics
+  2. **Week 2**: Rocketry & Aerodynamics - Newton's laws, water rockets
+  3. **Week 3**: Rocket Propulsion - Propellants, ISRO systems
+  4. **Week 4**: Model Rocket Build - Assembly, parachute, recovery
+  5. **Week 5**: Space Robotics - ISRO rovers, sensors, Arduino
+  6. **Week 6**: Electronics & Coding - Embedded systems, telemetry
+  7. **Week 7**: Simulation & Planning - Trajectory, mission lifecycle
+  8. **Week 8**: Launch & Certification - Live launch, final projects
+- **Capstone Projects** (Choose One):
+  - Model Rocket Design & Launch
+  - Space Rover Prototype
+  - Satellite Subsystem Model
+  - Mission Proposal: "Design Your Own ISRO Mission"
+- **Deliverables**:
+  - Model Rocket Kit
+  - Robotics Kit (basic)
+  - Student Workbook & Manuals
+  - Joint Certificate of Completion (ISRO + PassionBots)
+  - Project Evaluation Report
+- **Program Objectives**:
+  - Introduce ISRO missions & space systems
+  - Build hands-on skills in rocketry & robotics
+  - Encourage innovation & problem-solving
+  - Prepare for ISRO YUVIKA, internships, STEM careers
+- **Outcomes for Students**:
+  - Strong foundation in space science & engineering
+  - Hands-on exposure to rocketry & robotics
+  - Portfolio-ready projects
+  - Increased eligibility for ISRO YUVIKA & STEM competitions
+- **Page URL**: https://passionbots-internship.pages.dev/isro-program
+- **Partner**: Indian Space Research Organisation (ISRO)
+- **Logo Integration**: Official ISRO logo displayed on program page
+
+### ✅ ROS 2 Micro Degree (Renamed)
+- **Previously**: ROS 2 Nano Degree
+- **Now**: ROS 2 Micro Degree
+- All references updated across the website
+- Navigation menus updated with new name
+- Same 11-module curriculum (100+ hours)
+
 ## Last Updated
-December 17, 2025
+December 20, 2025
 
 ---
 
