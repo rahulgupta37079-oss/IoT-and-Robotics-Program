@@ -8387,15 +8387,32 @@ app.get('/isro-program', (c) => {
         <!-- Three.js Library -->
         <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
         
-        <!-- GLTFLoader for 3D Models -->
-        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/loaders/GLTFLoader.js"></script>
-        
         <!-- GSAP + ScrollTrigger -->
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
         
-        <!-- PSLV Rocket Animation Script (Real 3D Model) -->
-        <script src="/static/rocket-animation-pslv.js"></script>
+        <!-- GLTFLoader (ES Module via import map) -->
+        <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+        </script>
+        
+        <!-- PSLV Rocket Animation Script -->
+        <script type="module">
+            import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+            
+            // Make GLTFLoader available globally
+            THREE.GLTFLoader = GLTFLoader;
+            
+            // Load the animation script
+            const script = document.createElement('script');
+            script.src = '/static/rocket-animation-pslv-fixed.js';
+            document.body.appendChild(script);
+        </script>
     </body>
     </html>
   `)
