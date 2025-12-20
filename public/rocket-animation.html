@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photorealistic Rocket Launch Animation - Three.js + GSAP</title>
+    <title>ISRO Rocket Launch Animation - Photorealistic 3D</title>
     <style>
         * {
             margin: 0;
@@ -13,84 +13,66 @@
 
         body {
             font-family: 'Arial', sans-serif;
-            overflow-x: hidden;
             background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animation Container */
+        #rocket-animation-container {
+            position: relative;
+            width: 100%;
+            height: 400vh; /* Extended height for scroll animation */
+            background: linear-gradient(to bottom, 
+                #000814 0%, 
+                #001d3d 25%, 
+                #003566 50%, 
+                #ffc300 75%, 
+                #000814 100%
+            );
         }
 
         /* Three.js Canvas Container */
         #canvas-container {
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
             width: 100%;
             height: 100vh;
-            z-index: 1;
+            overflow: hidden;
         }
 
-        canvas {
-            display: block;
+        #rocket-canvas {
             width: 100%;
             height: 100%;
-        }
-
-        /* Scroll Content */
-        .scroll-content {
-            position: relative;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .section {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .section h1 {
-            font-size: 4rem;
-            font-weight: 900;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
-            pointer-events: auto;
-        }
-
-        .section p {
-            font-size: 1.5rem;
-            margin-top: 1rem;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
-            pointer-events: auto;
+            display: block;
         }
 
         /* Loading Screen */
-        #loading {
+        #loading-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100vh;
-            background: linear-gradient(135deg, #0d47a1 0%, #000 100%);
+            height: 100%;
+            background: linear-gradient(135deg, #0d47a1, #ff6600);
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             z-index: 9999;
-            color: white;
             transition: opacity 0.5s ease;
         }
 
-        #loading.hidden {
+        #loading-screen.hidden {
             opacity: 0;
             pointer-events: none;
         }
 
-        .loader {
-            width: 50px;
-            height: 50px;
-            border: 5px solid #ff6600;
-            border-top-color: transparent;
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -99,535 +81,167 @@
             to { transform: rotate(360deg); }
         }
 
-        #loading-text {
-            margin-top: 1rem;
-            font-size: 1.2rem;
+        .loading-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #fff;
             font-weight: 600;
         }
 
-        /* Instructions */
-        .instructions {
-            position: fixed;
-            bottom: 2rem;
+        /* Scroll Instructions */
+        .scroll-instructions {
+            position: absolute;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 3;
-            background: rgba(0,0,0,0.7);
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            color: white;
-            font-size: 1rem;
-            backdrop-filter: blur(10px);
-            animation: bounce 2s ease-in-out infinite;
+            text-align: center;
+            z-index: 10;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .scroll-instructions p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ffc300;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .scroll-arrow {
+            font-size: 30px;
+            color: #ffc300;
+            animation: bounce 1.5s ease-in-out infinite;
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(-10px); }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
         }
 
+        /* Info Overlay */
+        .launch-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(13, 71, 161, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6600;
+            max-width: 300px;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        .launch-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ffc300;
+        }
+
+        .launch-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #fff;
+        }
+
+        /* Launch Status */
+        #launch-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 2px solid #ff6600;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        #launch-status .status-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffc300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
         @media (max-width: 768px) {
-            .section h1 { font-size: 2.5rem; }
-            .section p { font-size: 1.2rem; }
+            .launch-info {
+                top: 10px;
+                left: 10px;
+                padding: 15px;
+                max-width: 250px;
+            }
+
+            .launch-info h3 {
+                font-size: 16px;
+            }
+
+            .launch-info p {
+                font-size: 12px;
+            }
+
+            #launch-status {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            #launch-status .status-text {
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 <body>
     <!-- Loading Screen -->
-    <div id="loading">
-        <div class="loader"></div>
-        <p id="loading-text">Loading Rocket...</p>
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading Rocket Launch Experience...</p>
     </div>
 
-    <!-- Three.js Canvas -->
-    <div id="canvas-container"></div>
-
-    <!-- Scroll Instructions -->
-    <div class="instructions">
-        <i style="font-size: 1.5rem;">⬇️</i> Scroll to Launch
-    </div>
-
-    <!-- Scroll Content for Animation Trigger -->
-    <div class="scroll-content">
-        <div class="section">
-            <div>
-                <h1>🚀 ISRO Space Program</h1>
-                <p>Scroll down to witness the launch</p>
-            </div>
-        </div>
-        <div class="section">
-            <div>
-                <h1>Ignition Phase</h1>
-                <p>Rocket engines firing up...</p>
-            </div>
-        </div>
-        <div class="section">
-            <div>
-                <h1>Liftoff!</h1>
-                <p>Breaking free from Earth's gravity</p>
-            </div>
-        </div>
-        <div class="section">
-            <div>
-                <h1>Ascending</h1>
-                <p>Reaching for the stars</p>
-            </div>
-        </div>
-        <div class="section">
-            <div>
-                <h1>Mission Success</h1>
-                <p>Join the ISRO Space Technology Program</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Three.js -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    <!-- GSAP + ScrollTrigger -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-
-    <script>
-        // ========================================
-        // PHOTOREALISTIC ROCKET LAUNCH ANIMATION
-        // Three.js + GSAP ScrollTrigger
-        // ========================================
-
-        let scene, camera, renderer, rocket, launchPad, particles;
-        let fireParticles = [];
-        let smokeParticles = [];
-        let scrollProgress = 0;
-
-        // Initialize Three.js Scene
-        function init() {
-            // Scene
-            scene = new THREE.Scene();
-            scene.fog = new THREE.Fog(0x87CEEB, 50, 300);
-
-            // Camera
-            camera = new THREE.PerspectiveCamera(
-                60,
-                window.innerWidth / window.innerHeight,
-                0.1,
-                1000
-            );
-            camera.position.set(0, 5, 30);
-            camera.lookAt(0, 0, 0);
-
-            // Renderer
-            renderer = new THREE.WebGLRenderer({ 
-                antialias: true,
-                alpha: false 
-            });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(window.devicePixelRatio);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.2;
-            document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-            // Lighting
-            createLighting();
-
-            // Sky and Environment
-            createSky();
-
-            // Launch Pad
-            createLaunchPad();
-
-            // Rocket
-            createRocket();
-
-            // Particle Systems
-            createParticleSystems();
-
-            // Animation Loop
-            animate();
-
-            // Setup Scroll Animation
-            setupScrollAnimation();
-
-            // Hide loading screen
-            setTimeout(() => {
-                document.getElementById('loading').classList.add('hidden');
-            }, 1000);
-
-            // Handle window resize
-            window.addEventListener('resize', onWindowResize);
-        }
-
-        // Create Realistic Lighting
-        function createLighting() {
-            // Ambient Light
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
-            scene.add(ambientLight);
-
-            // Directional Light (Sun)
-            const sunLight = new THREE.DirectionalLight(0xffffff, 1.2);
-            sunLight.position.set(50, 100, 50);
-            sunLight.castShadow = true;
-            sunLight.shadow.camera.left = -50;
-            sunLight.shadow.camera.right = 50;
-            sunLight.shadow.camera.top = 50;
-            sunLight.shadow.camera.bottom = -50;
-            sunLight.shadow.mapSize.width = 2048;
-            sunLight.shadow.mapSize.height = 2048;
-            scene.add(sunLight);
-
-            // Hemisphere Light (Sky)
-            const hemiLight = new THREE.HemisphereLight(0x87CEEB, 0x8B7355, 0.5);
-            scene.add(hemiLight);
-        }
-
-        // Create Sky
-        function createSky() {
-            // Gradient Sky
-            const skyGeometry = new THREE.SphereGeometry(500, 32, 32);
-            const skyMaterial = new THREE.ShaderMaterial({
-                uniforms: {
-                    topColor: { value: new THREE.Color(0x0077ff) },
-                    bottomColor: { value: new THREE.Color(0x89b2eb) },
-                    offset: { value: 33 },
-                    exponent: { value: 0.6 }
-                },
-                vertexShader: `
-                    varying vec3 vWorldPosition;
-                    void main() {
-                        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-                        vWorldPosition = worldPosition.xyz;
-                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                    }
-                `,
-                fragmentShader: `
-                    uniform vec3 topColor;
-                    uniform vec3 bottomColor;
-                    uniform float offset;
-                    uniform float exponent;
-                    varying vec3 vWorldPosition;
-                    void main() {
-                        float h = normalize(vWorldPosition + offset).y;
-                        gl_FragColor = vec4(mix(bottomColor, topColor, max(pow(max(h, 0.0), exponent), 0.0)), 1.0);
-                    }
-                `,
-                side: THREE.BackSide
-            });
-            const sky = new THREE.Mesh(skyGeometry, skyMaterial);
-            scene.add(sky);
-        }
-
-        // Create Launch Pad
-        function createLaunchPad() {
-            const padGroup = new THREE.Group();
-
-            // Base Platform
-            const baseGeometry = new THREE.BoxGeometry(15, 1, 15);
-            const baseMaterial = new THREE.MeshStandardMaterial({
-                color: 0x555555,
-                metalness: 0.7,
-                roughness: 0.3
-            });
-            const base = new THREE.Mesh(baseGeometry, baseMaterial);
-            base.position.y = -0.5;
-            base.castShadow = true;
-            base.receiveShadow = true;
-            padGroup.add(base);
-
-            // Support Towers (4 corners)
-            const towerGeometry = new THREE.BoxGeometry(0.5, 20, 0.5);
-            const towerMaterial = new THREE.MeshStandardMaterial({
-                color: 0xcccccc,
-                metalness: 0.9,
-                roughness: 0.2
-            });
-
-            const positions = [
-                [-5, 10, -5],
-                [5, 10, -5],
-                [-5, 10, 5],
-                [5, 10, 5]
-            ];
-
-            positions.forEach(pos => {
-                const tower = new THREE.Mesh(towerGeometry, towerMaterial);
-                tower.position.set(...pos);
-                tower.castShadow = true;
-                padGroup.add(tower);
-            });
-
-            // Ground
-            const groundGeometry = new THREE.PlaneGeometry(200, 200);
-            const groundMaterial = new THREE.MeshStandardMaterial({
-                color: 0x8B7355,
-                roughness: 0.9,
-                metalness: 0.1
-            });
-            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
-            ground.rotation.x = -Math.PI / 2;
-            ground.position.y = -1;
-            ground.receiveShadow = true;
-            padGroup.add(ground);
-
-            launchPad = padGroup;
-            scene.add(launchPad);
-        }
-
-        // Create Rocket
-        function createRocket() {
-            const rocketGroup = new THREE.Group();
-
-            // Rocket Body (Cylinder)
-            const bodyGeometry = new THREE.CylinderGeometry(0.8, 0.8, 12, 32);
-            const bodyMaterial = new THREE.MeshStandardMaterial({
-                color: 0xf0f0f0,
-                metalness: 0.8,
-                roughness: 0.2
-            });
-            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
-            body.castShadow = true;
-            rocketGroup.add(body);
-
-            // Nose Cone
-            const noseGeometry = new THREE.ConeGeometry(0.8, 3, 32);
-            const noseMaterial = new THREE.MeshStandardMaterial({
-                color: 0xff6600,
-                metalness: 0.6,
-                roughness: 0.3
-            });
-            const nose = new THREE.Mesh(noseGeometry, noseMaterial);
-            nose.position.y = 7.5;
-            nose.castShadow = true;
-            rocketGroup.add(nose);
-
-            // Engine Nozzle
-            const nozzleGeometry = new THREE.CylinderGeometry(0.5, 1, 2, 32);
-            const nozzleMaterial = new THREE.MeshStandardMaterial({
-                color: 0x222222,
-                metalness: 0.9,
-                roughness: 0.1
-            });
-            const nozzle = new THREE.Mesh(nozzleGeometry, nozzleMaterial);
-            nozzle.position.y = -7;
-            nozzle.castShadow = true;
-            rocketGroup.add(nozzle);
-
-            // Fins (3)
-            const finGeometry = new THREE.BoxGeometry(0.1, 3, 2);
-            const finMaterial = new THREE.MeshStandardMaterial({
-                color: 0xcccccc,
-                metalness: 0.7,
-                roughness: 0.3
-            });
-
-            for (let i = 0; i < 3; i++) {
-                const fin = new THREE.Mesh(finGeometry, finMaterial);
-                const angle = (i / 3) * Math.PI * 2;
-                fin.position.x = Math.cos(angle) * 1;
-                fin.position.z = Math.sin(angle) * 1;
-                fin.position.y = -5;
-                fin.rotation.y = angle;
-                fin.castShadow = true;
-                rocketGroup.add(fin);
-            }
-
-            // Position rocket on launch pad
-            rocketGroup.position.y = 7;
+    <!-- Rocket Animation Container -->
+    <div id="rocket-animation-container">
+        <!-- Three.js Canvas -->
+        <div id="canvas-container">
+            <canvas id="rocket-canvas"></canvas>
             
-            rocket = rocketGroup;
-            scene.add(rocket);
-        }
+            <!-- Launch Info -->
+            <div class="launch-info">
+                <h3>🚀 ISRO Launch Mission</h3>
+                <p>Experience a photorealistic rocket launch. Scroll down to ignite engines and watch the rocket ascend to space.</p>
+            </div>
 
-        // Create Particle Systems for Fire and Smoke
-        function createParticleSystems() {
-            // Fire Particles
-            const fireGeometry = new THREE.BufferGeometry();
-            const fireCount = 500;
-            const firePositions = new Float32Array(fireCount * 3);
+            <!-- Launch Status -->
+            <div id="launch-status">
+                <div class="status-text">PRE-LAUNCH</div>
+            </div>
 
-            for (let i = 0; i < fireCount * 3; i += 3) {
-                firePositions[i] = (Math.random() - 0.5) * 2;
-                firePositions[i + 1] = Math.random() * -5;
-                firePositions[i + 2] = (Math.random() - 0.5) * 2;
-            }
+            <!-- Scroll Instructions -->
+            <div class="scroll-instructions">
+                <p>Scroll Down to Launch</p>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+    </div>
 
-            fireGeometry.setAttribute('position', new THREE.BufferAttribute(firePositions, 3));
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-            const fireMaterial = new THREE.PointsMaterial({
-                color: 0xff6600,
-                size: 0.3,
-                transparent: true,
-                opacity: 0.8,
-                blending: THREE.AdditiveBlending
-            });
+    <!-- GLTFLoader for 3D Models -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 
-            const fire = new THREE.Points(fireGeometry, fireMaterial);
-            fire.position.y = rocket.position.y - 8;
-            fire.visible = false;
-            scene.add(fire);
-            fireParticles.push(fire);
-
-            // Smoke Particles
-            const smokeGeometry = new THREE.BufferGeometry();
-            const smokeCount = 300;
-            const smokePositions = new Float32Array(smokeCount * 3);
-
-            for (let i = 0; i < smokeCount * 3; i += 3) {
-                smokePositions[i] = (Math.random() - 0.5) * 3;
-                smokePositions[i + 1] = Math.random() * -8;
-                smokePositions[i + 2] = (Math.random() - 0.5) * 3;
-            }
-
-            smokeGeometry.setAttribute('position', new THREE.BufferAttribute(smokePositions, 3));
-
-            const smokeMaterial = new THREE.PointsMaterial({
-                color: 0xaaaaaa,
-                size: 0.5,
-                transparent: true,
-                opacity: 0.6,
-                blending: THREE.NormalBlending
-            });
-
-            const smoke = new THREE.Points(smokeGeometry, smokeMaterial);
-            smoke.position.y = rocket.position.y - 9;
-            smoke.visible = false;
-            scene.add(smoke);
-            smokeParticles.push(smoke);
-        }
-
-        // Setup Scroll-Based Animation with GSAP
-        function setupScrollAnimation() {
-            gsap.registerPlugin(ScrollTrigger);
-
-            // Animate rocket launch based on scroll
-            gsap.timeline({
-                scrollTrigger: {
-                    trigger: '.scroll-content',
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1,
-                    onUpdate: (self) => {
-                        scrollProgress = self.progress;
-                        updateRocketLaunch(scrollProgress);
-                    }
-                }
-            });
-        }
-
-        // Update Rocket Launch Animation
-        function updateRocketLaunch(progress) {
-            // Phase 1: Ignition (0 - 0.2)
-            if (progress < 0.2) {
-                const ignitionProgress = progress / 0.2;
-                
-                // Show particles
-                fireParticles.forEach(fire => {
-                    fire.visible = true;
-                    fire.material.opacity = ignitionProgress * 0.8;
-                });
-                smokeParticles.forEach(smoke => {
-                    smoke.visible = true;
-                    smoke.material.opacity = ignitionProgress * 0.6;
-                });
-
-                // Add light flicker
-                scene.fog.density = 0.001 + (Math.random() * 0.002 * ignitionProgress);
-            }
-
-            // Phase 2: Liftoff (0.2 - 0.8)
-            if (progress >= 0.2 && progress <= 0.8) {
-                const liftoffProgress = (progress - 0.2) / 0.6;
-                
-                // Rocket ascends
-                rocket.position.y = 7 + (liftoffProgress * 100);
-
-                // Particles follow rocket
-                fireParticles.forEach(fire => {
-                    fire.position.y = rocket.position.y - 8;
-                });
-                smokeParticles.forEach(smoke => {
-                    smoke.position.y = rocket.position.y - 9;
-                });
-
-                // Camera follows rocket
-                camera.position.y = 5 + (liftoffProgress * 30);
-                camera.lookAt(0, rocket.position.y, 0);
-
-                // Sky changes to space
-                scene.fog.near = 50 + (liftoffProgress * 200);
-                scene.fog.far = 300 + (liftoffProgress * 500);
-            }
-
-            // Phase 3: Space (0.8 - 1.0)
-            if (progress > 0.8) {
-                const spaceProgress = (progress - 0.8) / 0.2;
-
-                // Fade out particles
-                fireParticles.forEach(fire => {
-                    fire.visible = false;
-                });
-                smokeParticles.forEach(smoke => {
-                    smoke.material.opacity = 0.6 * (1 - spaceProgress);
-                });
-
-                // Rocket continues upward
-                rocket.position.y = 107 + (spaceProgress * 50);
-
-                // Camera continues following
-                camera.position.y = 35 + (spaceProgress * 20);
-                camera.lookAt(0, rocket.position.y, 0);
-
-                // Space background
-                scene.fog.color.setHex(0x000011);
-            }
-        }
-
-        // Animation Loop
-        function animate() {
-            requestAnimationFrame(animate);
-
-            // Animate particles
-            fireParticles.forEach(fire => {
-                if (fire.visible) {
-                    const positions = fire.geometry.attributes.position.array;
-                    for (let i = 0; i < positions.length; i += 3) {
-                        positions[i + 1] -= 0.1; // Move down
-                        if (positions[i + 1] < -5) {
-                            positions[i + 1] = 0;
-                        }
-                    }
-                    fire.geometry.attributes.position.needsUpdate = true;
-                    fire.rotation.y += 0.01;
-                }
-            });
-
-            smokeParticles.forEach(smoke => {
-                if (smoke.visible) {
-                    const positions = smoke.geometry.attributes.position.array;
-                    for (let i = 0; i < positions.length; i += 3) {
-                        positions[i + 1] -= 0.05; // Move down slower
-                        positions[i] += (Math.random() - 0.5) * 0.02; // Drift
-                        positions[i + 2] += (Math.random() - 0.5) * 0.02;
-                        if (positions[i + 1] < -8) {
-                            positions[i + 1] = 0;
-                        }
-                    }
-                    smoke.geometry.attributes.position.needsUpdate = true;
-                    smoke.rotation.y -= 0.005;
-                }
-            });
-
-            renderer.render(scene, camera);
-        }
-
-        // Handle Window Resize
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-
-        // Start Application
-        init();
-    </script>
+    <!-- Main Animation Script -->
+    <script src="/static/rocket-animation.js"></script>
 </body>
 </html>
