@@ -7035,6 +7035,259 @@ app.get('/model-rocketry', (c) => {
   `)
 })
 
+// ISRO Rocket Launch Animation
+app.get('/rocket-animation', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISRO Rocket Launch Animation - Photorealistic 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animation Container */
+        #rocket-animation-container {
+            position: relative;
+            width: 100%;
+            height: 400vh; /* Extended height for scroll animation */
+            background: linear-gradient(to bottom, 
+                #000814 0%, 
+                #001d3d 25%, 
+                #003566 50%, 
+                #ffc300 75%, 
+                #000814 100%
+            );
+        }
+
+        /* Three.js Canvas Container */
+        #canvas-container {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #rocket-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d47a1, #ff6600);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Scroll Instructions */
+        .scroll-instructions {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .scroll-instructions p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #ffc300;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .scroll-arrow {
+            font-size: 30px;
+            color: #ffc300;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Info Overlay */
+        .launch-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(13, 71, 161, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6600;
+            max-width: 300px;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        .launch-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #ffc300;
+        }
+
+        .launch-info p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #fff;
+        }
+
+        /* Launch Status */
+        #launch-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 2px solid #ff6600;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        #launch-status .status-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffc300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .launch-info {
+                top: 10px;
+                left: 10px;
+                padding: 15px;
+                max-width: 250px;
+            }
+
+            .launch-info h3 {
+                font-size: 16px;
+            }
+
+            .launch-info p {
+                font-size: 12px;
+            }
+
+            #launch-status {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+
+            #launch-status .status-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading Rocket Launch Experience...</p>
+    </div>
+
+    <!-- Rocket Animation Container -->
+    <div id="rocket-animation-container">
+        <!-- Three.js Canvas -->
+        <div id="canvas-container">
+            <canvas id="rocket-canvas"></canvas>
+            
+            <!-- Launch Info -->
+            <div class="launch-info">
+                <h3>🚀 ISRO Launch Mission</h3>
+                <p>Experience a photorealistic rocket launch. Scroll down to ignite engines and watch the rocket ascend to space.</p>
+            </div>
+
+            <!-- Launch Status -->
+            <div id="launch-status">
+                <div class="status-text">PRE-LAUNCH</div>
+            </div>
+
+            <!-- Scroll Instructions -->
+            <div class="scroll-instructions">
+                <p>Scroll Down to Launch</p>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP and ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- GLTFLoader for 3D Models -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <!-- Main Animation Script -->
+    <script src="/static/rocket-animation.js"></script>
+</body>
+</html>
+  `)
+})
+
 // ISRO × PassionBots Certificate Program
 app.get('/isro-program', (c) => {
   return c.html(`
