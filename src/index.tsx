@@ -7046,9 +7046,6 @@ app.get('/isro-program', (c) => {
         <title>ISRO × PassionBots | 2-Month Space Technology & Robotics Program</title>
         <meta name="description" content="Official ISRO collaboration program - 8-week certificate course in Space Technology, Robotics & Rocketry. Hybrid learning with hands-on projects.">
         
-        <!-- Google Model Viewer for 3D Models -->
-        <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
-        
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
         <script>
@@ -7176,25 +7173,14 @@ app.get('/isro-program', (c) => {
                             </div>
                         </div>
                         
-                        <!-- Right Column: PSLV 3D Model -->
+                        <!-- Right Column: Real Rocket Launch Photo (4K Quality) -->
                         <div class="relative">
-                            <!-- PSLV 3D Model Container -->
-                            <div id="pslv-model-container" class="relative z-10 rounded-2xl overflow-hidden border-4 border-isro-orange shadow-2xl shadow-isro-orange/30 bg-gradient-to-b from-blue-950 via-blue-900 to-black" style="width: 100%; height: 600px;">
-                                <!-- Three.js will render here -->
-                            </div>
-                            
-                            <!-- Model Info Badge -->
-                            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm font-semibold border-2 border-isro-orange/30">
-                                <i class="fas fa-rocket mr-2 text-isro-orange"></i>Real PSLV C2 Model
-                            </div>
-                            
-                            <!-- Loading Indicator -->
-                            <div id="pslv-loading" class="absolute inset-0 flex items-center justify-center bg-black/80 backdrop-blur-sm rounded-2xl">
-                                <div class="text-center text-white">
-                                    <div class="loader mb-4"></div>
-                                    <p class="text-lg font-semibold">Loading PSLV Model...</p>
-                                    <p class="text-sm text-gray-400">5.7 MB</p>
-                                </div>
+                            <div class="relative z-10 rounded-2xl overflow-hidden border-4 border-isro-orange shadow-2xl shadow-isro-orange/30 bg-black">
+                                <!-- Real Rocket Launch Photo - High Resolution -->
+                                <img src="https://sspark.genspark.ai/cfimages?u1=nnWWSZcWx5OrSakTksK2zNlMdpmr%2BgOhjttCLqpS04D%2FcPVqg7UXjTq2AR04jHxNDqHOSi3qb8csuogIeW1KHKA9LrPHju4%3D&u2=7UWY2F7FUvfqw%2BSd&width=2560" 
+                                     alt="Real Rocket Launch - 4K Quality" 
+                                     class="w-full h-auto object-cover"
+                                     loading="lazy" />
                             </div>
                             
                             <!-- Floating Badge -->
@@ -7212,66 +7198,8 @@ app.get('/isro-program', (c) => {
                             </div>
                         </div>
                         
-                        <!-- Model Viewer Styles -->
+                        <!-- Float Animation Style -->
                         <style>
-                            model-viewer {
-                                --progress-bar-color: #ff6600;
-                                --progress-bar-height: 4px;
-                            }
-                            
-                            .progress-bar {
-                                display: block;
-                                width: 100%;
-                                height: 4px;
-                                background-color: rgba(255, 255, 255, 0.2);
-                                position: absolute;
-                                bottom: 0;
-                                left: 0;
-                            }
-                            
-                            .update-bar {
-                                height: 100%;
-                                background-color: #ff6600;
-                                width: 0%;
-                                transition: width 0.3s;
-                            }
-                            
-                            .ar-button {
-                                position: absolute;
-                                bottom: 16px;
-                                left: 50%;
-                                transform: translateX(-50%);
-                                background: #ff6600;
-                                color: white;
-                                padding: 12px 24px;
-                                border-radius: 999px;
-                                border: none;
-                                font-weight: 700;
-                                cursor: pointer;
-                                transition: all 0.3s;
-                                z-index: 10;
-                            }
-                            
-                            .ar-button:hover {
-                                background: #ff8833;
-                                transform: translateX(-50%) scale(1.05);
-                            }
-                            
-                            .interaction-prompt {
-                                position: absolute;
-                                bottom: 80px;
-                                left: 50%;
-                                transform: translateX(-50%);
-                                animation: fadeInOut 3s ease-in-out infinite;
-                                pointer-events: none;
-                            }
-                            
-                            @keyframes fadeInOut {
-                                0%, 100% { opacity: 0; }
-                                 20%, 80% { opacity: 1; }
-                            }
-                            
-                            /* Auto-rotate animation */
                             @keyframes float {
                                 0%, 100% { transform: translateY(0px) rotate(3deg); }
                                 50% { transform: translateY(-10px) rotate(3deg); }
