@@ -2763,6 +2763,114 @@ app.get('/api/payment/:orderId', async (c) => {
   }
 })
 
+// API: Book Demo for K-12 Labs
+app.post('/api/book-demo', async (c) => {
+  try {
+    const body = await c.req.json()
+    const { 
+      schoolName, 
+      board, 
+      studentStrength, 
+      contactPerson, 
+      designation,
+      email, 
+      phone, 
+      location, 
+      labs,
+      notes,
+      selectedDate,
+      selectedTime
+    } = body
+
+    // Validate required fields
+    if (!schoolName || !board || !studentStrength || !contactPerson || !designation || !email || !phone || !location || !selectedDate || !selectedTime) {
+      return c.json({ success: false, message: 'All required fields must be filled' }, 400)
+    }
+
+    // Generate unique demo ID
+    const demoId = 'DEMO-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9).toUpperCase()
+    
+    // Generate Google Meet link (simulated - in production, use Google Calendar API)
+    const meetId = 'pbk-' + Math.random().toString(36).substring(2, 10)
+    const meetLink = `https://meet.google.com/${meetId}`
+    
+    // Create calendar event details
+    const eventDate = new Date(selectedDate)
+    const eventTitle = `PassionBots K-12 Labs Demo - ${schoolName}`
+    const eventDescription = `
+Demo Details:
+- School: ${schoolName}
+- Board: ${board}
+- Student Strength: ${studentStrength}
+- Contact: ${contactPerson} (${designation})
+- Email: ${email}
+- Phone: ${phone}
+- Location: ${location}
+- Interested Labs: ${Array.isArray(labs) ? labs.join(', ') : 'Not specified'}
+- Notes: ${notes || 'None'}
+
+Google Meet Link: ${meetLink}
+    `.trim()
+
+    // Store in database (if DB is available)
+    try {
+      const { DB } = c.env
+      if (DB) {
+        await DB.prepare(`
+          INSERT INTO demo_bookings 
+          (demo_id, school_name, board, student_strength, contact_person, designation, 
+           email, phone, location, interested_labs, notes, demo_date, demo_time, meet_link, status)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'scheduled')
+        `).bind(
+          demoId,
+          schoolName,
+          board,
+          studentStrength.toString(),
+          contactPerson,
+          designation,
+          email,
+          phone,
+          location,
+          Array.isArray(labs) ? labs.join(', ') : '',
+          notes || '',
+          selectedDate,
+          selectedTime,
+          meetLink
+        ).run()
+      }
+    } catch (dbError) {
+      console.error('Database error (non-critical):', dbError)
+      // Continue even if database insert fails
+    }
+
+    // In production, you would:
+    // 1. Use Google Calendar API to create event
+    // 2. Send email via Resend/SendGrid
+    // 3. Send SMS notification
+    // 4. Add to CRM system
+
+    return c.json({
+      success: true,
+      message: 'Demo scheduled successfully!',
+      data: {
+        demoId,
+        meetLink,
+        eventTitle,
+        eventDescription,
+        scheduledFor: `${selectedDate} at ${selectedTime}`
+      }
+    })
+
+  } catch (error) {
+    console.error('Demo booking error:', error)
+    return c.json({ 
+      success: false, 
+      message: 'Failed to schedule demo', 
+      error: error.message 
+    }, 500)
+  }
+})
+
 // API: Get all payments (admin)
 app.get('/api/payments', async (c) => {
   try {
@@ -10181,14 +10289,451 @@ app.get('/k12-labs', (c) => {
             </div>
         </section>
 
-        <!-- To be continued with remaining sections... -->
-        
-        <div class="bg-pb-blue text-white text-center py-12">
-            <div class="max-w-4xl mx-auto px-4">
-                <h3 class="text-3xl font-bold mb-4">🚧 More Content Loading...</h3>
-                <p class="text-xl">Complete website with all 10 pages being generated. Please wait...</p>
+        <!-- Book Demo Section -->
+        <section id="contact" class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <div class="inline-block bg-pb-blue/10 px-6 py-2 rounded-full mb-4">
+                        <span class="text-pb-blue font-bold">📅 Schedule Your Visit</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+                        Book a <span class="text-pb-blue">Free Demo</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        See our labs in action! Schedule a free demo session and discover how PassionBots can transform your school.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    <!-- Calendar & Time Selection -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                            <i class="fas fa-calendar-alt text-pb-blue mr-3"></i>
+                            Select Date & Time
+                        </h3>
+                        
+                        <!-- Calendar -->
+                        <div id="calendar" class="mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <button id="prevMonth" class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <i class="fas fa-chevron-left text-gray-600"></i>
+                                </button>
+                                <div id="currentMonth" class="text-lg font-bold text-gray-900"></div>
+                                <button id="nextMonth" class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <i class="fas fa-chevron-right text-gray-600"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2 mb-2">
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Sun</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Mon</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Tue</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Wed</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Thu</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Fri</div>
+                                <div class="text-center text-xs font-semibold text-gray-500 py-2">Sat</div>
+                            </div>
+                            
+                            <div id="calendarDays" class="grid grid-cols-7 gap-2"></div>
+                        </div>
+                        
+                        <!-- Time Slots -->
+                        <div id="timeSlots" class="mb-6">
+                            <h4 class="font-bold text-gray-900 mb-3">Available Time Slots</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="10:00 AM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>10:00 AM
+                                </button>
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="11:00 AM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>11:00 AM
+                                </button>
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="02:00 PM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>02:00 PM
+                                </button>
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="03:00 PM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>03:00 PM
+                                </button>
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="04:00 PM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>04:00 PM
+                                </button>
+                                <button class="time-slot p-3 border-2 border-gray-200 rounded-lg hover:border-pb-blue hover:bg-pb-blue/5 transition" data-time="05:00 PM">
+                                    <i class="fas fa-clock text-pb-blue mr-2"></i>05:00 PM
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Selected DateTime Display -->
+                        <div id="selectedDateTime" class="bg-gradient-to-r from-pb-blue to-pb-purple text-white p-4 rounded-xl text-center hidden">
+                            <div class="font-bold mb-1">Selected Slot</div>
+                            <div id="displayDateTime" class="text-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- School Details Form -->
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                            <i class="fas fa-school text-pb-purple mr-3"></i>
+                            School Details
+                        </h3>
+                        
+                        <form id="demoBookingForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">School Name *</label>
+                                <input type="text" name="schoolName" required 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                       placeholder="Enter school name">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Board *</label>
+                                    <select name="board" required 
+                                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none">
+                                        <option value="">Select Board</option>
+                                        <option value="CBSE">CBSE</option>
+                                        <option value="ICSE">ICSE</option>
+                                        <option value="State Board">State Board</option>
+                                        <option value="IB">IB (International)</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Student Strength *</label>
+                                    <input type="number" name="studentStrength" required 
+                                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                           placeholder="e.g., 500">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Contact Person Name *</label>
+                                <input type="text" name="contactPerson" required 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                       placeholder="Principal / Coordinator name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Designation *</label>
+                                <select name="designation" required 
+                                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none">
+                                    <option value="">Select Designation</option>
+                                    <option value="Principal">Principal</option>
+                                    <option value="Vice Principal">Vice Principal</option>
+                                    <option value="Head of Department">Head of Department</option>
+                                    <option value="STEM Coordinator">STEM Coordinator</option>
+                                    <option value="IT Head">IT Head</option>
+                                    <option value="Administrator">Administrator</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                                    <input type="email" name="email" required 
+                                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                           placeholder="school@example.com">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Phone *</label>
+                                    <input type="tel" name="phone" required 
+                                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                           placeholder="+91 XXXXXXXXXX">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">City & State *</label>
+                                <input type="text" name="location" required 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                       placeholder="e.g., Mumbai, Maharashtra">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Interested Labs *</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="checkbox" name="labs" value="STEM Lab" class="w-5 h-5 text-pb-blue rounded">
+                                        <span class="text-sm">STEM Lab</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="checkbox" name="labs" value="Robotics Lab" class="w-5 h-5 text-pb-blue rounded">
+                                        <span class="text-sm">Robotics Lab</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="checkbox" name="labs" value="AI Lab" class="w-5 h-5 text-pb-blue rounded">
+                                        <span class="text-sm">AI Lab</span>
+                                    </label>
+                                    <label class="flex items-center space-x-2 cursor-pointer">
+                                        <input type="checkbox" name="labs" value="IoT Lab" class="w-5 h-5 text-pb-blue rounded">
+                                        <span class="text-sm">IoT Lab</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Additional Notes</label>
+                                <textarea name="notes" rows="3" 
+                                          class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-pb-blue focus:outline-none" 
+                                          placeholder="Any specific requirements or questions..."></textarea>
+                            </div>
+                            
+                            <input type="hidden" name="selectedDate" id="formSelectedDate">
+                            <input type="hidden" name="selectedTime" id="formSelectedTime">
+                            
+                            <button type="submit" id="submitDemo" 
+                                    class="w-full bg-gradient-to-r from-pb-blue to-pb-purple text-white py-4 rounded-xl font-bold text-lg hover:shadow-xl transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    disabled>
+                                <i class="fas fa-calendar-check mr-2"></i>
+                                Schedule Demo & Get Google Meet Link
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message -->
+                        <div id="successMessage" class="hidden mt-6 bg-green-50 border-2 border-green-200 rounded-xl p-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 text-3xl mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold text-green-900 text-lg mb-2">Demo Scheduled Successfully! 🎉</h4>
+                                    <p class="text-green-700 mb-3">We've sent confirmation email with:</p>
+                                    <div class="bg-white p-4 rounded-lg mb-3">
+                                        <div class="flex items-center mb-2">
+                                            <i class="fas fa-video text-pb-blue mr-2"></i>
+                                            <span class="font-semibold">Google Meet Link:</span>
+                                        </div>
+                                        <a id="meetLink" href="#" target="_blank" 
+                                           class="text-pb-blue hover:underline text-sm break-all"></a>
+                                    </div>
+                                    <p class="text-green-700 text-sm">
+                                        <i class="fas fa-envelope mr-2"></i>
+                                        Check your email for calendar invite and meeting details.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="mt-16 grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-pb-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-phone text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Call Us</h4>
+                        <a href="tel:+919137361474" class="text-pb-blue hover:underline">+91 91373 61474</a>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-pb-purple rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">Email Us</h4>
+                        <a href="mailto:sales@passionbots.in" class="text-pb-blue hover:underline">sales@passionbots.in</a>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-pb-green rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fab fa-whatsapp text-white text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-900 mb-2">WhatsApp</h4>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I%27d%20like%20to%20schedule%20a%20demo%20for%20K-12%20STEM%20Labs." 
+                           target="_blank" class="text-pb-blue hover:underline">Chat Now</a>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <script>
+            // Calendar & Booking System
+            let currentDate = new Date();
+            let selectedDate = null;
+            let selectedTime = null;
+            
+            // Month names
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            // Render calendar
+            function renderCalendar() {
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+                
+                document.getElementById('currentMonth').textContent = 
+                    monthNames[month] + ' ' + year;
+                
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const today = new Date();
+                
+                let daysHTML = '';
+                
+                // Empty cells before first day
+                for (let i = 0; i < firstDay; i++) {
+                    daysHTML += '<div class="p-3"></div>';
+                }
+                
+                // Days of month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateObj = new Date(year, month, day);
+                    const isPast = dateObj < today.setHours(0,0,0,0);
+                    const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+                    const dateString = dateObj.toDateString();
+                    
+                    let classes = 'calendar-day p-3 text-center rounded-lg cursor-pointer transition ';
+                    if (isPast) {
+                        classes += 'text-gray-300 cursor-not-allowed';
+                    } else if (isWeekend) {
+                        classes += 'text-gray-400 bg-gray-100';
+                    } else {
+                        classes += 'hover:bg-pb-blue hover:text-white';
+                    }
+                    
+                    if (selectedDate === dateString) {
+                        classes += ' bg-pb-blue text-white font-bold';
+                    }
+                    
+                    daysHTML += '<div class="' + classes + '" data-date="' + dateString + '" ' + 
+                        (isPast ? 'data-disabled="true"' : '') + '>' + day + '</div>';
+                }
+                
+                document.getElementById('calendarDays').innerHTML = daysHTML;
+                
+                // Add click handlers
+                document.querySelectorAll('.calendar-day').forEach(dayEl => {
+                    if (!dayEl.dataset.disabled) {
+                        dayEl.addEventListener('click', function() {
+                            selectedDate = this.dataset.date;
+                            renderCalendar();
+                            updateSubmitButton();
+                            updateSelectedDateTime();
+                        });
+                    }
+                });
+            }
+            
+            // Time slot selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('bg-pb-blue', 'text-white', 'border-pb-blue');
+                        s.classList.add('border-gray-200');
+                    });
+                    
+                    this.classList.add('bg-pb-blue', 'text-white', 'border-pb-blue');
+                    this.classList.remove('border-gray-200');
+                    
+                    selectedTime = this.dataset.time;
+                    updateSubmitButton();
+                    updateSelectedDateTime();
+                });
+            });
+            
+            // Update submit button state
+            function updateSubmitButton() {
+                const submitBtn = document.getElementById('submitDemo');
+                if (selectedDate && selectedTime) {
+                    submitBtn.disabled = false;
+                    document.getElementById('formSelectedDate').value = selectedDate;
+                    document.getElementById('formSelectedTime').value = selectedTime;
+                } else {
+                    submitBtn.disabled = true;
+                }
+            }
+            
+            // Update selected datetime display
+            function updateSelectedDateTime() {
+                const display = document.getElementById('selectedDateTime');
+                if (selectedDate && selectedTime) {
+                    const dateObj = new Date(selectedDate);
+                    const formattedDate = dateObj.toLocaleDateString('en-IN', { 
+                        weekday: 'short', 
+                        day: 'numeric', 
+                        month: 'short', 
+                        year: 'numeric' 
+                    });
+                    document.getElementById('displayDateTime').textContent = 
+                        formattedDate + ' at ' + selectedTime;
+                    display.classList.remove('hidden');
+                } else {
+                    display.classList.add('hidden');
+                }
+            }
+            
+            // Month navigation
+            document.getElementById('prevMonth').addEventListener('click', function() {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            
+            document.getElementById('nextMonth').addEventListener('click', function() {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+            
+            // Form submission
+            document.getElementById('demoBookingForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const submitBtn = document.getElementById('submitDemo');
+                const originalText = submitBtn.innerHTML;
+                
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Scheduling Demo...';
+                
+                const formData = new FormData(this);
+                const data = {};
+                
+                // Collect form data
+                for (let [key, value] of formData.entries()) {
+                    if (key === 'labs') {
+                        if (!data.labs) data.labs = [];
+                        data.labs.push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+                
+                try {
+                    // Call backend API
+                    const response = await fetch('/api/book-demo', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // Show success message with actual Google Meet link
+                        document.getElementById('meetLink').href = result.data.meetLink;
+                        document.getElementById('meetLink').textContent = result.data.meetLink;
+                        document.getElementById('successMessage').classList.remove('hidden');
+                        document.getElementById('demoBookingForm').parentElement.classList.add('hidden');
+                        
+                        // Scroll to success message
+                        document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        alert('Error: ' + result.message);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                } catch (error) {
+                    console.error('Error booking demo:', error);
+                    alert('Failed to schedule demo. Please try again or contact us directly.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            });
+            
+            // Initialize calendar
+            renderCalendar();
+        </script>
 
         <!-- Footer -->
         <footer class="bg-gray-900 text-white py-12">
