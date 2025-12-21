@@ -9793,4 +9793,398 @@ app.get('/ar-vr-program', (c) => {
   `)
 })
 
+// PassionBots K-12 STEM Labs Website
+app.get('/k12-labs', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>STEM Labs for Schools | Robotics, AI & IoT Labs | PassionBots K-12 Education</title>
+        <meta name="description" content="Transform your school with future-ready STEM, Robotics, AI & IoT Labs. Complete setup, NEP 2020 aligned curriculum, teacher training. Trusted by 500+ schools across India.">
+        <meta name="keywords" content="STEM lab for schools, robotics lab setup, AI lab for schools, IoT lab in education, school labs India, NEP 2020, CBSE robotics, K-12 STEM education">
+        
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'pb-blue': '#1e40af',
+                  'pb-cyan': '#06b6d4',
+                  'pb-purple': '#7c3aed',
+                  'pb-orange': '#ea580c',
+                  'pb-green': '#059669'
+                }
+              }
+            }
+          }
+        </script>
+        <style>
+          .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+          }
+          .card-hover {
+            transition: all 0.3s ease;
+          }
+          .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+          }
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+          }
+          .float {
+            animation: float 3s ease-in-out infinite;
+          }
+        </style>
+    </head>
+    <body class="bg-white text-gray-900">
+        <!-- Navigation -->
+        <nav class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-robot text-4xl text-pb-blue"></i>
+                        <div>
+                            <div class="text-2xl font-black text-pb-blue">PassionBots</div>
+                            <div class="text-xs text-gray-600">K-12 STEM Labs</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-pb-blue font-semibold">Home</a>
+                        <div class="relative group">
+                            <button class="text-gray-700 hover:text-pb-blue font-semibold flex items-center">
+                                Labs <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-56 bg-white shadow-xl rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <a href="#stem-lab" class="block px-4 py-3 hover:bg-blue-50 border-b">STEM Lab</a>
+                                <a href="#robotics-lab" class="block px-4 py-3 hover:bg-blue-50 border-b">Robotics Lab</a>
+                                <a href="#ai-iot-lab" class="block px-4 py-3 hover:bg-blue-50">AI & IoT Lab</a>
+                            </div>
+                        </div>
+                        <a href="#curriculum" class="text-gray-700 hover:text-pb-blue font-semibold">Curriculum</a>
+                        <a href="#benefits" class="text-gray-700 hover:text-pb-blue font-semibold">Benefits</a>
+                        <a href="#gallery" class="text-gray-700 hover:text-pb-blue font-semibold">Gallery</a>
+                        <a href="#contact" class="text-gray-700 hover:text-pb-blue font-semibold">Contact</a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <a href="#contact" class="hidden md:block bg-gradient-to-r from-pb-blue to-pb-purple text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transition">
+                            Book a Demo
+                        </a>
+                        <button class="md:hidden text-gray-700 text-2xl">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 gradient-bg text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-cyan-300 rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="inline-block bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+                            <span class="text-sm font-semibold">🚀 NEP 2020 Aligned | CBSE & ICSE Approved</span>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">
+                            Future-Ready STEM, Robotics & AI Labs for Schools
+                        </h1>
+                        
+                        <p class="text-xl md:text-2xl text-blue-100 mb-8">
+                            Empowering K-12 students with hands-on learning aligned to NEP 2020. Transform your school into a hub of innovation.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contact" class="bg-white text-pb-blue px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">
+                                <i class="fas fa-calendar-check mr-2"></i>Book a Free Demo
+                            </a>
+                            <a href="#brochure" class="bg-white/20 backdrop-blur-sm border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/30 transition">
+                                <i class="fas fa-download mr-2"></i>Download Brochure
+                            </a>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-6 mt-12">
+                            <div>
+                                <div class="text-4xl font-black text-cyan-300">500+</div>
+                                <div class="text-sm text-blue-100">Schools Trust Us</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-black text-cyan-300">50K+</div>
+                                <div class="text-sm text-blue-100">Students Trained</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-black text-cyan-300">100%</div>
+                                <div class="text-sm text-blue-100">NEP 2020 Aligned</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="float">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=600&fit=crop" 
+                                 alt="Students in STEM Lab" 
+                                 class="rounded-2xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Indicators -->
+        <section class="py-12 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <p class="text-gray-600 font-semibold">TRUSTED BY LEADING SCHOOLS ACROSS INDIA</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-pb-blue">CBSE</div>
+                        <div class="text-sm text-gray-600">Approved</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-pb-purple">ICSE</div>
+                        <div class="text-sm text-gray-600">Certified</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-pb-green">State Board</div>
+                        <div class="text-sm text-gray-600">Compatible</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-pb-orange">NEP 2020</div>
+                        <div class="text-sm text-gray-600">Aligned</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-pb-cyan">ISO Certified</div>
+                        <div class="text-sm text-gray-600">Quality Assured</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lab Offerings -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+                        Complete Lab Solutions for <span class="text-pb-blue">Future-Ready Education</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        From STEM fundamentals to advanced AI & IoT - comprehensive lab setups with curriculum, training, and ongoing support
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- STEM Lab Card -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 card-hover border-2 border-blue-200">
+                        <div class="w-16 h-16 bg-pb-blue rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-flask text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">STEM Lab</h3>
+                        <p class="text-gray-600 mb-6">Science, Technology, Engineering & Math experiments with hands-on activities</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-blue mr-2 mt-1"></i>
+                                <span class="text-sm">Physics & Chemistry Kits</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-blue mr-2 mt-1"></i>
+                                <span class="text-sm">Math Models & Puzzles</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-blue mr-2 mt-1"></i>
+                                <span class="text-sm">Engineering Projects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-blue mr-2 mt-1"></i>
+                                <span class="text-sm">Coding Basics (Scratch)</span>
+                            </li>
+                        </ul>
+                        <a href="#stem-lab" class="text-pb-blue font-bold hover:underline">Learn More →</a>
+                    </div>
+                    
+                    <!-- Robotics Lab Card -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 card-hover border-2 border-purple-200">
+                        <div class="w-16 h-16 bg-pb-purple rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-robot text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Robotics Lab</h3>
+                        <p class="text-gray-600 mb-6">Build, program, and control robots with Arduino, sensors & motors</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-purple mr-2 mt-1"></i>
+                                <span class="text-sm">Arduino & Raspberry Pi</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-purple mr-2 mt-1"></i>
+                                <span class="text-sm">Sensors & Actuators</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-purple mr-2 mt-1"></i>
+                                <span class="text-sm">Line Follower, Robotic Arm</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-purple mr-2 mt-1"></i>
+                                <span class="text-sm">Python & Arduino IDE</span>
+                            </li>
+                        </ul>
+                        <a href="#robotics-lab" class="text-pb-purple font-bold hover:underline">Learn More →</a>
+                    </div>
+                    
+                    <!-- AI Lab Card -->
+                    <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-8 card-hover border-2 border-orange-200">
+                        <div class="w-16 h-16 bg-pb-orange rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-brain text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">AI Lab</h3>
+                        <p class="text-gray-600 mb-6">Machine Learning, Computer Vision, and AI-powered projects</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-orange mr-2 mt-1"></i>
+                                <span class="text-sm">Python for AI/ML</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-orange mr-2 mt-1"></i>
+                                <span class="text-sm">Face Recognition</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-orange mr-2 mt-1"></i>
+                                <span class="text-sm">Chatbot Development</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-orange mr-2 mt-1"></i>
+                                <span class="text-sm">AI Tools & Frameworks</span>
+                            </li>
+                        </ul>
+                        <a href="#ai-iot-lab" class="text-pb-orange font-bold hover:underline">Learn More →</a>
+                    </div>
+                    
+                    <!-- IoT Lab Card -->
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 card-hover border-2 border-green-200">
+                        <div class="w-16 h-16 bg-pb-green rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-network-wired text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">IoT Lab</h3>
+                        <p class="text-gray-600 mb-6">Connect devices, sensors & cloud platforms for smart solutions</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-green mr-2 mt-1"></i>
+                                <span class="text-sm">ESP32 & NodeMCU</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-green mr-2 mt-1"></i>
+                                <span class="text-sm">Smart Home Projects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-green mr-2 mt-1"></i>
+                                <span class="text-sm">Cloud Integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-pb-green mr-2 mt-1"></i>
+                                <span class="text-sm">Weather Monitoring</span>
+                            </li>
+                        </ul>
+                        <a href="#ai-iot-lab" class="text-pb-green font-bold hover:underline">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About PassionBots -->
+        <section id="about" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-black text-gray-900 mb-6">
+                            About <span class="text-pb-blue">PassionBots</span>
+                        </h2>
+                        <p class="text-lg text-gray-700 mb-6">
+                            PassionBots is India's leading provider of STEM, Robotics, AI, and IoT lab solutions for K-12 schools. We empower schools to deliver world-class experiential learning aligned with NEP 2020 and CBSE Skill Education guidelines.
+                        </p>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-pb-blue rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-bullseye text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900">Our Mission</h4>
+                                    <p class="text-gray-600">Transform education through hands-on STEM learning that prepares students for the future of work</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-pb-purple rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-eye text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900">Our Vision</h4>
+                                    <p class="text-gray-600">Every school in India equipped with future-ready labs fostering innovation and creativity</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-pb-green rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-certificate text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-900">NEP 2020 Alignment</h4>
+                                    <p class="text-gray-600">100% aligned with National Education Policy 2020 and CBSE Skill Subject guidelines</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" 
+                             alt="Students learning robotics" 
+                             class="rounded-2xl shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- To be continued with remaining sections... -->
+        
+        <div class="bg-pb-blue text-white text-center py-12">
+            <div class="max-w-4xl mx-auto px-4">
+                <h3 class="text-3xl font-bold mb-4">🚧 More Content Loading...</h3>
+                <p class="text-xl">Complete website with all 10 pages being generated. Please wait...</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div class="flex items-center justify-center space-x-3 mb-4">
+                        <i class="fas fa-robot text-4xl text-pb-cyan"></i>
+                        <div class="text-2xl font-black">PassionBots K-12 Labs</div>
+                    </div>
+                    <p class="text-gray-400 mb-6">Building Future-Ready Schools Across India</p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="tel:+919137361474" class="text-gray-400 hover:text-white transition">
+                            <i class="fas fa-phone mr-2"></i>+91 91373 61474
+                        </a>
+                        <a href="mailto:sales@passionbots.in" class="text-gray-400 hover:text-white transition">
+                            <i class="fas fa-envelope mr-2"></i>sales@passionbots.in
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+    </html>
+  `)
+})
+
 export default app
