@@ -2812,15 +2812,15 @@ Demo Details:
 Google Meet Link: ${meetLink}
     `.trim()
 
-    // Store in database (if DB is available)
+    // Store in database
+    const { DB, RESEND_API_KEY } = c.env
     try {
-      const { DB } = c.env
       if (DB) {
         await DB.prepare(`
           INSERT INTO demo_bookings 
           (demo_id, school_name, board, student_strength, contact_person, designation, 
-           email, phone, location, interested_labs, notes, demo_date, demo_time, meet_link, status)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'scheduled')
+           email, phone, location, interested_labs, notes, demo_date, demo_time, meet_link, status, notification_sent)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'scheduled', 1)
         `).bind(
           demoId,
           schoolName,
@@ -2839,15 +2839,247 @@ Google Meet Link: ${meetLink}
         ).run()
       }
     } catch (dbError) {
-      console.error('Database error (non-critical):', dbError)
-      // Continue even if database insert fails
+      console.error('Database error:', dbError)
     }
 
-    // In production, you would:
-    // 1. Use Google Calendar API to create event
-    // 2. Send email via Resend/SendGrid
-    // 3. Send SMS notification
-    // 4. Add to CRM system
+    // Send email notifications
+    const labsList = Array.isArray(labs) ? labs.join(', ') : 'Not specified'
+    const formattedDate = new Date(selectedDate).toLocaleDateString('en-IN', { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    })
+
+    // Email to client (school)
+    const clientEmailHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { background: #f9fafb; padding: 30px; border-radius: 0 0 10px 10px; }
+        .info-box { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; border-left: 4px solid #1e40af; }
+        .button { display: inline-block; background: #1e40af; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; margin: 20px 0; }
+        .footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+        h2 { color: #1e40af; margin-top: 0; }
+        .highlight { color: #1e40af; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Demo Confirmed!</h1>
+            <p style="font-size: 18px; margin: 0;">PassionBots K-12 STEM Labs</p>
+        </div>
+        <div class="content">
+            <h2>Dear ${contactPerson},</h2>
+            <p>Thank you for scheduling a demo with PassionBots! We're excited to showcase our K-12 STEM, Robotics, AI & IoT Labs to <strong>${schoolName}</strong>.</p>
+            
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #1e40af;">📅 Demo Details</h3>
+                <p><strong>Demo ID:</strong> ${demoId}</p>
+                <p><strong>Date:</strong> ${formattedDate}</p>
+                <p><strong>Time:</strong> ${selectedTime}</p>
+                <p><strong>Duration:</strong> 45-60 minutes</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #7c3aed;">🎥 Join the Meeting</h3>
+                <p>Click the button below to join via Google Meet:</p>
+                <a href="${meetLink}" class="button">Join Google Meet</a>
+                <p style="font-size: 12px; color: #666;">Or copy this link: ${meetLink}</p>
+            </div>
+
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: #059669;">🔬 Interested Labs</h3>
+                <p>${labsList}</p>
+            </div>
+
+            <h3>What to Expect:</h3>
+            <ul>
+                <li>✅ Complete lab tour with live demonstrations</li>
+                <li>✅ NEP 2020 aligned curriculum overview</li>
+                <li>✅ Hardware kits and equipment showcase</li>
+                <li>✅ Teacher training program details</li>
+                <li>✅ Pricing and implementation timeline</li>
+                <li>✅ Q&A session</li>
+            </ul>
+
+            <p><strong>Need to reschedule?</strong> Please contact us at least 24 hours in advance.</p>
+        </div>
+        <div class="footer">
+            <p><strong>PassionBots - Building Future-Ready Schools</strong></p>
+            <p>📧 info@passion3dworld.com | 📱 +91 91373 61474</p>
+            <p>🌐 www.passionbots.in</p>
+        </div>
+    </div>
+</body>
+</html>
+    `
+
+    // Email to admin (PassionBots team)
+    const adminEmailHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .header { background: #1e40af; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
+        .content { background: #f9fafb; padding: 20px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .info-item { background: white; padding: 15px; border-radius: 5px; border-left: 3px solid #1e40af; }
+        .label { color: #666; font-size: 12px; text-transform: uppercase; margin-bottom: 5px; }
+        .value { color: #1e40af; font-weight: bold; font-size: 16px; }
+        .button { display: inline-block; background: #059669; color: white; padding: 10px 25px; text-decoration: none; border-radius: 5px; margin: 10px 5px; }
+        .alert { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 style="margin: 0;">🆕 New Demo Booking</h1>
+            <p style="margin: 5px 0 0 0;">K-12 Labs Demo Request</p>
+        </div>
+        <div class="content">
+            <div class="alert">
+                <strong>⏰ Action Required:</strong> A new demo has been scheduled. Please review and confirm.
+            </div>
+
+            <h3>📋 Demo Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Demo ID</div>
+                    <div class="value">${demoId}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Status</div>
+                    <div class="value" style="color: #059669;">SCHEDULED</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Date</div>
+                    <div class="value">${formattedDate}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Time</div>
+                    <div class="value">${selectedTime}</div>
+                </div>
+            </div>
+
+            <h3>🏫 School Details</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">School Name</div>
+                    <div class="value">${schoolName}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Board</div>
+                    <div class="value">${board}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Student Strength</div>
+                    <div class="value">${studentStrength}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Location</div>
+                    <div class="value">${location}</div>
+                </div>
+            </div>
+
+            <h3>👤 Contact Person</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Name</div>
+                    <div class="value">${contactPerson}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Designation</div>
+                    <div class="value">${designation}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Email</div>
+                    <div class="value" style="font-size: 14px;">${email}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Phone</div>
+                    <div class="value">${phone}</div>
+                </div>
+            </div>
+
+            <h3>🔬 Interested Labs</h3>
+            <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p style="margin: 0; font-weight: bold; color: #1e40af;">${labsList}</p>
+            </div>
+
+            ${notes ? `
+            <h3>📝 Additional Notes</h3>
+            <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p style="margin: 0;">${notes}</p>
+            </div>
+            ` : ''}
+
+            <h3>🎥 Meeting Link</h3>
+            <div style="background: white; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <a href="${meetLink}" style="color: #1e40af; word-break: break-all;">${meetLink}</a>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="${meetLink}" class="button">Join Google Meet</a>
+                <a href="https://passionbots-internship.pages.dev/admin/demos" class="button" style="background: #1e40af;">View in Admin Dashboard</a>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
+            
+            <p style="font-size: 12px; color: #666; text-align: center;">
+                This is an automated notification from PassionBots K-12 Labs Demo Booking System<br>
+                Received at: ${new Date().toLocaleString('en-IN')}
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+    `
+
+    // Send emails via Resend API
+    try {
+      if (RESEND_API_KEY) {
+        // Send to client
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${RESEND_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: 'PassionBots K-12 Labs <noreply@passion3dworld.com>',
+            to: [email],
+            subject: `Demo Confirmed - ${formattedDate} at ${selectedTime} | PassionBots`,
+            html: clientEmailHTML
+          })
+        })
+
+        // Send to admin
+        await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${RESEND_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: 'PassionBots Demo Notifications <noreply@passion3dworld.com>',
+            to: ['info@passion3dworld.com'],
+            subject: `🆕 New Demo Booking - ${schoolName} | ${demoId}`,
+            html: adminEmailHTML,
+            reply_to: email
+          })
+        })
+      }
+    } catch (emailError) {
+      console.error('Email error (non-critical):', emailError)
+    }
 
     return c.json({
       success: true,
@@ -2868,6 +3100,169 @@ Google Meet Link: ${meetLink}
       message: 'Failed to schedule demo', 
       error: error.message 
     }, 500)
+  }
+})
+
+// API: Get all demo bookings (admin)
+app.get('/api/admin/demos', async (c) => {
+  try {
+    const { DB } = c.env
+    const status = c.req.query('status') || null
+    const limit = parseInt(c.req.query('limit') || '100')
+    
+    let query = 'SELECT * FROM demo_bookings'
+    const params = []
+    
+    if (status) {
+      query += ' WHERE status = ?'
+      params.push(status)
+    }
+    
+    query += ' ORDER BY created_at DESC LIMIT ?'
+    params.push(limit)
+    
+    const result = await DB.prepare(query).bind(...params).all()
+    
+    return c.json({
+      success: true,
+      data: result.results,
+      count: result.results.length
+    })
+  } catch (error) {
+    console.error('Error fetching demos:', error)
+    return c.json({ success: false, message: 'Failed to fetch demos', error: error.message }, 500)
+  }
+})
+
+// API: Get single demo booking (admin)
+app.get('/api/admin/demos/:demoId', async (c) => {
+  try {
+    const { DB } = c.env
+    const demoId = c.req.param('demoId')
+    
+    const result = await DB.prepare('SELECT * FROM demo_bookings WHERE demo_id = ?')
+      .bind(demoId)
+      .first()
+    
+    if (!result) {
+      return c.json({ success: false, message: 'Demo not found' }, 404)
+    }
+    
+    return c.json({
+      success: true,
+      data: result
+    })
+  } catch (error) {
+    console.error('Error fetching demo:', error)
+    return c.json({ success: false, message: 'Failed to fetch demo', error: error.message }, 500)
+  }
+})
+
+// API: Update demo booking status (admin)
+app.patch('/api/admin/demos/:demoId', async (c) => {
+  try {
+    const { DB } = c.env
+    const demoId = c.req.param('demoId')
+    const body = await c.req.json()
+    const { status, notes } = body
+    
+    // Validate status
+    const validStatuses = ['scheduled', 'completed', 'cancelled', 'rescheduled']
+    if (status && !validStatuses.includes(status)) {
+      return c.json({ success: false, message: 'Invalid status' }, 400)
+    }
+    
+    let query = 'UPDATE demo_bookings SET '
+    const updates = []
+    const params = []
+    
+    if (status) {
+      updates.push('status = ?')
+      params.push(status)
+    }
+    
+    if (notes !== undefined) {
+      updates.push('notes = ?')
+      params.push(notes)
+    }
+    
+    if (updates.length === 0) {
+      return c.json({ success: false, message: 'No fields to update' }, 400)
+    }
+    
+    query += updates.join(', ') + ' WHERE demo_id = ?'
+    params.push(demoId)
+    
+    await DB.prepare(query).bind(...params).run()
+    
+    return c.json({
+      success: true,
+      message: 'Demo updated successfully'
+    })
+  } catch (error) {
+    console.error('Error updating demo:', error)
+    return c.json({ success: false, message: 'Failed to update demo', error: error.message }, 500)
+  }
+})
+
+// API: Delete demo booking (admin)
+app.delete('/api/admin/demos/:demoId', async (c) => {
+  try {
+    const { DB } = c.env
+    const demoId = c.req.param('demoId')
+    
+    await DB.prepare('DELETE FROM demo_bookings WHERE demo_id = ?')
+      .bind(demoId)
+      .run()
+    
+    return c.json({
+      success: true,
+      message: 'Demo deleted successfully'
+    })
+  } catch (error) {
+    console.error('Error deleting demo:', error)
+    return c.json({ success: false, message: 'Failed to delete demo', error: error.message }, 500)
+  }
+})
+
+// API: Get demo statistics (admin)
+app.get('/api/admin/demos/stats/overview', async (c) => {
+  try {
+    const { DB } = c.env
+    
+    const totalResult = await DB.prepare('SELECT COUNT(*) as total FROM demo_bookings').first()
+    const scheduledResult = await DB.prepare('SELECT COUNT(*) as count FROM demo_bookings WHERE status = "scheduled"').first()
+    const completedResult = await DB.prepare('SELECT COUNT(*) as count FROM demo_bookings WHERE status = "completed"').first()
+    const cancelledResult = await DB.prepare('SELECT COUNT(*) as count FROM demo_bookings WHERE status = "cancelled"').first()
+    
+    // Get today's demos
+    const today = new Date().toDateString()
+    const todayResult = await DB.prepare('SELECT COUNT(*) as count FROM demo_bookings WHERE demo_date = ?')
+      .bind(today)
+      .first()
+    
+    // Get this week's demos
+    const weekAgo = new Date()
+    weekAgo.setDate(weekAgo.getDate() - 7)
+    const weekAgoString = weekAgo.toDateString()
+    const weekResult = await DB.prepare('SELECT COUNT(*) as count FROM demo_bookings WHERE created_at >= ?')
+      .bind(weekAgoString)
+      .first()
+    
+    return c.json({
+      success: true,
+      data: {
+        total: totalResult.total || 0,
+        scheduled: scheduledResult.count || 0,
+        completed: completedResult.count || 0,
+        cancelled: cancelledResult.count || 0,
+        today: todayResult.count || 0,
+        thisWeek: weekResult.count || 0
+      }
+    })
+  } catch (error) {
+    console.error('Error fetching stats:', error)
+    return c.json({ success: false, message: 'Failed to fetch stats', error: error.message }, 500)
   }
 })
 
@@ -3811,6 +4206,479 @@ app.get('/gallery', (c) => {
 
             // Initialize on load
             initGallery();
+        </script>
+    </body>
+    </html>
+  `)
+})
+
+// Admin Dashboard - Demo Bookings Management
+app.get('/admin/demos', async (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Demo Bookings - Admin Dashboard | PassionBots</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'pb-blue': '#1e40af',
+                  'pb-purple': '#7c3aed',
+                  'pb-green': '#059669'
+                }
+              }
+            }
+          }
+        </script>
+        <style>
+          .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+          }
+          .status-scheduled { background: #dbeafe; color: #1e40af; }
+          .status-completed { background: #d1fae5; color: #059669; }
+          .status-cancelled { background: #fee2e2; color: #dc2626; }
+          .status-rescheduled { background: #fef3c7; color: #f59e0b; }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-pb-blue to-pb-purple text-white shadow-lg">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-black">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            Demo Bookings Management
+                        </h1>
+                        <p class="text-blue-100 text-sm mt-1">K-12 Labs Demo Requests</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <a href="/admin/analytics" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-chart-line mr-2"></i>Analytics
+                        </a>
+                        <a href="/admin" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition">
+                            <i class="fas fa-users mr-2"></i>Enrollments
+                        </a>
+                        <a href="/" class="bg-white text-pb-blue px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="container mx-auto px-6 py-8">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">Total Demos</p>
+                            <p id="stat-total" class="text-3xl font-bold text-gray-800">-</p>
+                        </div>
+                        <i class="fas fa-calendar-alt text-4xl text-blue-500"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-600">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">Scheduled</p>
+                            <p id="stat-scheduled" class="text-3xl font-bold text-blue-600">-</p>
+                        </div>
+                        <i class="fas fa-clock text-4xl text-blue-600"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-green-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">Completed</p>
+                            <p id="stat-completed" class="text-3xl font-bold text-green-600">-</p>
+                        </div>
+                        <i class="fas fa-check-circle text-4xl text-green-500"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-red-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">Cancelled</p>
+                            <p id="stat-cancelled" class="text-3xl font-bold text-red-600">-</p>
+                        </div>
+                        <i class="fas fa-times-circle text-4xl text-red-500"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm font-semibold">This Week</p>
+                            <p id="stat-week" class="text-3xl font-bold text-purple-600">-</p>
+                        </div>
+                        <i class="fas fa-calendar-week text-4xl text-purple-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="filterDemos('all')" class="filter-btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg font-semibold transition active">
+                        All
+                    </button>
+                    <button onclick="filterDemos('scheduled')" class="filter-btn bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-lg font-semibold transition">
+                        Scheduled
+                    </button>
+                    <button onclick="filterDemos('completed')" class="filter-btn bg-green-100 hover:bg-green-200 text-green-700 px-4 py-2 rounded-lg font-semibold transition">
+                        Completed
+                    </button>
+                    <button onclick="filterDemos('cancelled')" class="filter-btn bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-lg font-semibold transition">
+                        Cancelled
+                    </button>
+                    <div class="ml-auto">
+                        <button onclick="loadDemos()" class="bg-pb-blue hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demos Table -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Demo ID</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">School</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Contact</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Date & Time</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Status</th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demos-tbody" class="divide-y divide-gray-200">
+                            <tr>
+                                <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                    <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                                    <p>Loading demo bookings...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Details Modal -->
+        <div id="demoModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" style="display: none;">
+            <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 bg-gradient-to-r from-pb-blue to-pb-purple text-white p-6 rounded-t-xl">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-2xl font-bold">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            Demo Details
+                        </h2>
+                        <button onclick="closeModal()" class="text-white hover:text-gray-200">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="modalContent" class="p-6">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentFilter = 'all';
+            let allDemos = [];
+
+            // Load statistics
+            async function loadStats() {
+                try {
+                    const response = await fetch('/api/admin/demos/stats/overview');
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        document.getElementById('stat-total').textContent = result.data.total;
+                        document.getElementById('stat-scheduled').textContent = result.data.scheduled;
+                        document.getElementById('stat-completed').textContent = result.data.completed;
+                        document.getElementById('stat-cancelled').textContent = result.data.cancelled;
+                        document.getElementById('stat-week').textContent = result.data.thisWeek;
+                    }
+                } catch (error) {
+                    console.error('Error loading stats:', error);
+                }
+            }
+
+            // Load demos
+            async function loadDemos(status = null) {
+                try {
+                    const url = status ? \`/api/admin/demos?status=\${status}\` : '/api/admin/demos';
+                    const response = await fetch(url);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        allDemos = result.data;
+                        displayDemos(allDemos);
+                    }
+                } catch (error) {
+                    console.error('Error loading demos:', error);
+                    document.getElementById('demos-tbody').innerHTML = \`
+                        <tr>
+                            <td colspan="6" class="px-6 py-8 text-center text-red-500">
+                                <i class="fas fa-exclamation-triangle text-3xl mb-3"></i>
+                                <p>Error loading demos. Please try again.</p>
+                            </td>
+                        </tr>
+                    \`;
+                }
+            }
+
+            // Display demos
+            function displayDemos(demos) {
+                const tbody = document.getElementById('demos-tbody');
+                
+                if (demos.length === 0) {
+                    tbody.innerHTML = \`
+                        <tr>
+                            <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                                <i class="fas fa-calendar-times text-3xl mb-3"></i>
+                                <p>No demo bookings found.</p>
+                            </td>
+                        </tr>
+                    \`;
+                    return;
+                }
+                
+                tbody.innerHTML = demos.map(demo => \`
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4">
+                            <p class="font-mono text-sm font-semibold text-pb-blue">\${demo.demo_id}</p>
+                            <p class="text-xs text-gray-500">\${new Date(demo.created_at).toLocaleDateString()}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <p class="font-semibold text-gray-800">\${demo.school_name}</p>
+                            <p class="text-sm text-gray-600">\${demo.board} • \${demo.student_strength} students</p>
+                            <p class="text-xs text-gray-500">\${demo.location}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <p class="font-semibold text-gray-800">\${demo.contact_person}</p>
+                            <p class="text-sm text-gray-600">\${demo.designation}</p>
+                            <p class="text-xs text-blue-600">\${demo.email}</p>
+                            <p class="text-xs text-gray-500">\${demo.phone}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <p class="font-semibold text-gray-800">\${new Date(demo.demo_date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</p>
+                            <p class="text-sm text-gray-600">\${demo.demo_time}</p>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="status-badge status-\${demo.status}">\${demo.status}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex space-x-2">
+                                <button onclick="viewDemo('\${demo.demo_id}')" class="text-blue-600 hover:text-blue-800" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <a href="\${demo.meet_link}" target="_blank" class="text-green-600 hover:text-green-800" title="Join Meet">
+                                    <i class="fas fa-video"></i>
+                                </a>
+                                <button onclick="updateStatus('\${demo.demo_id}', 'completed')" class="text-purple-600 hover:text-purple-800" title="Mark Completed">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button onclick="updateStatus('\${demo.demo_id}', 'cancelled')" class="text-red-600 hover:text-red-800" title="Cancel">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                \`).join('');
+            }
+
+            // Filter demos
+            function filterDemos(status) {
+                currentFilter = status;
+                
+                // Update button styles
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'ring-2', 'ring-offset-2');
+                });
+                event.target.classList.add('active', 'ring-2', 'ring-offset-2');
+                
+                if (status === 'all') {
+                    displayDemos(allDemos);
+                } else {
+                    const filtered = allDemos.filter(demo => demo.status === status);
+                    displayDemos(filtered);
+                }
+            }
+
+            // View demo details
+            async function viewDemo(demoId) {
+                try {
+                    const response = await fetch(\`/api/admin/demos/\${demoId}\`);
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        const demo = result.data;
+                        const modalContent = document.getElementById('modalContent');
+                        modalContent.innerHTML = \`
+                            <div class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-4">
+                                        <h3 class="text-lg font-bold text-gray-800 border-b pb-2">School Information</h3>
+                                        <div>
+                                            <p class="text-sm text-gray-500">School Name</p>
+                                            <p class="font-semibold">\${demo.school_name}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Board</p>
+                                            <p class="font-semibold">\${demo.board}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Student Strength</p>
+                                            <p class="font-semibold">\${demo.student_strength}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Location</p>
+                                            <p class="font-semibold">\${demo.location}</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="space-y-4">
+                                        <h3 class="text-lg font-bold text-gray-800 border-b pb-2">Contact Person</h3>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Name</p>
+                                            <p class="font-semibold">\${demo.contact_person}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Designation</p>
+                                            <p class="font-semibold">\${demo.designation}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Email</p>
+                                            <p class="font-semibold text-blue-600">\${demo.email}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Phone</p>
+                                            <p class="font-semibold">\${demo.phone}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Demo Details</h3>
+                                    <div class="grid md:grid-cols-3 gap-4">
+                                        <div>
+                                            <p class="text-sm text-gray-500">Demo ID</p>
+                                            <p class="font-mono font-semibold text-pb-blue">\${demo.demo_id}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Date</p>
+                                            <p class="font-semibold">\${new Date(demo.demo_date).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">Time</p>
+                                            <p class="font-semibold">\${demo.demo_time}</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Interested Labs</h3>
+                                    <p class="text-gray-700">\${demo.interested_labs || 'Not specified'}</p>
+                                </div>
+
+                                \${demo.notes ? \`
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Additional Notes</h3>
+                                    <p class="text-gray-700 bg-gray-50 p-4 rounded-lg">\${demo.notes}</p>
+                                </div>
+                                \` : ''}
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Meeting Link</h3>
+                                    <a href="\${demo.meet_link}" target="_blank" class="inline-block bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition">
+                                        <i class="fas fa-video mr-2"></i>Join Google Meet
+                                    </a>
+                                    <p class="text-xs text-gray-500 mt-2">\${demo.meet_link}</p>
+                                </div>
+
+                                <div class="flex justify-end space-x-3 pt-4 border-t">
+                                    <button onclick="updateStatus('\${demo.demo_id}', 'completed')" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+                                        <i class="fas fa-check mr-2"></i>Mark Completed
+                                    </button>
+                                    <button onclick="updateStatus('\${demo.demo_id}', 'cancelled')" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-semibold transition">
+                                        <i class="fas fa-times mr-2"></i>Cancel Demo
+                                    </button>
+                                </div>
+                            </div>
+                        \`;
+                        
+                        document.getElementById('demoModal').style.display = 'flex';
+                    }
+                } catch (error) {
+                    console.error('Error loading demo details:', error);
+                    alert('Failed to load demo details');
+                }
+            }
+
+            // Update demo status
+            async function updateStatus(demoId, newStatus) {
+                if (!confirm(\`Are you sure you want to mark this demo as \${newStatus}?\`)) {
+                    return;
+                }
+
+                try {
+                    const response = await fetch(\`/api/admin/demos/\${demoId}\`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ status: newStatus })
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert('Demo status updated successfully!');
+                        closeModal();
+                        loadDemos();
+                        loadStats();
+                    } else {
+                        alert('Failed to update status: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Error updating status:', error);
+                    alert('Failed to update status');
+                }
+            }
+
+            // Close modal
+            function closeModal() {
+                document.getElementById('demoModal').style.display = 'none';
+            }
+
+            // Initialize
+            loadStats();
+            loadDemos();
+
+            // Auto-refresh every 30 seconds
+            setInterval(() => {
+                loadStats();
+                loadDemos();
+            }, 30000);
         </script>
     </body>
     </html>
