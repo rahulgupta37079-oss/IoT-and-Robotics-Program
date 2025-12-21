@@ -7035,6 +7035,1008 @@ app.get('/model-rocketry', (c) => {
   `)
 })
 
+// AR/VR Training Programs & Internships
+app.get('/ar-vr-programs', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AR/VR Training Programs & Internships | PassionBots - Your Gateway to the Metaverse</title>
+        <meta name="description" content="Master AR/VR Development with Unity 3D. Choose from 8-week structured courses, intensive internships, or corporate training. 500+ students trained. Placement assistance included.">
+        
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'passion-dark': '#0a0e27',
+                  'passion-yellow': '#ffd700',
+                  'meta-blue': '#0866ff',
+                  'meta-cyan': '#00d9ff',
+                  'vr-purple': '#8b5cf6',
+                  'ar-green': '#10b981'
+                }
+              }
+            }
+          }
+        </script>
+        <style>
+          .meta-gradient {
+            background: linear-gradient(135deg, #0a0e27 0%, #1e1b4b 50%, #312e81 100%);
+          }
+          .glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+          }
+          .card-hover {
+            transition: all 0.3s ease;
+          }
+          .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.3);
+          }
+          @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+          }
+          .float-animation {
+            animation: float 3s ease-in-out infinite;
+          }
+          @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); }
+          }
+          .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+          }
+        </style>
+    </head>
+    <body class="bg-gray-900 text-white">
+        <!-- Navigation -->
+        <nav class="bg-passion-dark border-b border-gray-800 fixed w-full top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-vr-cardboard text-3xl text-vr-purple"></i>
+                        <span class="text-xl font-bold bg-gradient-to-r from-meta-cyan to-vr-purple bg-clip-text text-transparent">
+                            PassionBots XR
+                        </span>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#programs" class="hover:text-meta-cyan transition">Programs</a>
+                        <a href="#comparison" class="hover:text-meta-cyan transition">Compare</a>
+                        <a href="#syllabus" class="hover:text-meta-cyan transition">Syllabus</a>
+                        <a href="#testimonials" class="hover:text-meta-cyan transition">Success Stories</a>
+                        <a href="#contact" class="hover:text-meta-cyan transition">Contact</a>
+                    </div>
+                    <a href="#apply" class="bg-gradient-to-r from-vr-purple to-meta-cyan px-6 py-2 rounded-full font-semibold hover:shadow-lg transition glow">
+                        Enroll Now
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="meta-gradient pt-24 pb-16 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-vr-purple rounded-full blur-3xl float-animation"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-meta-cyan rounded-full blur-3xl float-animation" style="animation-delay: 1.5s;"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center space-x-2 bg-vr-purple/20 border border-vr-purple px-4 py-2 rounded-full mb-6">
+                        <i class="fas fa-fire text-orange-500"></i>
+                        <span class="text-sm font-semibold">500+ Students Trained & Placed</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        YOUR GATEWAY TO THE
+                        <span class="block bg-gradient-to-r from-meta-cyan via-vr-purple to-pink-500 bg-clip-text text-transparent">
+                            METAVERSE
+                        </span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                        Master AR/VR Development with Unity 3D. From 8-week structured courses to intensive industry internships.
+                    </p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-12">
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+                            <div class="text-3xl font-bold text-meta-cyan">4-8</div>
+                            <div class="text-sm text-gray-300">Weeks Duration</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+                            <div class="text-3xl font-bold text-vr-purple">Unity 3D</div>
+                            <div class="text-sm text-gray-300">Core Platform</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+                            <div class="text-3xl font-bold text-ar-green">C# + AR/VR</div>
+                            <div class="text-sm text-gray-300">Tech Stack</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-xl border border-white/20">
+                            <div class="text-3xl font-bold text-passion-yellow">100%</div>
+                            <div class="text-sm text-gray-300">Project Based</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#programs" class="bg-gradient-to-r from-vr-purple to-meta-cyan px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition pulse-glow">
+                            <i class="fas fa-graduation-cap mr-2"></i>
+                            Explore Programs
+                        </a>
+                        <a href="#comparison" class="bg-white/10 backdrop-blur-sm border border-white/30 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            Compare Options
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image/3D Visualization -->
+                <div class="mt-16 relative">
+                    <img src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?w=1200&h=600&fit=crop" 
+                         alt="VR Development" 
+                         class="rounded-2xl shadow-2xl border border-white/20 w-full max-w-5xl mx-auto"
+                         style="box-shadow: 0 25px 50px rgba(139, 92, 246, 0.3);">
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section id="programs" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        Choose Your <span class="text-meta-cyan">Learning Path</span>
+                    </h2>
+                    <p class="text-xl text-gray-400">3 distinct programs tailored to your career goals</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Internshala Training -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700 card-hover relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-ar-green text-white px-4 py-1 rounded-bl-xl text-sm font-bold">
+                            BEGINNER FRIENDLY
+                        </div>
+                        <div class="mb-6">
+                            <i class="fas fa-graduation-cap text-5xl text-ar-green mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-2">Internshala Trainings</h3>
+                            <p class="text-gray-400 mb-4">AR/VR Specialization</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-ar-green"></i>
+                                <span><strong>Duration:</strong> ~8 Weeks</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-laptop text-ar-green"></i>
+                                <span><strong>Mode:</strong> Online + 1:1 Support</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-rupee-sign text-ar-green"></i>
+                                <span><strong>Cost:</strong> ₹3,000 - 5,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-ar-green">What You'll Learn:</h4>
+                            <ul class="space-y-2 text-sm text-gray-400">
+                                <li><i class="fas fa-check text-ar-green mr-2"></i>C# Fundamentals</li>
+                                <li><i class="fas fa-check text-ar-green mr-2"></i>Unity Engine Basics</li>
+                                <li><i class="fas fa-check text-ar-green mr-2"></i>AR Project Setup (ARCore/ARKit)</li>
+                                <li><i class="fas fa-check text-ar-green mr-2"></i>VR Features & Interactions</li>
+                                <li><i class="fas fa-check text-ar-green mr-2"></i>Interactive Cube App (Capstone)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-ar-green">Career Support:</h4>
+                            <ul class="space-y-2 text-sm text-gray-400">
+                                <li><i class="fas fa-briefcase text-ar-green mr-2"></i>Internship & Job Leads</li>
+                                <li><i class="fas fa-user-tie text-ar-green mr-2"></i>Recruiter Visibility</li>
+                                <li><i class="fas fa-file-alt text-ar-green mr-2"></i>Resume Building Guide</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#apply" class="block bg-gradient-to-r from-ar-green to-emerald-600 text-center py-3 rounded-xl font-bold hover:shadow-lg transition">
+                            Enroll Now <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Pantech eLearning -->
+                    <div class="bg-gradient-to-br from-vr-purple to-purple-900 rounded-2xl p-8 border-2 border-vr-purple card-hover relative overflow-hidden transform scale-105">
+                        <div class="absolute top-0 right-0 bg-passion-yellow text-gray-900 px-4 py-1 rounded-bl-xl text-sm font-bold">
+                            MOST POPULAR
+                        </div>
+                        <div class="mb-6">
+                            <i class="fas fa-project-diagram text-5xl text-passion-yellow mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-2">Pantech eLearning</h3>
+                            <p class="text-gray-300 mb-4">AR/VR Unity Internship</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-passion-yellow"></i>
+                                <span><strong>Duration:</strong> 2 Months</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-laptop text-passion-yellow"></i>
+                                <span><strong>Mode:</strong> Online + Industry Mentoring</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-rupee-sign text-passion-yellow"></i>
+                                <span><strong>Cost:</strong> ₹800 - 2,500</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-white/20 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-passion-yellow">What You'll Build:</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><i class="fas fa-check text-passion-yellow mr-2"></i>8+ Live Projects Portfolio</li>
+                                <li><i class="fas fa-check text-passion-yellow mr-2"></i>ARCore & Vuforia Apps</li>
+                                <li><i class="fas fa-check text-passion-yellow mr-2"></i>3D Modeling & Animation</li>
+                                <li><i class="fas fa-check text-passion-yellow mr-2"></i>Hardware Integration (IMU)</li>
+                                <li><i class="fas fa-check text-passion-yellow mr-2"></i>Arduino Connectivity</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-white/20 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-passion-yellow">Special Features:</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><i class="fas fa-trophy text-passion-yellow mr-2"></i>Dual Certification</li>
+                                <li><i class="fas fa-microchip text-passion-yellow mr-2"></i>Sensor Integration (IMU)</li>
+                                <li><i class="fas fa-images text-passion-yellow mr-2"></i>Image & Object Tracking</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#apply" class="block bg-passion-yellow text-gray-900 text-center py-3 rounded-xl font-bold hover:shadow-lg transition">
+                            Start Building <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Royal Cyber Program -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700 card-hover relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-meta-cyan text-gray-900 px-4 py-1 rounded-bl-xl text-sm font-bold">
+                            STIPEND OPPORTUNITY
+                        </div>
+                        <div class="mb-6">
+                            <i class="fas fa-building text-5xl text-meta-cyan mb-4"></i>
+                            <h3 class="text-2xl font-bold mb-2">Royal Cyber</h3>
+                            <p class="text-gray-400 mb-4">VR App Development</p>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-meta-cyan"></i>
+                                <span><strong>Duration:</strong> ~4 Weeks (Intensive)</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-laptop text-meta-cyan"></i>
+                                <span><strong>Mode:</strong> Hybrid / Online</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-gift text-meta-cyan"></i>
+                                <span><strong>Cost:</strong> Free + $500 Stipend</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-meta-cyan">VR Focus:</h4>
+                            <ul class="space-y-2 text-sm text-gray-400">
+                                <li><i class="fas fa-check text-meta-cyan mr-2"></i>Unity + Oculus Quest Dev</li>
+                                <li><i class="fas fa-check text-meta-cyan mr-2"></i>VR Scripting & Physics</li>
+                                <li><i class="fas fa-check text-meta-cyan mr-2"></i>Menus & UI Implementation</li>
+                                <li><i class="fas fa-check text-meta-cyan mr-2"></i>Optimization & Testing</li>
+                                <li><i class="fas fa-check text-meta-cyan mr-2"></i>VR Interaction Systems</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-t border-gray-700 pt-4 mb-6">
+                            <h4 class="font-semibold mb-2 text-meta-cyan">Perks & Outcome:</h4>
+                            <ul class="space-y-2 text-sm text-gray-400">
+                                <li><i class="fas fa-dollar-sign text-meta-cyan mr-2"></i>Stipend Opportunity</li>
+                                <li><i class="fas fa-briefcase text-meta-cyan mr-2"></i>Real Company Experience</li>
+                                <li><i class="fas fa-certificate text-meta-cyan mr-2"></i>Corporate Internship Cert</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="#apply" class="block bg-gradient-to-r from-meta-cyan to-blue-600 text-center py-3 rounded-xl font-bold hover:shadow-lg transition">
+                            Apply Now <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Matrix -->
+        <section id="comparison" class="py-20 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-vr-purple">Programs</span> at a Glance
+                    </h2>
+                    <p class="text-xl text-gray-400">Detailed side-by-side comparison</p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full bg-gray-900 rounded-2xl overflow-hidden">
+                        <thead class="bg-gradient-to-r from-vr-purple to-meta-cyan">
+                            <tr>
+                                <th class="px-6 py-4 text-left">Feature</th>
+                                <th class="px-6 py-4 text-center">Internshala</th>
+                                <th class="px-6 py-4 text-center">Pantech</th>
+                                <th class="px-6 py-4 text-center">Royal Cyber</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Duration</td>
+                                <td class="px-6 py-4 text-center">~8 Weeks</td>
+                                <td class="px-6 py-4 text-center">2 Months</td>
+                                <td class="px-6 py-4 text-center">~4 Weeks</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Mode</td>
+                                <td class="px-6 py-4 text-center">Online (Self-paced) + 1:1 Support</td>
+                                <td class="px-6 py-4 text-center">Online + Industry Mentoring</td>
+                                <td class="px-6 py-4 text-center">Hybrid / Online + Company Internship</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Pricing</td>
+                                <td class="px-6 py-4 text-center text-ar-green font-bold">₹3,000 - 5,000</td>
+                                <td class="px-6 py-4 text-center text-passion-yellow font-bold">₹800 - 2,500</td>
+                                <td class="px-6 py-4 text-center text-meta-cyan font-bold">Free + $500 Stipend</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Focus Areas</td>
+                                <td class="px-6 py-4 text-center text-sm">C# Basics, Unity, AR/VR Intro</td>
+                                <td class="px-6 py-4 text-center text-sm">Live Projects, ARCore, Hardware</td>
+                                <td class="px-6 py-4 text-center text-sm">VR Dev, Oculus Quest, Deployment</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Key Projects</td>
+                                <td class="px-6 py-4 text-center text-sm">AR/VR Interactive Cube App</td>
+                                <td class="px-6 py-4 text-center text-sm">8+ Live Projects (Tracking, IoT)</td>
+                                <td class="px-6 py-4 text-center text-sm">Real-world VR Application</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Certification</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-certificate text-ar-green"></i> Training Cert</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-certificate text-passion-yellow"></i><i class="fas fa-certificate text-passion-yellow ml-1"></i> Dual Certificate</td>
+                                <td class="px-6 py-4 text-center"><i class="fas fa-certificate text-meta-cyan"></i> Internship Cert</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition">
+                                <td class="px-6 py-4 font-semibold">Outcome</td>
+                                <td class="px-6 py-4 text-center text-sm">Skills + Placement Assistance</td>
+                                <td class="px-6 py-4 text-center text-sm">Portfolio + Hardware Skills</td>
+                                <td class="px-6 py-4 text-center text-sm">Corporate Exp + Stipend</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800/50 transition bg-vr-purple/10">
+                                <td class="px-6 py-4 font-semibold">Ideal For</td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">Beginners & Students</td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">Portfolio Builders</td>
+                                <td class="px-6 py-4 text-center text-sm font-semibold">Job Seekers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual Syllabus Roadmap -->
+        <section id="syllabus" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        8-Week AR/VR <span class="text-meta-cyan">Progression Path</span>
+                    </h2>
+                    <p class="text-xl text-gray-400">From basic setup to advanced immersive development</p>
+                </div>
+                
+                <!-- Roadmap Timeline -->
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-ar-green via-vr-purple to-meta-cyan"></div>
+                    
+                    <div class="space-y-12">
+                        <!-- Phase 1: Weeks 1-2 -->
+                        <div class="relative">
+                            <div class="md:flex items-center">
+                                <div class="md:w-1/2 md:pr-12">
+                                    <div class="bg-gradient-to-br from-ar-green/20 to-emerald-900/20 border-2 border-ar-green rounded-2xl p-6 card-hover">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="text-2xl font-bold text-ar-green">Phase 1: Fundamentals</h3>
+                                            <span class="bg-ar-green text-white px-3 py-1 rounded-full text-sm font-bold">25%</span>
+                                        </div>
+                                        <p class="text-gray-400 mb-4">Weeks 1-2 | Beginner Level</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><i class="fas fa-check text-ar-green mr-2"></i>Intro to XR (AR/VR/MR) Theory</li>
+                                            <li><i class="fas fa-check text-ar-green mr-2"></i>Unity Engine Installation</li>
+                                            <li><i class="fas fa-check text-ar-green mr-2"></i>C# Scripting Basics (Variables, Loops)</li>
+                                            <li><i class="fas fa-check text-ar-green mr-2"></i>3D Coordinate Systems</li>
+                                            <li><i class="fas fa-check text-ar-green mr-2"></i>First "Hello World" Scene</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="hidden md:flex md:w-1/2 md:pl-12 justify-center">
+                                    <i class="fas fa-code text-8xl text-ar-green opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phase 2: Weeks 3-4 -->
+                        <div class="relative">
+                            <div class="md:flex items-center flex-row-reverse">
+                                <div class="md:w-1/2 md:pl-12">
+                                    <div class="bg-gradient-to-br from-yellow-600/20 to-orange-900/20 border-2 border-passion-yellow rounded-2xl p-6 card-hover">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="text-2xl font-bold text-passion-yellow">Phase 2: Unity & Tools</h3>
+                                            <span class="bg-passion-yellow text-gray-900 px-3 py-1 rounded-full text-sm font-bold">50%</span>
+                                        </div>
+                                        <p class="text-gray-400 mb-4">Weeks 3-4 | Intermediate Level</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><i class="fas fa-check text-passion-yellow mr-2"></i>Scene Management & UI Canvas</li>
+                                            <li><i class="fas fa-check text-passion-yellow mr-2"></i>Physics (Rigidbodies) & Colliders</li>
+                                            <li><i class="fas fa-check text-passion-yellow mr-2"></i>Lighting & Materials</li>
+                                            <li><i class="fas fa-check text-passion-yellow mr-2"></i>Importing 3D Models (FBX/OBJ)</li>
+                                            <li><i class="fas fa-check text-passion-yellow mr-2"></i>Animation Controllers</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="hidden md:flex md:w-1/2 md:pr-12 justify-center">
+                                    <i class="fas fa-cube text-8xl text-passion-yellow opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phase 3: Weeks 5-6 -->
+                        <div class="relative">
+                            <div class="md:flex items-center">
+                                <div class="md:w-1/2 md:pr-12">
+                                    <div class="bg-gradient-to-br from-vr-purple/20 to-purple-900/20 border-2 border-vr-purple rounded-2xl p-6 card-hover">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="text-2xl font-bold text-vr-purple">Phase 3: AR Development</h3>
+                                            <span class="bg-vr-purple text-white px-3 py-1 rounded-full text-sm font-bold">75%</span>
+                                        </div>
+                                        <p class="text-gray-400 mb-4">Weeks 5-6 | Advanced Level</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><i class="fas fa-check text-vr-purple mr-2"></i>ARCore/ARKit SDK Setup</li>
+                                            <li><i class="fas fa-check text-vr-purple mr-2"></i>Image & Object Tracking</li>
+                                            <li><i class="fas fa-check text-vr-purple mr-2"></i>Plane Detection & Raycasting</li>
+                                            <li><i class="fas fa-check text-vr-purple mr-2"></i>Vuforia Implementation</li>
+                                            <li><i class="fas fa-check text-vr-purple mr-2"></i>Light Estimation & Anchors</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="hidden md:flex md:w-1/2 md:pl-12 justify-center">
+                                    <i class="fas fa-mobile-alt text-8xl text-vr-purple opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phase 4: Weeks 7-8 -->
+                        <div class="relative">
+                            <div class="md:flex items-center flex-row-reverse">
+                                <div class="md:w-1/2 md:pl-12">
+                                    <div class="bg-gradient-to-br from-meta-cyan/20 to-blue-900/20 border-2 border-meta-cyan rounded-2xl p-6 card-hover">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="text-2xl font-bold text-meta-cyan">Phase 4: VR Development</h3>
+                                            <span class="bg-meta-cyan text-gray-900 px-3 py-1 rounded-full text-sm font-bold">100%</span>
+                                        </div>
+                                        <p class="text-gray-400 mb-4">Weeks 7-8 | Expert Level</p>
+                                        <ul class="space-y-2 text-sm">
+                                            <li><i class="fas fa-check text-meta-cyan mr-2"></i>VR Camera Rig & Locomotion</li>
+                                            <li><i class="fas fa-check text-meta-cyan mr-2"></i>Hand Tracking & Controllers</li>
+                                            <li><i class="fas fa-check text-meta-cyan mr-2"></i>Interaction Systems (Grab/Throw)</li>
+                                            <li><i class="fas fa-check text-meta-cyan mr-2"></i>Spatial Audio & Haptics</li>
+                                            <li><i class="fas fa-check text-meta-cyan mr-2"></i>Build & Deploy to Headset</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="hidden md:flex md:w-1/2 md:pr-12 justify-center">
+                                    <i class="fas fa-vr-cardboard text-8xl text-meta-cyan opacity-50"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section class="py-20 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        Tools & <span class="text-vr-purple">Technologies</span>
+                    </h2>
+                    <p class="text-xl text-gray-400">Master the industry-standard software and frameworks</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Unity 3D -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fas fa-cube text-6xl text-white mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">Unity 3D Engine</h3>
+                        <p class="text-gray-400">The world's leading real-time 3D development platform. Master scene management, physics, and component-based architecture.</p>
+                    </div>
+                    
+                    <!-- C# Scripting -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fas fa-code text-6xl text-ar-green mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">C# Scripting</h3>
+                        <p class="text-gray-400">Primary language for Unity. Learn variables, loops, OOP, and event-driven logic to bring 3D worlds to life.</p>
+                    </div>
+                    
+                    <!-- AR Toolkits -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fas fa-mobile-alt text-6xl text-vr-purple mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">AR Toolkits</h3>
+                        <p class="text-gray-400">Hands-on with Vuforia, ARCore, and ARKit. Master image targets, plane detection, and placing virtual objects.</p>
+                    </div>
+                    
+                    <!-- XR Devices -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fas fa-vr-cardboard text-6xl text-meta-cyan mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">XR Devices</h3>
+                        <p class="text-gray-400">Deploy to actual hardware. Focus on Android for mobile AR and Oculus Quest/Pico for VR experiences.</p>
+                    </div>
+                    
+                    <!-- 3D Asset Pipeline -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fas fa-cube text-6xl text-passion-yellow mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">3D Asset Pipeline</h3>
+                        <p class="text-gray-400">Workflow from Blender, 3ds Max, or SketchUp into Unity. Learn formats, textures, and optimization.</p>
+                    </div>
+                    
+                    <!-- Version Control -->
+                    <div class="bg-gray-900 rounded-2xl p-8 border border-gray-700 card-hover text-center">
+                        <i class="fab fa-github text-6xl text-white mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">Version Control</h3>
+                        <p class="text-gray-400">Essential for teamwork. Use Git & GitHub to manage versions, collaborate, and build your portfolio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories / Testimonials -->
+        <section id="testimonials" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-meta-cyan">Success</span> Stories
+                    </h2>
+                    <p class="text-xl text-gray-400">Hear from graduates who transformed their careers</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-ar-green to-emerald-600 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                RS
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Rahul Sharma</h4>
+                                <p class="text-sm text-gray-400">Junior Unity Developer</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 italic">"I started with zero knowledge of C#. The structured 8-week path took me from basic syntax to building a fully functional AR Menu. The 1:1 doubt support was a lifesaver!"</p>
+                        <div class="bg-ar-green/20 border border-ar-green rounded-lg px-4 py-2 text-sm">
+                            <strong>Program:</strong> Internshala Trainings<br>
+                            <strong>Placed at:</strong> TechMahindra
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-vr-purple to-purple-600 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                AM
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Ananya Mishra</h4>
+                                <p class="text-sm text-gray-400">XR Solutions Engineer</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="far fa-star text-passion-yellow"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 italic">"The sheer volume of live projects is what sets this apart. Integrating Arduino sensors with Unity for an Industrial IoT project gave me a portfolio that impressed interviewers."</p>
+                        <div class="bg-vr-purple/20 border border-vr-purple rounded-lg px-4 py-2 text-sm">
+                            <strong>Program:</strong> Pantech eLearning<br>
+                            <strong>Outcome:</strong> Launched Freelance Agency
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-8 border border-gray-700 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-meta-cyan to-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mr-4">
+                                DK
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">David Kumar</h4>
+                                <p class="text-sm text-gray-400">VR Content Specialist</p>
+                            </div>
+                        </div>
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                            <i class="fas fa-star text-passion-yellow"></i>
+                        </div>
+                        <p class="text-gray-400 mb-4 italic">"This wasn't just a course; it was real work. The intensive 4-week sprint on Oculus Quest development taught me optimization tricks you don't find in tutorials."</p>
+                        <div class="bg-meta-cyan/20 border border-meta-cyan rounded-lg px-4 py-2 text-sm">
+                            <strong>Program:</strong> Royal Cyber Internship<br>
+                            <strong>Outcome:</strong> Hired Full-time
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Bar -->
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-ar-green/20 to-emerald-900/20 border border-ar-green rounded-xl p-6 text-center">
+                        <div class="text-4xl font-bold text-ar-green mb-2">85%</div>
+                        <div class="text-sm text-gray-400">Placement Rate</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-vr-purple/20 to-purple-900/20 border border-vr-purple rounded-xl p-6 text-center">
+                        <div class="text-4xl font-bold text-vr-purple mb-2">1200+</div>
+                        <div class="text-sm text-gray-400">Projects Built</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-meta-cyan/20 to-blue-900/20 border border-meta-cyan rounded-xl p-6 text-center">
+                        <div class="text-4xl font-bold text-meta-cyan mb-2">50+</div>
+                        <div class="text-sm text-gray-400">Hiring Partners</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-passion-yellow/20 to-orange-900/20 border border-passion-yellow rounded-xl p-6 text-center">
+                        <div class="text-4xl font-bold text-passion-yellow mb-2">4.8/5.0</div>
+                        <div class="text-sm text-gray-400">Verified Reviews</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certification Section -->
+        <section class="py-20 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        Certification & <span class="text-vr-purple">Career Outcomes</span>
+                    </h2>
+                    <p class="text-xl text-gray-400">Validate your skills with industry-recognized credentials</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Certificate Preview -->
+                    <div>
+                        <div class="bg-gradient-to-br from-white to-gray-200 rounded-2xl p-8 text-gray-900 shadow-2xl">
+                            <div class="text-center mb-6">
+                                <div class="text-vr-purple text-5xl mb-4">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="border-b-4 border-vr-purple pb-4 mb-4">
+                                    <h3 class="text-3xl font-bold">CERTIFICATE OF COMPLETION</h3>
+                                </div>
+                                <p class="text-xl mb-4">Awarded to</p>
+                                <h4 class="text-3xl font-bold mb-6">[Learner Name]</h4>
+                                <p class="text-lg mb-8">For successfully completing the<br><strong>AR/VR Development Track</strong></p>
+                            </div>
+                            <div class="flex justify-between text-sm border-t-2 border-gray-300 pt-4">
+                                <div>
+                                    <p class="font-bold">PROGRAM DIRECTOR</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold">LEAD INSTRUCTOR</p>
+                                </div>
+                                <div class="bg-ar-green text-white px-3 py-1 rounded-full font-bold">
+                                    VERIFIED
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex flex-wrap justify-center gap-4">
+                            <div class="bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-sm">
+                                <i class="fas fa-share-alt text-meta-cyan mr-2"></i>Shareable
+                            </div>
+                            <div class="bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-sm">
+                                <i class="fas fa-id-card text-vr-purple mr-2"></i>Unique ID
+                            </div>
+                            <div class="bg-gray-900 border border-gray-700 rounded-lg px-4 py-2 text-sm">
+                                <i class="fas fa-check-circle text-ar-green mr-2"></i>Instant Verification
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Career Paths -->
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8">Target Career Paths</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 flex items-center space-x-4">
+                                <i class="fas fa-code text-3xl text-vr-purple"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">AR/VR Developer</h4>
+                                    <p class="text-sm text-gray-400">Core Engine Programming</p>
+                                </div>
+                            </div>
+                            <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 flex items-center space-x-4">
+                                <i class="fas fa-cube text-3xl text-ar-green"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Unity Developer</h4>
+                                    <p class="text-sm text-gray-400">Game & App Logic</p>
+                                </div>
+                            </div>
+                            <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 flex items-center space-x-4">
+                                <i class="fas fa-paint-brush text-3xl text-passion-yellow"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">XR Designer</h4>
+                                    <p class="text-sm text-gray-400">Spatial UI/UX</p>
+                                </div>
+                            </div>
+                            <div class="bg-gray-900 rounded-xl p-6 border border-gray-700 flex items-center space-x-4">
+                                <i class="fas fa-globe text-3xl text-meta-cyan"></i>
+                                <div>
+                                    <h4 class="font-bold text-lg">Metaverse Creator</h4>
+                                    <p class="text-sm text-gray-400">Virtual Worlds</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 bg-vr-purple/20 border border-vr-purple rounded-xl p-6">
+                            <h4 class="font-bold text-lg mb-4">Career Support Included:</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><i class="fas fa-check text-vr-purple mr-2"></i>Portfolio Construction on GitHub/Behance</li>
+                                <li><i class="fas fa-check text-vr-purple mr-2"></i>Resume & Profile Review for XR Keywords</li>
+                                <li><i class="fas fa-check text-vr-purple mr-2"></i>Placement Assistance & Hiring Partner Network</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decision Guide / How to Choose -->
+        <section class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        How to <span class="text-meta-cyan">Choose</span> the Right Course
+                    </h2>
+                    <p class="text-xl text-gray-400">Align your learning path with your career goals</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Evaluation Criteria -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">5 Key Evaluation Criteria</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-ar-green rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0">1</div>
+                                    <div>
+                                        <h4 class="font-bold mb-2">Structured Syllabus</h4>
+                                        <p class="text-sm text-gray-400">Look for clear week-by-week topic progression from basics to advanced.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-vr-purple rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0">2</div>
+                                    <div>
+                                        <h4 class="font-bold mb-2">Hands-on Projects</h4>
+                                        <p class="text-sm text-gray-400">Ensure you build real AR/VR apps, not just watch theory videos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-meta-cyan rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0">3</div>
+                                    <div>
+                                        <h4 class="font-bold mb-2">Mentorship & Support</h4>
+                                        <p class="text-sm text-gray-400">Access to experts for 1:1 doubt solving is crucial for coding hurdles.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-passion-yellow text-gray-900 rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0">4</div>
+                                    <div>
+                                        <h4 class="font-bold mb-2">Verified Certification</h4>
+                                        <p class="text-sm text-gray-400">A credible certificate validates your skills on LinkedIn and resumes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-xl p-6 border border-gray-700">
+                                <div class="flex items-start space-x-4">
+                                    <div class="bg-pink-500 rounded-full w-10 h-10 flex items-center justify-center font-bold flex-shrink-0">5</div>
+                                    <div>
+                                        <h4 class="font-bold mb-2">Career Assistance</h4>
+                                        <p class="text-sm text-gray-400">Placement guidance or internship leads can fast-track your job search.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Selection Guide -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Quick Selection Guide</h3>
+                        <div class="space-y-6">
+                            <!-- Internshala -->
+                            <div class="bg-gradient-to-br from-ar-green/20 to-emerald-900/20 border-2 border-ar-green rounded-xl p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-xl font-bold text-ar-green">Structured Learning + Job Support</h4>
+                                    <span class="bg-ar-green text-white px-3 py-1 rounded-full text-xs font-bold">BEGINNER FRIENDLY</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-4">Best for those starting from scratch who need a guided path.</p>
+                                <div class="bg-ar-green/20 rounded-lg p-4 text-center">
+                                    <p class="font-bold">Choose: Internshala Trainings</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Pantech -->
+                            <div class="bg-gradient-to-br from-vr-purple/20 to-purple-900/20 border-2 border-vr-purple rounded-xl p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-xl font-bold text-vr-purple">Portfolio-Heavy & Hardware</h4>
+                                    <span class="bg-vr-purple text-white px-3 py-1 rounded-full text-xs font-bold">PROJECT FOCUS</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-4">Ideal for building a robust portfolio with sensor/hardware integration.</p>
+                                <div class="bg-vr-purple/20 rounded-lg p-4 text-center">
+                                    <p class="font-bold">Choose: Pantech eLearning</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Royal Cyber -->
+                            <div class="bg-gradient-to-br from-meta-cyan/20 to-blue-900/20 border-2 border-meta-cyan rounded-xl p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-xl font-bold text-meta-cyan">Corporate Experience (VR)</h4>
+                                    <span class="bg-meta-cyan text-gray-900 px-3 py-1 rounded-full text-xs font-bold">INTERNSHIP</span>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-4">Perfect for experiencing real company workflow with stipend potential.</p>
+                                <div class="bg-meta-cyan/20 rounded-lg p-4 text-center">
+                                    <p class="font-bold">Choose: Royal Cyber</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="apply" class="py-20 meta-gradient relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-10 w-72 h-72 bg-vr-purple rounded-full blur-3xl float-animation"></div>
+                <div class="absolute bottom-20 right-10 w-96 h-96 bg-meta-cyan rounded-full blur-3xl float-animation" style="animation-delay: 1.5s;"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Ready to shape the<br>
+                    <span class="bg-gradient-to-r from-meta-cyan via-vr-purple to-pink-500 bg-clip-text text-transparent">
+                        future of Reality?
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                    Join our next cohort and start building your AR/VR career today.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <a href="https://wa.me/919137361474?text=I%20want%20to%20enroll%20in%20AR/VR%20Training" 
+                       class="bg-gradient-to-r from-ar-green to-emerald-600 px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition pulse-glow inline-flex items-center">
+                        <i class="fab fa-whatsapp text-2xl mr-3"></i>
+                        Apply for Next Cohort
+                    </a>
+                    <a href="tel:+919137361474" 
+                       class="bg-white/10 backdrop-blur-sm border border-white/30 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition inline-flex items-center">
+                        <i class="fas fa-phone text-meta-cyan mr-3"></i>
+                        Call Us Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer id="contact" class="bg-passion-dark py-12 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8 mb-8">
+                    <!-- Brand -->
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <i class="fas fa-vr-cardboard text-3xl text-vr-purple"></i>
+                            <span class="text-xl font-bold">PassionBots XR</span>
+                        </div>
+                        <p class="text-gray-400 text-sm">Your gateway to the metaverse. Master AR/VR development with industry-leading training programs.</p>
+                    </div>
+                    
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="font-bold mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#programs" class="hover:text-meta-cyan transition">Programs</a></li>
+                            <li><a href="#comparison" class="hover:text-meta-cyan transition">Comparison</a></li>
+                            <li><a href="#syllabus" class="hover:text-meta-cyan transition">Syllabus</a></li>
+                            <li><a href="#testimonials" class="hover:text-meta-cyan transition">Success Stories</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div>
+                        <h4 class="font-bold mb-4">Contact Us</h4>
+                        <ul class="space-y-3 text-sm text-gray-400">
+                            <li class="flex items-center space-x-2">
+                                <i class="fas fa-phone text-meta-cyan"></i>
+                                <a href="tel:+919137361474" class="hover:text-meta-cyan transition">+91 9137361474</a>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fas fa-envelope text-meta-cyan"></i>
+                                <a href="mailto:sales@passionbots.in" class="hover:text-meta-cyan transition">sales@passionbots.in</a>
+                            </li>
+                            <li class="flex items-center space-x-2">
+                                <i class="fas fa-globe text-meta-cyan"></i>
+                                <a href="https://passionbots.in" target="_blank" class="hover:text-meta-cyan transition">passionbots.in</a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Locations -->
+                    <div>
+                        <h4 class="font-bold mb-4">Locations</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-map-marker-alt text-meta-cyan mr-2"></i>Mumbai</li>
+                            <li><i class="fas fa-map-marker-alt text-meta-cyan mr-2"></i>Bangalore</li>
+                            <li><i class="fas fa-map-marker-alt text-meta-cyan mr-2"></i>Hyderabad</li>
+                            <li><i class="fas fa-map-marker-alt text-meta-cyan mr-2"></i>Pune</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Bottom Bar -->
+                <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 PassionBots. All rights reserved.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-meta-cyan transition"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-meta-cyan transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-meta-cyan transition"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-meta-cyan transition"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-meta-cyan transition"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Smooth Scroll Script -->
+        <script>
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 // ISRO × PassionBots Certificate Program
 app.get('/isro-program', (c) => {
   return c.html(`
@@ -8293,6 +9295,448 @@ app.get('/isro-program', (c) => {
             script.src = '/static/pslv-viewer-bright.js';
             document.body.appendChild(script);
         </script>
+    </body>
+    </html>
+  `)
+})
+
+// AR/VR Training Programs & Internships
+app.get('/ar-vr-program', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AR/VR Training Programs | PassionBots - Unity 3D, Metaverse Development</title>
+        <meta name="description" content="Master AR/VR development with PassionBots. Unity 3D, C#, Mixed Reality training. 4-8 week programs with placement support and industry certifications.">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+        <script>
+          tailwind.config = {
+            theme: {
+              extend: {
+                colors: {
+                  'passion-purple': '#8B5CF6',
+                  'passion-cyan': '#06B6D4',
+                  'passion-pink': '#EC4899',
+                  'passion-dark': '#0a0e27',
+                }
+              }
+            }
+          }
+        </script>
+        <style>
+          .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          }
+          .vr-glow {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+          }
+        </style>
+    </head>
+    <body class="bg-white">
+        <!-- Navigation -->
+        <nav class="bg-gradient-to-r from-purple-900 via-purple-700 to-cyan-600 fixed w-full top-0 z-50 shadow-2xl">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="/" class="text-2xl font-black text-white">
+                        Passion<span class="text-cyan-300">Bots</span>
+                    </a>
+                    <a href="/" class="text-white hover:text-cyan-300 transition-colors font-semibold">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden gradient-bg pt-20">
+            <div class="absolute inset-0 opacity-20">
+                <div class="absolute w-96 h-96 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="top: 10%; left: 20%;"></div>
+                <div class="absolute w-96 h-96 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style="top: 50%; right: 20%; animation-delay: 1s;"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 py-20 relative z-10">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center bg-white/10 backdrop-blur-md border-2 border-white/30 px-6 py-3 rounded-full text-white font-bold text-sm uppercase tracking-wide mb-6">
+                            <i class="fas fa-vr-cardboard mr-2"></i>Gateway to the Metaverse
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-black text-white leading-tight mb-6">
+                            AR/VR Training Programs<br/>
+                            <span class="text-cyan-300">& Industry Internships</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-white/90 font-light max-w-4xl mx-auto mb-8">
+                            From 8-week structured courses to intensive industry internships. Master Unity 3D, C#, and Extended Reality development.
+                        </p>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border-2 border-white/20">
+                            <div class="text-4xl font-black text-cyan-300 mb-2">500+</div>
+                            <div class="text-white text-sm font-semibold">Students Trained</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border-2 border-white/20">
+                            <div class="text-4xl font-black text-cyan-300 mb-2">4-8</div>
+                            <div class="text-white text-sm font-semibold">Weeks Duration</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border-2 border-white/20">
+                            <div class="text-4xl font-black text-cyan-300 mb-2">Unity</div>
+                            <div class="text-white text-sm font-semibold">Core Platform</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center border-2 border-white/20">
+                            <div class="text-4xl font-black text-cyan-300 mb-2">100%</div>
+                            <div class="text-white text-sm font-semibold">Placement Support</div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#programs" class="bg-white text-purple-900 hover:bg-cyan-300 font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl text-center">
+                            <i class="fas fa-graduation-cap mr-3"></i>Explore Programs
+                        </a>
+                        <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20know%20about%20AR/VR%20programs" target="_blank" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-purple-900 font-black py-5 px-10 rounded-full text-lg transition-all duration-300 text-center">
+                            <i class="fab fa-whatsapp mr-3"></i>Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Comparison -->
+        <section id="programs" class="py-20 bg-gradient-to-br from-gray-50 to-purple-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Choose Your Path</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Three comprehensive programs designed for different learning styles and career goals</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <!-- Program 1: Internshala Style -->
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-purple-200 hover:border-purple-500 transition-all duration-300 transform hover:scale-105">
+                        <div class="bg-gradient-to-r from-purple-600 to-purple-800 p-6 text-white">
+                            <h3 class="text-2xl font-black mb-2">Flexible Learning</h3>
+                            <p class="text-purple-100 text-sm">Self-Paced Online</p>
+                        </div>
+                        <div class="p-8">
+                            <div class="mb-6">
+                                <div class="text-4xl font-black text-purple-600 mb-2">~8 Weeks</div>
+                                <div class="text-gray-600 text-sm">Flexible Schedule</div>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Complete online platform</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">1:1 Doubt support</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Unity 3D & C# fundamentals</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Project-based learning</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-purple-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Certificate on completion</span>
+                                </li>
+                            </ul>
+                            <a href="#contact" class="block w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 rounded-xl text-center transition-all">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Program 2: Pantech Style -->
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-cyan-200 hover:border-cyan-500 transition-all duration-300 transform hover:scale-105 relative">
+                        <div class="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-4 py-2 rounded-full text-xs font-black uppercase">
+                            Popular
+                        </div>
+                        <div class="bg-gradient-to-r from-cyan-600 to-cyan-800 p-6 text-white">
+                            <h3 class="text-2xl font-black mb-2">Structured Training</h3>
+                            <p class="text-cyan-100 text-sm">2 Months Intensive</p>
+                        </div>
+                        <div class="p-8">
+                            <div class="mb-6">
+                                <div class="text-4xl font-black text-cyan-600 mb-2">2 Months</div>
+                                <div class="text-gray-600 text-sm">Fixed Schedule</div>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-cyan-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Live instructor-led sessions</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-cyan-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">AR/VR development focus</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-cyan-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Weekly assignments</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-cyan-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Capstone project</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-cyan-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Industry certification</span>
+                                </li>
+                            </ul>
+                            <a href="#contact" class="block w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-4 rounded-xl text-center transition-all">
+                                Enroll Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Program 3: Royal Cyber Style -->
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-pink-200 hover:border-pink-500 transition-all duration-300 transform hover:scale-105">
+                        <div class="bg-gradient-to-r from-pink-600 to-pink-800 p-6 text-white">
+                            <h3 class="text-2xl font-black mb-2">Industry Intensive</h3>
+                            <p class="text-pink-100 text-sm">Hybrid Mentorship</p>
+                        </div>
+                        <div class="p-8">
+                            <div class="mb-6">
+                                <div class="text-4xl font-black text-pink-600 mb-2">~4 Weeks</div>
+                                <div class="text-gray-600 text-sm">Fast-Track</div>
+                            </div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-pink-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Industry mentoring</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-pink-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Real-world projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-pink-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Hybrid learning model</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-pink-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Portfolio building</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-pink-600 mt-1 mr-3"></i>
+                                    <span class="text-gray-800">Placement assistance</span>
+                                </li>
+                            </ul>
+                            <a href="#contact" class="block w-full bg-pink-600 hover:bg-pink-700 text-white font-bold py-4 rounded-xl text-center transition-all">
+                                Apply Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curriculum Overview -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">Master the Metaverse</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive curriculum covering Unity 3D, AR/VR development, and Mixed Reality</p>
+                </div>
+
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+                    <!-- Unity 3D -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border-4 border-purple-300">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-purple-600 text-white rounded-xl flex items-center justify-center text-2xl mr-4">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-purple-900">Unity 3D Development</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-code text-purple-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">C# Programming fundamentals</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-gamepad text-purple-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Game engine architecture</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-layer-group text-purple-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">3D modeling & animation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-physics text-purple-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Physics & collision systems</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AR Development -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-2xl p-8 border-4 border-cyan-300">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-cyan-600 text-white rounded-xl flex items-center justify-center text-2xl mr-4">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-cyan-900">AR Development</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-camera text-cyan-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">ARCore & ARKit integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-cyan-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Spatial mapping & tracking</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-qrcode text-cyan-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Image & object recognition</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-hand-pointer text-cyan-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Gesture-based interactions</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- VR Development -->
+                    <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 border-4 border-pink-300">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-pink-600 text-white rounded-xl flex items-center justify-center text-2xl mr-4">
+                                <i class="fas fa-vr-cardboard"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-pink-900">VR Development</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-headset text-pink-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Oculus Quest & HTC Vive</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-user-astronaut text-pink-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Immersive environments</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-hand-rock text-pink-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Controller input handling</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-dizzy text-pink-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Motion sickness optimization</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mixed Reality -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-8 border-4 border-yellow-300">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-yellow-600 text-white rounded-xl flex items-center justify-center text-2xl mr-4">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h3 class="text-2xl font-black text-yellow-900">Mixed Reality</h3>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-glasses text-yellow-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">HoloLens development</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-cube text-yellow-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Spatial anchors & persistence</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-hand-paper text-yellow-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Hand tracking interactions</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-voice text-yellow-600 mt-1 mr-3"></i>
+                                <span class="text-gray-800">Voice commands integration</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Paths -->
+        <section class="py-20 bg-gradient-to-br from-purple-900 via-purple-800 to-cyan-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">Career Opportunities</h2>
+                    <p class="text-xl text-purple-100 max-w-3xl mx-auto">AR/VR industry is booming. Launch your career in Extended Reality</p>
+                </div>
+
+                <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-gamepad"></i></div>
+                        <h3 class="text-xl font-black mb-2">Game Developer</h3>
+                        <p class="text-purple-100 text-sm">Create immersive VR games and experiences</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-mobile-alt"></i></div>
+                        <h3 class="text-xl font-black mb-2">AR Developer</h3>
+                        <p class="text-purple-100 text-sm">Build mobile AR applications and filters</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-cube"></i></div>
+                        <h3 class="text-xl font-black mb-2">3D Artist</h3>
+                        <p class="text-purple-100 text-sm">Design 3D models and environments</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-vr-cardboard"></i></div>
+                        <h3 class="text-xl font-black mb-2">VR Specialist</h3>
+                        <p class="text-purple-100 text-sm">Develop VR training simulations</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-code"></i></div>
+                        <h3 class="text-xl font-black mb-2">Unity Developer</h3>
+                        <p class="text-purple-100 text-sm">Build cross-platform Unity applications</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border-2 border-white/20">
+                        <div class="text-4xl mb-4"><i class="fas fa-magic"></i></div>
+                        <h3 class="text-xl font-black mb-2">MR Engineer</h3>
+                        <p class="text-purple-100 text-sm">Create Mixed Reality experiences</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Ready to Enter the Metaverse?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">Join 500+ students who have transformed their careers with PassionBots AR/VR programs</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/919137361474?text=Hi!%20I'd%20like%20to%20enroll%20in%20AR/VR%20programs" target="_blank" class="bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-white font-black py-5 px-10 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl text-center">
+                        <i class="fab fa-whatsapp mr-3"></i>Enroll via WhatsApp
+                    </a>
+                    <a href="mailto:info@passionbots.com" class="bg-transparent border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white font-black py-5 px-10 rounded-full text-lg transition-all duration-300 text-center">
+                        <i class="fas fa-envelope mr-3"></i>Email Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <div class="text-3xl font-black mb-4">Passion<span class="text-cyan-400">Bots</span></div>
+                    <p class="text-gray-400 mb-6">AR/VR Training Programs & Industry Internships</p>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-youtube text-2xl"></i></a>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-8">© 2025 PassionBots. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
     </body>
     </html>
   `)
