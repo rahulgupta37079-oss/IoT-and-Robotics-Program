@@ -193,6 +193,29 @@ app.get('/', (c) => {
                             </div>
                         </div>
 
+                        <div class="relative group">
+                            <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
+                                AR/VR Programs
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-72 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/ar-vr-programs" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-vr-cardboard mr-3"></i>All Programs
+                                    </a>
+                                    <a href="/ar-vr-programs#programs" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-graduation-cap mr-3"></i>Choose Your Path
+                                    </a>
+                                    <a href="/ar-vr-programs#comparison" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-chart-bar mr-3"></i>Compare Programs
+                                    </a>
+                                    <a href="/ar-vr-programs#syllabus" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-book mr-3"></i>8-Week Syllabus
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
                         <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold">
                             <i class="fas fa-images mr-2"></i>Gallery
                         </a>
@@ -247,6 +270,10 @@ app.get('/', (c) => {
 
                         <a href="/isro-program" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-satellite mr-2"></i>ISRO × PassionBots Program
+                        </a>
+
+                        <a href="/ar-vr-programs" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-vr-cardboard mr-2"></i>AR/VR Training Programs
                         </a>
 
                         <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
@@ -1635,11 +1662,22 @@ app.get('/', (c) => {
         <footer class="bg-black text-white py-16 border-t-4 border-passion-yellow">
             <div class="container mx-auto px-4">
                 <div class="max-w-7xl mx-auto">
-                    <div class="grid md:grid-cols-4 gap-12 mb-12">
+                    <div class="grid md:grid-cols-5 gap-12 mb-12">
                         <div>
                             <h3 class="text-3xl font-black mb-4">Passion<span class="text-passion-yellow">Bots</span></h3>
                             <p class="text-gray-400 leading-relaxed">Building Future Engineers through IoT & Robotics Education</p>
                             <div class="w-20 h-1 bg-passion-yellow mt-4"></div>
+                        </div>
+                        <div>
+                            <h4 class="font-black mb-6 text-passion-yellow text-lg uppercase tracking-wide">Programs</h4>
+                            <ul class="space-y-3 text-gray-400">
+                                <li><a href="/" class="hover:text-passion-yellow transition-colors font-medium">IoT & Robotics</a></li>
+                                <li><a href="/drone-course" class="hover:text-passion-yellow transition-colors font-medium">Drone Engineering</a></li>
+                                <li><a href="/ros2-course" class="hover:text-passion-yellow transition-colors font-medium">ROS 2 Micro Degree</a></li>
+                                <li><a href="/model-rocketry" class="hover:text-passion-yellow transition-colors font-medium">Model Rocketry</a></li>
+                                <li><a href="/isro-program" class="hover:text-passion-yellow transition-colors font-medium">ISRO Program</a></li>
+                                <li><a href="/ar-vr-programs" class="hover:text-passion-yellow transition-colors font-medium">AR/VR Programs</a></li>
+                            </ul>
                         </div>
                         <div>
                             <h4 class="font-black mb-6 text-passion-yellow text-lg uppercase tracking-wide">Quick Links</h4>
@@ -1648,6 +1686,7 @@ app.get('/', (c) => {
                                 <li><a href="#benefits" class="hover:text-passion-yellow transition-colors font-medium">Benefits</a></li>
                                 <li><a href="#mentors" class="hover:text-passion-yellow transition-colors font-medium">Mentors</a></li>
                                 <li><a href="#testimonials" class="hover:text-passion-yellow transition-colors font-medium">Testimonials</a></li>
+                                <li><a href="/gallery" class="hover:text-passion-yellow transition-colors font-medium">Gallery</a></li>
                             </ul>
                         </div>
                         <div>
