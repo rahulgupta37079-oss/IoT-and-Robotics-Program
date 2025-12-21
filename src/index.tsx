@@ -218,6 +218,29 @@ app.get('/', (c) => {
 
                         <div class="relative group">
                             <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
+                                K-12 Labs
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-72 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/k12-labs" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-school mr-3"></i>Labs Overview
+                                    </a>
+                                    <a href="/k12-labs#labs" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-flask mr-3"></i>STEM, Robotics & AI
+                                    </a>
+                                    <a href="/k12-labs#about" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-info-circle mr-3"></i>NEP 2020 Aligned
+                                    </a>
+                                    <a href="/k12-labs#contact" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-envelope mr-3"></i>Book Demo
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative group">
+                            <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
                                 More
                                 <i class="fas fa-chevron-down ml-2 text-xs"></i>
                             </button>
@@ -286,6 +309,10 @@ app.get('/', (c) => {
 
                         <a href="/ar-vr-programs" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
                             <i class="fas fa-vr-cardboard mr-2"></i>AR/VR Training Programs
+                        </a>
+
+                        <a href="/k12-labs" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
+                            <i class="fas fa-school mr-2"></i>K-12 STEM & Robotics Labs
                         </a>
 
                         <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold py-2 border-b border-white/10">
@@ -1689,6 +1716,7 @@ app.get('/', (c) => {
                                 <li><a href="/model-rocketry" class="hover:text-passion-yellow transition-colors font-medium">Model Rocketry</a></li>
                                 <li><a href="/isro-program" class="hover:text-passion-yellow transition-colors font-medium">ISRO Program</a></li>
                                 <li><a href="/ar-vr-programs" class="hover:text-passion-yellow transition-colors font-medium">AR/VR Programs</a></li>
+                                <li><a href="/k12-labs" class="hover:text-passion-yellow transition-colors font-medium">K-12 STEM Labs ✨</a></li>
                             </ul>
                         </div>
                         <div>
