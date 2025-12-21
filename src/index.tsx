@@ -216,13 +216,25 @@ app.get('/', (c) => {
                             </div>
                         </div>
 
-                        <a href="/gallery" class="text-white hover:text-passion-yellow transition-colors font-semibold">
-                            <i class="fas fa-images mr-2"></i>Gallery
-                        </a>
-
-                        <a href="https://flyqdrone.in" target="_blank" class="text-white hover:text-passion-yellow transition-colors font-semibold">
-                            FLYQ Drones
-                        </a>
+                        <div class="relative group">
+                            <button class="text-white hover:text-passion-yellow transition-colors font-semibold flex items-center">
+                                More
+                                <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                            </button>
+                            <div class="absolute top-full left-0 mt-2 w-64 bg-black/95 backdrop-blur-sm border-2 border-passion-yellow/20 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                                <div class="p-2">
+                                    <a href="/gallery" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-images mr-3"></i>Gallery
+                                    </a>
+                                    <a href="https://flyqdrone.in" target="_blank" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-external-link-alt mr-3"></i>FLYQ Drones
+                                    </a>
+                                    <a href="#contact" class="block px-4 py-3 text-white hover:bg-passion-yellow/10 hover:text-passion-yellow rounded-lg transition-colors">
+                                        <i class="fas fa-envelope mr-3"></i>Contact Us
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
                     <!-- CTA Button -->
